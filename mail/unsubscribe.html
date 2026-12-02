@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#005589">
+  <title>הסרה מהדיוור · עיריית טירת כרמל</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mail.css">
+  <style>
+    .pub { max-width: 520px; margin: 0 auto; padding: 28px 16px 48px; }
+    .pub .card { text-align: center; padding: 30px 22px; }
+    .pub h1 { font-size: 1.6rem; font-weight: 800; color: var(--navy); margin: 0 0 10px; }
+    .pub p { font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <div class="bar"><div class="bar__in">
+    <img class="bar__logo" src="assets/logo.png" alt="עיריית טירת כרמל">
+  </div><div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <main class="pub">
+    <div class="card" id="ask">
+      <h1>הסרה מרשימת הדיוור</h1>
+      <p>לאשר שלא תקבלו יותר דיוור במייל מעיריית טירת כרמל?</p>
+      <button class="btn btn--main" id="go">כן, להסיר אותי</button>
+      <p class="muted small" style="margin-top:16px">מעדיפים לקבל פחות? אפשר <a href="join.html">לבחור רק נושאים מסוימים</a>.</p>
+    </div>
+    <div class="card" id="ok" hidden tabindex="-1">
+      <h1>הוסרתם מרשימת הדיוור</h1>
+      <p id="ok-text">לא נשלח אליכם יותר דיוור במייל.</p>
+      <p class="muted">טעות? אפשר <a href="join.html">להירשם מחדש</a> בכל עת.</p>
+    </div>
+    <div class="card" id="bad" hidden tabindex="-1">
+      <h1>לא הצלחנו למצוא את הקישור</h1>
+      <p>ייתכן שהקישור נקטע. נסו ללחוץ שוב על הקישור שבתחתית המייל, או פנו למוקד העירוני 106 ונסיר אתכם ידנית.</p>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script>
+    if (window.MAIL_CONFIG.SUPABASE_URL) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');
+  </script>
+  <script src="js/store.js"></script>
+  <script>
+  (function () {
+    var token = new URLSearchParams(location.search).get('t') || '';
+    function show(id) { ['ask', 'ok', 'bad'].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); document.getElementById(id).focus(); }
+    if (!/^[0-9a-f-]{36}$/i.test(token)) { show('bad'); return; }
+    var btn = document.getElementById('go');
+    btn.onclick = function () {
+      btn.disabled = true; btn.textContent = 'מסיר…';
+      window.MailStore.unsubscribe(token).then(function (email) {
+        if (email) document.getElementById('ok-text').textContent = 'הכתובת ' + email + ' לא תקבל יותר דיוור במייל.';
+        show('ok');
+      }, function () { show('bad'); });
+    };
+  })();
+  </script>
+</body>
+</html>

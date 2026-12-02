@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#005589">
+  <title>הרשמה לדיוור · עיריית טירת כרמל</title>
+  <meta name="description" content="הצטרפו לדיוור של עיריית טירת כרמל: עדכונים, אירועים והודעות חשובות ישירות למייל.">
+  <meta property="og:title" content="הצטרפו לדיוור של עיריית טירת כרמל">
+  <meta property="og:description" content="עדכונים, אירועים והודעות חשובות מהעיר, ישירות למייל.">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mail.css">
+  <style>
+    .pub { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+    .pub h1 { font-size: 1.9rem; font-weight: 800; color: var(--navy); margin: 6px 0 8px; }
+    .pub .lead { font-size: 1.08rem; font-weight: 300; margin: 0 0 18px; }
+    .done { text-align: center; padding: 28px 20px; }
+    .done .big { font-size: 3rem; line-height: 1; }
+    .embed .bar, .embed .stripe { display: none; }
+    .embed .pub { padding-top: 8px; }
+    .legal { font-size: .82rem; color: var(--muted); margin-top: 12px; }
+    .err { color: var(--red); font-weight: 700; min-height: 1.3em; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="bar"><div class="bar__in">
+    <img class="bar__logo" src="assets/logo.png" alt="עיריית טירת כרמל">
+  </div><div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+
+  <main class="pub">
+    <div id="form-wrap">
+      <h1>מה קורה בעיר? תהיו הראשונים לדעת</h1>
+      <p class="lead">הצטרפו לדיוור של עיריית טירת כרמל וקבלו עדכונים, אירועים והודעות חשובות ישירות למייל. רק מה שמעניין אתכם.</p>
+      <form class="card" id="join" novalidate>
+        <div class="field"><label for="j-email">מייל <span aria-hidden="true">*</span></label>
+          <input type="email" id="j-email" dir="ltr" autocomplete="email" required aria-required="true"></div>
+        <div class="row">
+          <div class="field grow"><label for="j-name">שם פרטי</label><input type="text" id="j-name" autocomplete="given-name" maxlength="60"></div>
+          <div class="field grow"><label for="j-nb">שכונה</label><select id="j-nb"><option value="">בחירה</option></select></div>
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin:0 0 12px">
+          <legend style="font-weight:700;margin-bottom:6px">על מה תרצו לקבל עדכונים?</legend>
+          <div class="chips" id="j-topics"></div>
+        </fieldset>
+        <label class="chip" style="align-items:flex-start;border-radius:12px;padding:10px 12px">
+          <input type="checkbox" id="j-consent" required style="margin-top:4px">
+          <span>אני מסכים/ה לקבל מעיריית טירת כרמל דיוור במייל, כולל הודעות פרסומיות על אירועים ושירותים. אפשר להסיר את עצמי בכל עת בקישור שבתחתית כל הודעה.</span>
+        </label>
+        <p class="err" id="j-err" role="alert"></p>
+        <button class="btn btn--main" type="submit" style="width:100%;justify-content:center;padding:13px;font-size:1.08rem">הרשמה לדיוור</button>
+        <p class="legal">נשתמש בפרטים רק כדי לשלוח לכם את הדיוור העירוני. לא נעביר אותם לאף גורם אחר.</p>
+      </form>
+    </div>
+    <div class="card done" id="done" hidden tabindex="-1">
+      <div class="big" aria-hidden="true">🎉</div>
+      <h1>נרשמתם בהצלחה!</h1>
+      <p class="lead">מעכשיו תקבלו את העדכונים של טירת כרמל ישירות למייל.</p>
+      <button class="btn" id="again">עדכון פרטים נוספים</button>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    if (window.MAIL_CONFIG.SUPABASE_URL) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');
+  </script>
+  <script src="js/store.js"></script>
+  <script>
+  (function () {
+    var C = window.MAIL_CONFIG, S = window.MailStore;
+    if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
+    var nb = document.getElementById('j-nb');
+    C.NEIGHBOURHOODS.concat(['אחר']).forEach(function (x) { var o = document.createElement('option'); o.textContent = x; nb.appendChild(o); });
+    var tp = document.getElementById('j-topics');
+    C.TOPICS.forEach(function (t) {
+      var l = document.createElement('label'); l.className = 'chip';
+      var i = document.createElement('input'); i.type = 'checkbox'; i.value = t.id; i.checked = t.id === 'news' || t.id === 'emergency';
+      l.appendChild(i); l.appendChild(document.createTextNode(t.label)); tp.appendChild(l);
+    });
+    var form = document.getElementById('join'), err = document.getElementById('j-err');
+    form.onsubmit = function (e) {
+      e.preventDefault(); err.textContent = '';
+      var email = document.getElementById('j-email').value;
+      var topics = Array.prototype.map.call(tp.querySelectorAll('input:checked'), function (i) { return i.value; });
+      if (!S.validEmail(email)) { err.textContent = 'נראה שכתובת המייל לא תקינה'; document.getElementById('j-email').focus(); return; }
+      if (!topics.length) { err.textContent = 'בחרו לפחות נושא אחד'; return; }
+      if (!document.getElementById('j-consent').checked) { err.textContent = 'כדי להירשם צריך לאשר קבלת דיוור'; return; }
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'רושם…';
+      S.subscribe({ email: email, name: document.getElementById('j-name').value.trim(), neighbourhood: nb.value === 'אחר' ? '' : nb.value, topics: topics })
+        .then(function () {
+          document.getElementById('form-wrap').hidden = true;
+          var d = document.getElementById('done'); d.hidden = false; d.focus();
+        })
+        .catch(function () { err.textContent = 'ההרשמה לא הצליחה. נסו שוב בעוד רגע.'; })
+        .then(function () { btn.disabled = false; btn.textContent = 'הרשמה לדיוור'; });
+    };
+    document.getElementById('again').onclick = function () {
+      document.getElementById('done').hidden = true; document.getElementById('form-wrap').hidden = false;
+    };
+  })();
+  </script>
+</body>
+</html>
