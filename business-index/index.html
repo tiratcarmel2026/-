@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=4">
-<link rel="stylesheet" href="css/site.css?v=4">
-<link rel="stylesheet" href="css/a11y.css?v=4">
-<script src="js/a11y.js?v=4"></script>
+<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/a11y.css?v=5">
+<script src="js/a11y.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#directory">דילוג לאינדקס העסקים</a>
@@ -58,10 +58,14 @@
 </header>
 
 <section class="hero" id="top">
-  <svg class="arcs arcs-hero" viewBox="0 0 400 400" aria-hidden="true">
-    <path d="M 0 60 A 340 340 0 0 1 340 400" stroke="#1A64A5"/>
-    <path d="M 0 120 A 280 280 0 0 1 280 400" stroke="#D3157A"/>
-    <path d="M 0 180 A 220 220 0 0 1 220 400" stroke="#2FA864"/>
+  <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <svg class="rib-art rib-hero" viewBox="20 -50 220 380" aria-hidden="true" focusable="false">
+    <polygon points="160,198 40,168 40,212 160,242" fill="#3F413E"/>
+    <polygon points="160,98 40,68 40,112 160,142" fill="#3F413E"/>
+    <polygon points="40,268 160,198 160,242 40,312" fill="#2FA864"/>
+    <polygon points="40,168 160,98 160,142 40,212" fill="#D3157A"/>
+    <polygon points="40,68 186,-17 186,27 40,112" fill="#1A64A5"/>
+    <polygon points="186,-44 186,54 232,-21" fill="#1A64A5"/>
   </svg>
   <div class="wrap">
     <div class="hero-copy">
@@ -73,6 +77,7 @@
           <span class="sr">חיפוש עסק</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="q" type="search" autocomplete="off" placeholder="שם עסק, תחום או רחוב…">
+          <button type="button" class="q-clear" id="qClear" aria-label="ניקוי החיפוש" hidden>✕</button>
         </label>
         <label class="sr" for="heroCat">תחום</label>
         <select id="heroCat"><option value="">כל התחומים</option></select>
@@ -146,7 +151,10 @@
         </div>
         <div class="active-filters" id="activeFilters"></div>
         <div class="results" id="results">
-          <div class="loading" id="loading"><span></span><span></span><span></span> טוען את העסקים…</div>
+          <p class="sr" id="loading">טוען את העסקים…</p>
+          <div class="card skel" aria-hidden="true"><div class="sk-top"><i class="sk-av"></i><span><i class="sk-l w70"></i><i class="sk-l w40"></i></span></div><i class="sk-l w90"></i><i class="sk-l w60"></i><i class="sk-btns"></i></div>
+          <div class="card skel" aria-hidden="true"><div class="sk-top"><i class="sk-av"></i><span><i class="sk-l w70"></i><i class="sk-l w40"></i></span></div><i class="sk-l w90"></i><i class="sk-l w60"></i><i class="sk-btns"></i></div>
+          <div class="card skel" aria-hidden="true"><div class="sk-top"><i class="sk-av"></i><span><i class="sk-l w70"></i><i class="sk-l w40"></i></span></div><i class="sk-l w90"></i><i class="sk-l w60"></i><i class="sk-btns"></i></div>
         </div>
       </section>
     </div>
@@ -154,10 +162,13 @@
 </main>
 
 <section class="join" id="join">
-  <svg class="arcs arcs-join" viewBox="0 0 400 400" aria-hidden="true">
-    <path d="M 0 60 A 340 340 0 0 1 340 400" stroke="#1A64A5"/>
-    <path d="M 0 120 A 280 280 0 0 1 280 400" stroke="#D3157A"/>
-    <path d="M 0 180 A 220 220 0 0 1 220 400" stroke="#2FA864"/>
+  <svg class="rib-art rib-join" viewBox="20 -50 220 380" aria-hidden="true" focusable="false">
+    <polygon points="160,198 40,168 40,212 160,242" fill="#3F413E"/>
+    <polygon points="160,98 40,68 40,112 160,142" fill="#3F413E"/>
+    <polygon points="40,268 160,198 160,242 40,312" fill="#2FA864"/>
+    <polygon points="40,168 160,98 160,142 40,212" fill="#D3157A"/>
+    <polygon points="40,68 186,-17 186,27 40,112" fill="#1A64A5"/>
+    <polygon points="186,-44 186,54 232,-21" fill="#1A64A5"/>
   </svg>
   <div class="wrap">
     <div class="join-copy">
@@ -224,11 +235,12 @@
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
 <div class="toast" id="toast" role="status"></div>
+<a class="to-top" id="toTop" href="#top" aria-label="חזרה לראש העמוד"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.supabase||document.write('<script src="js/vendor/supabase.js"><\/script>')</script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
-<script src="js/site.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>

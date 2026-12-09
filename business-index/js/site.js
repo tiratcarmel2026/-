@@ -207,6 +207,7 @@
     $('vList').setAttribute('aria-pressed', String(state.view === 'list'));
     $('fOpen').checked = state.open; $('fWa').checked = state.wa; $('fDel').checked = state.del;
     if (document.activeElement !== $('q')) $('q').value = state.q;
+    $('qClear').hidden = !$('q').value;
     $('heroCat').value = state.cat; $('sort').value = state.sort;
   }
 
@@ -365,4 +366,24 @@
       note.className = 'formnote ok'; note.textContent = 'תודה! הבקשה התקבלה, ונציג המינהלת יחזור אליכם בהקדם.';
     });
   });
+
+  /* ---------- v5 UX touches ---------- */
+  var body = document.body;
+  function onScroll() { var y = window.scrollY || 0; body.classList.toggle('scrolled', y > 140); body.classList.toggle('far', y > 900); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  function syncClear() { $('qClear').hidden = !$('q').value; }
+  $('q').addEventListener('input', syncClear);
+  $('qClear').addEventListener('click', function () { $('q').value = ''; state.q = ''; syncClear(); render(); $('q').focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (sheet.open) return;
+    e.preventDefault(); $('q').focus(); $('q').select();
+  });
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.tracks .wrap, .featured .wrap, .directory .sec-head, .join-copy, .joinform, .site-footer .wrap').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  }
 })();

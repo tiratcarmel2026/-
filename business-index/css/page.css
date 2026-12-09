@@ -30,3 +30,12 @@
 .doc-foot { padding-block: 24px; }
 .doc-foot .legal a { color: inherit; }
 @media (max-width: 620px) { .nav { display: flex; } .nav a { padding: 6px 9px; font-size: 15px; } }
+/* v5: soft colour wash behind the page title */
+.doc { position: relative; background:
+  radial-gradient(520px 300px at 100% 0%, rgba(26, 100, 165, .10), transparent 70%),
+  radial-gradient(420px 260px at 30% 0%, rgba(211, 21, 122, .07), transparent 70%),
+  radial-gradient(480px 300px at 0% 0%, rgba(47, 168, 100, .09), transparent 70%) no-repeat;
+  background-size: 100% 380px; }
+.doc h1 { position: relative; padding-bottom: 14px; }
+.doc h1::after { content: ""; position: absolute; right: 0; bottom: 0; width: 72px; height: 5px; border-radius: 5px; background: linear-gradient(90deg, var(--m-blue), var(--m-pink) 55%, var(--m-green)); }
+.doc section { background: #fff; }
