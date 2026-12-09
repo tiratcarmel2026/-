@@ -391,7 +391,28 @@
   (function () {
     var fr = $('shopsFrame'), box = $('stageFrame');
     if (!fr || !box) return;
-    function load() { if (!fr.src) fr.src = fr.getAttribute('data-src'); }
+    var blocked = false, checked = null;
+    function check() {
+      if (!checked) checked = fetch('/api/frame-check').then(function (r) { return r.json(); })
+        .then(function (j) { return !!j.frameable; }).catch(function () { return true; });
+      return checked;
+    }
+    function showCard() {
+      blocked = true; box.classList.add('blocked');
+      var c = document.createElement('a');
+      c.className = 'stage-card'; c.href = 'https://shops-city.co.il'; c.target = '_blank'; c.rel = 'noopener';
+      c.innerHTML = '<span class="sc-bag" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M24 24v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#D3157A" stroke-width="4" stroke-linecap="round"/><path d="M14 22h36l-3 34H17z" fill="#D3157A"/><path d="M27 40l4 4 8-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '<span class="sc-title">Shops בעיר</span>' +
+        '<span class="sc-sub">כל החנויות של טירת כרמל, מבצעים וקנייה מקומית — באתר הקניון הדיגיטלי</span>' +
+        '<span class="sc-tags" aria-hidden="true"><i>אופנה</i><i>מזון</i><i>בית וגן</i><i>מתנות</i><i>שירותים</i></span>' +
+        '<span class="btn shops sc-go">כניסה לקניון הדיגיטלי ←</span><span class="sc-url">shops-city.co.il</span>';
+      box.querySelector('.browser-body').appendChild(c);
+      if ($('stageFull')) $('stageFull').hidden = true;
+    }
+    function load() {
+      if (fr.src || blocked) return;
+      check().then(function (ok) { if (ok) fr.src = fr.getAttribute('data-src'); else { fr.remove(); showCard(); } });
+    }
     if ('IntersectionObserver' in window) {
       var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '600px 0px' });
       o.observe(box);
@@ -399,7 +420,7 @@
     fr.addEventListener('load', function () { box.classList.add('loaded'); });
     function setFull(on) {
       box.classList.toggle('is-full', on); document.body.classList.toggle('stage-open', on);
-      $('stageExit').tabIndex = on ? 0 : -1; if (on) { load(); $('stageExit').focus(); } else $('stageFull').focus();
+      if (on && blocked) return; $('stageExit').tabIndex = on ? 0 : -1; if (on) { load(); $('stageExit').focus(); } else $('stageFull').focus();
     }
     $('stageFull').addEventListener('click', function () { setFull(true); });
     $('stageExit').addEventListener('click', function () { setFull(false); });
