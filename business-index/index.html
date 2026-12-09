@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=5">
-<link rel="stylesheet" href="css/site.css?v=5">
-<link rel="stylesheet" href="css/a11y.css?v=5">
-<script src="js/a11y.js?v=5"></script>
+<link rel="stylesheet" href="css/base.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/a11y.css?v=6">
+<script src="js/a11y.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#directory">דילוג לאינדקס העסקים</a>
@@ -49,6 +49,7 @@
         <a href="#directory">אינדקס העסקים</a>
         <a href="#featured">מומלצים</a>
         <a href="#tracks">מסלולים</a>
+        <a href="#shops" class="nav-shops">Shops בעיר</a>
         <a href="#contact">יצירת קשר</a>
       </nav>
       <span class="notice" id="notice" hidden></span>
@@ -95,6 +96,37 @@
 
 <section class="tracks" id="tracks" aria-label="מסלולי המינהלת">
   <div class="wrap"><div class="track-grid" id="trackGrid"></div></div>
+</section>
+
+<section class="stage" id="shops" aria-labelledby="stageTitle">
+  <div class="wrap">
+    <div class="stage-head">
+      <div>
+        <span class="eyebrow shops">Shops בעיר</span>
+        <h2 id="stageTitle">הקניון הדיגיטלי של טירת כרמל</h2>
+        <p>חנויות העיר במקום אחד: מוצרים, מבצעים וקנייה מהעסקים המקומיים בלי לצאת מהבית.</p>
+      </div>
+      <div class="stage-actions">
+        <button class="btn ghost" type="button" id="stageFull"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>מסך מלא</button>
+        <a class="btn ghost" href="shops.html">עמוד Shops בעיר</a>
+        <a class="btn shops" href="https://shops-city.co.il" target="_blank" rel="noopener">לאתר המלא<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      </div>
+    </div>
+    <div class="browser" id="stageFrame">
+      <div class="browser-bar" aria-hidden="true">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>shops-city.co.il</span>
+        <button type="button" class="bar-close" id="stageExit" tabindex="-1">✕</button>
+      </div>
+      <div class="browser-body">
+        <div class="stage-fallback">
+          <p>טוען את Shops בעיר…</p>
+          <a class="btn shops" href="https://shops-city.co.il" target="_blank" rel="noopener">לא נטען? פתחו בחלון חדש</a>
+        </div>
+        <iframe id="shopsFrame" title="Shops בעיר — הקניון הדיגיטלי של טירת כרמל" data-src="https://shops-city.co.il" loading="lazy" allow="clipboard-write; payment; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="featured" id="featured" aria-labelledby="featTitle" hidden>
@@ -241,6 +273,6 @@
 <script>window.supabase||document.write('<script src="js/vendor/supabase.js"><\/script>')</script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 </body>
 </html>

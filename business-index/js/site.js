@@ -386,4 +386,24 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.tracks .wrap, .featured .wrap, .directory .sec-head, .join-copy, .joinform, .site-footer .wrap').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   }
+
+  // v6: Shops בעיר stage — lazy-load iframe, fullscreen
+  (function () {
+    var fr = $('shopsFrame'), box = $('stageFrame');
+    if (!fr || !box) return;
+    function load() { if (!fr.src) fr.src = fr.getAttribute('data-src'); }
+    if ('IntersectionObserver' in window) {
+      var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '600px 0px' });
+      o.observe(box);
+    } else load();
+    fr.addEventListener('load', function () { box.classList.add('loaded'); });
+    function setFull(on) {
+      box.classList.toggle('is-full', on); document.body.classList.toggle('stage-open', on);
+      $('stageExit').tabIndex = on ? 0 : -1; if (on) { load(); $('stageExit').focus(); } else $('stageFull').focus();
+    }
+    $('stageFull').addEventListener('click', function () { setFull(true); });
+    $('stageExit').addEventListener('click', function () { setFull(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-full')) setFull(false); });
+    document.querySelectorAll('a[href="#shops"]').forEach(function (a) { a.addEventListener('click', load); });
+  })();
 })();
