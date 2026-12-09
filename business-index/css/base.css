@@ -5,16 +5,22 @@
    ============================================================ */
 :root {
   color-scheme: light;
-  /* city brand */
-  --navy: #005589;
-  --navy-deep: #003A5E;
-  --cyan: #00BFDD;
-  --sea: #00A8CB;
-  --yellow: #F5BD17;
-  --lime: #BFD330;
-  --arc-orange: #FFA300;
-  --arc-green: #91B500;
-  --arc-blue: #089CE5;
+  /* administration palette (from the מינהלת logo ribbon). Legacy token names
+     are kept so every component follows: navy/sea/cyan = ribbon blues,
+     yellow = ribbon magenta (accent / CTA), lime = ribbon green. */
+  --m-blue: #1A64A5;
+  --m-pink: #D3157A;
+  --m-green: #2FA864;
+  --m-grey: #3F413E;
+  --navy: #1A5C9A;
+  --navy-deep: #12416F;
+  --sea: #1A64A5;
+  --cyan: #4180B6;
+  --yellow: #D3157A;
+  --lime: #2FA864;
+  --arc-orange: #D3157A;
+  --arc-green: #2FA864;
+  --arc-blue: #4180B6;
   /* administration tracks */
   --shops: #D3157A;
   --biz: #1D5FAE;
@@ -26,8 +32,8 @@
   --line: #D9E3E8;
   --line-2: #E8EFF2;
   --bg: #FFFFFF;
-  --tint: #EEF8FB;
-  --tint-2: #F6FAFB;
+  --tint: #F1F5FA;
+  --tint-2: #F8FAFC;
 
   --open: #157A41;   --open-bg: #E3F4E9;
   --closed: #B3204F; --closed-bg: #FBE7EE;
@@ -76,8 +82,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; text-wrap: balance; font-weight: 
   background: var(--navy); color: #fff; transition: background .15s, border-color .15s, color .15s;
 }
 .btn:hover { background: var(--navy-deep); }
-.btn.yellow { background: var(--yellow); color: var(--ink); }
-.btn.yellow:hover { background: #E8AE00; }
+.btn.yellow { background: var(--yellow); color: #fff; }
+.btn.yellow:hover { background: #B00F65; }
 .btn.ghost { background: #fff; color: var(--navy); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--navy); }
 .btn.danger { background: #fff; color: var(--closed); border-color: #F0C3D2; }
