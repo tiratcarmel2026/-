@@ -44,3 +44,9 @@ python3 -m http.server 8000
 ```
 
 אין שלב בנייה. הספריות (`supabase-js`, `SheetJS`) נמצאות ב־`js/vendor`.
+
+## פריסה (Vercel)
+
+- כתובת: https://tirat-carmel-business-index.vercel.app (ניהול: `/admin`)
+- הפריסה הנוכחית היא פריסה ישירה (לא מחוברת ל-GitHub). קבצי ה-HTML יושבים ב-Vercel; קבצי ה-CSS/JS והתמונות יושבים ב-Supabase Storage (bucket `site`, תיקייה `app/`) ו-Vercel מגיש אותם דרך rewrites.
+- לפריסה אוטומטית מכל push: להתקין את Vercel GitHub App על הריפו ולחבר את הפרויקט עם Root Directory = `business-index`.

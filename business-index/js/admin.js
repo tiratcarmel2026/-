@@ -499,7 +499,13 @@
     if (window.XLSX) return Promise.resolve();
     if (xlsxReady) return xlsxReady;
     xlsxReady = new Promise(function (res, rej) {
-      var s = document.createElement('script'); s.src = 'js/vendor/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      var srcs = ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'js/vendor/xlsx.full.min.js'];
+      (function next(i) {
+        if (i >= srcs.length) { xlsxReady = null; return rej(new Error('xlsx load failed')); }
+        var s = document.createElement('script'); s.src = srcs[i];
+        s.onload = res; s.onerror = function () { s.remove(); next(i + 1); };
+        document.head.appendChild(s);
+      })(0);
     });
     return xlsxReady;
   }
