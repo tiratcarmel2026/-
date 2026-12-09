@@ -425,7 +425,7 @@
   });
 
   /* ================= settings ================= */
-  var SKEYS = ['hero_title', 'hero_lead', 'notice', 'areas', 'org_name', 'org_address', 'org_phone', 'org_whatsapp', 'org_email'];
+  var SKEYS = ['hero_title', 'hero_lead', 'notice', 'areas', 'org_name', 'org_address', 'org_phone', 'org_whatsapp', 'org_email', 'acc_name', 'acc_phone', 'acc_email'];
   function renderSettings() { SKEYS.forEach(function (k) { $('s_' + k).value = S.settings[k] || ''; }); }
   $('setForm').addEventListener('submit', function (e) {
     e.preventDefault();

@@ -10,10 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/base.css?v=4">
+<link rel="stylesheet" href="css/admin.css?v=4">
+<link rel="stylesheet" href="css/a11y.css?v=4">
+<script src="js/a11y.js?v=4"></script>
 </head>
-<body>
+<body data-no-cookie-bar>
 
 <!-- ============ login ============ -->
 <section class="login" id="loginView" hidden>
@@ -134,6 +136,10 @@
         <div class="field"><label for="s_org_phone">טלפון</label><input id="s_org_phone" dir="ltr" maxlength="40"></div>
         <div class="field"><label for="s_org_whatsapp">ווטסאפ</label><input id="s_org_whatsapp" dir="ltr" maxlength="40"></div>
         <div class="field"><label for="s_org_email">מייל</label><input id="s_org_email" dir="ltr" maxlength="120"></div>
+        <div class="field full"><h3 class="set-sub">רכז/ת נגישות</h3><span class="hint">מוצג בהצהרת הנגישות. אם משאירים ריק, יוצגו פרטי הקשר של המינהלת.</span></div>
+        <div class="field"><label for="s_acc_name">שם</label><input id="s_acc_name" maxlength="80"></div>
+        <div class="field"><label for="s_acc_phone">טלפון</label><input id="s_acc_phone" dir="ltr" maxlength="40"></div>
+        <div class="field"><label for="s_acc_email">מייל</label><input id="s_acc_email" dir="ltr" maxlength="120"></div>
         <div class="field full"><button class="btn" type="submit">שמירת ההגדרות</button></div>
       </form>
     </section>
@@ -259,6 +265,6 @@
 <script>window.supabase||document.write('<script src="js/vendor/supabase.js"><\/script>')</script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
-<script src="js/admin.js"></script>
+<script src="js/admin.js?v=4"></script>
 </body>
 </html>

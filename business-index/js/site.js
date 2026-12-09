@@ -247,11 +247,17 @@
       '<button type="button" data-vcard>' + I.card + 'שמירה באנשי הקשר</button></div>' +
       ((b.tags && b.tags.length) ? '<h4 style="margin-top:18px">מאפיינים</h4><div class="tags">' + b.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '</div><div><h4>שעות פעילות</h4>' + hoursHtml + '</div></div>' +
-      (b.address ? '<div><h4>מיקום</h4><div class="mapbox"><iframe title="מפה: ' + esc(b.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(TC.mapEmbed(b)) + '"></iframe></div></div>' : '') +
+      (b.address ? '<div><h4>מיקום</h4><div class="mapbox">' + mapHtml(b) + '</div></div>' : '') +
       '</div>';
     if (!sheet.open) { if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', ''); }
     if (!fromHash) { try { history.replaceState(null, '', '#biz-' + b.slug); } catch (e) {} }
     track(b, 'view');
+  }
+  // Google Maps sets third-party cookies: embed it only with consent, otherwise on request.
+  function mapIframe(b) { return '<iframe title="מפה: ' + esc(b.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(TC.mapEmbed(b)) + '"></iframe>'; }
+  function mapHtml(b) {
+    if (window.TC_CONSENT && window.TC_CONSENT.allowsThirdParty()) return mapIframe(b);
+    return '<div class="map-gate"><p>המפה מוצגת על ידי Google ועשויה לשמור עוגיות.</p><button type="button" class="btn ghost sm" data-loadmap>הצגת המפה</button></div>';
   }
   function closeSheet() { if (sheet.open) { if (typeof sheet.close === 'function') sheet.close(); else sheet.removeAttribute('open'); } }
   sheet.addEventListener('close', function () {
@@ -262,6 +268,7 @@
     if (e.target === sheet || e.target.closest('[data-close]')) closeSheet();
     if (e.target.closest('[data-share]') && current) share(current);
     if (e.target.closest('[data-vcard]') && current) vcard(current);
+    if (e.target.closest('[data-loadmap]') && current) { var mb = sheet.querySelector('.mapbox'); if (mb) mb.innerHTML = mapIframe(current); }
   });
 
   function share(b) {
