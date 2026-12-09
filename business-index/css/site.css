@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap");
 /* Public site. Layout: ribbon stripe → white header with both logos centred →
    nav bar → white hero → tracks → featured → filter rail + cards → join → footer.
    Colours: the administration logo ribbon (blue / magenta / green) on white. */
@@ -794,3 +795,103 @@ body.stage-open { overflow: hidden; }
   .join { margin-bottom: 36px; padding-block: 44px 48px; }
 }
 @media print { .hero, .hero[class], .stage, .join { background: #fff !important; color: #000; } }
+
+/* =================================================================
+   v7.2 — light and clean, in the Shops בעיר site's language:
+   white page, Heebo, one dark-navy rounded banner, pink actions,
+   category tiles, soft rounded cards. Logo colours stay on tracks.
+   ================================================================= */
+:root { --sp-pink: #EC008C; --sp-pink-d: #BF1E62; --sp-navy: #001730; --sp-ink: #0A0A0A; --sp-grey: #6B7280; --sp-line: #E5E5E5; --sp-soft: #F9FAFB; }
+body, button, input, select, textarea { font-family: "Heebo", "Assistant", system-ui, sans-serif; }
+body { color: var(--sp-ink); background: #fff; }
+h1, h2, h3, h4 { font-family: "Heebo", "Assistant", sans-serif; }
+
+/* header */
+.navbar { border-block: 1px solid var(--sp-line); }
+.nav a { color: #374151; font-weight: 500; }
+.nav a:hover { background: transparent; color: var(--sp-pink); }
+.notice { background: rgba(236, 0, 140, .08); color: var(--sp-pink-d); font-weight: 500; }
+.join-cta, .btn.shops { background: var(--sp-pink); border-color: var(--sp-pink); border-radius: 8px; }
+.join-cta:hover { background: var(--sp-pink-d); }
+
+/* hero: white page, one navy banner */
+.hero, .hero[class] { background: #fff; background-image: none; color: #fff; }
+.hero .wrap.hero-grid { background: var(--sp-navy); border-radius: 24px; margin-block: 24px 8px; padding: 56px clamp(20px, 4vw, 56px) 52px;
+  background-image: radial-gradient(60% 80% at 100% 0, rgba(0, 191, 221, .14), transparent 70%), radial-gradient(50% 70% at 0 100%, rgba(236, 0, 140, .16), transparent 70%); }
+.hero h1 { text-shadow: none; font-weight: 300; }
+.hero h1 .hv { background: none; -webkit-text-fill-color: #fff; color: #fff; font-weight: 800; }
+.hero h1 .lt { font-weight: 300; }
+.hero .lead { color: #C7D2E0; font-weight: 400; }
+.search { background: #fff; border: 1px solid var(--sp-line); border-radius: 12px; box-shadow: none; padding: 5px; }
+.search:focus-within { box-shadow: 0 0 0 3px rgba(236, 0, 140, .3); }
+.search .btn { background: var(--sp-pink); box-shadow: none; border-radius: 8px; }
+.search .btn:hover { background: var(--sp-pink-d); }
+.hero-meta { color: #C7D2E0; }
+.hero-meta .open-n { background: #22C55E; color: #fff; border: 0; box-shadow: none; padding: 0 8px; border-radius: 6px; }
+/* category tiles */
+.quick { gap: 10px; }
+.quick button { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; min-width: 104px; padding: 14px 12px 12px; border-radius: 16px;
+  background: #fff; border: 1px solid #F3F4F6; color: var(--sp-ink); font-weight: 700; font-size: 14px; backdrop-filter: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.quick button::before { content: ""; width: 44px; height: 44px; border-radius: 12px; background: rgba(236, 0, 140, .08) no-repeat center / 22px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EC008C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cpath d='M3 6h18M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E"); }
+.quick button:hover { background: #fff; color: var(--sp-pink); border-color: rgba(236, 0, 140, .35); box-shadow: 0 6px 18px -8px rgba(236, 0, 140, .45); transform: translateY(-2px); }
+.track .fold { filter: none; }
+.track:hover .fold { filter: brightness(1.08); }
+.track.t-shops::before, .track.t-space::before { background: #3A4A5E; }
+.rn-arrow { filter: none; }
+@media (max-width: 900px) {
+  .hero .wrap.hero-grid { margin-inline: 10px; border-radius: 20px; padding: 36px 18px 32px; }
+  .quick button { min-width: 0; flex: 1 1 calc(33% - 10px); }
+}
+
+/* section titles */
+.sec-head h2, .stage-head h2 { color: var(--sp-ink); font-weight: 800; }
+.sec-head p { color: var(--sp-grey); }
+
+/* Shops בעיר: light pink panel */
+.stage { background: #FFF5FA; background-image: none; color: var(--sp-ink); border: 1px solid rgba(236, 0, 140, .12); margin-top: 40px; }
+.stage-head h2 { color: var(--sp-ink); font-weight: 300; } .stage-head h2 b { color: var(--sp-pink); font-weight: 800; }
+.stage-head p { color: var(--sp-grey); }
+.stage .stage-actions .btn.shops { background: var(--sp-pink); color: #fff; border-color: var(--sp-pink); border-radius: 8px; }
+.stage .btn.ghost { background: #fff; color: var(--sp-ink); border: 1px solid var(--sp-line); border-radius: 8px; }
+.stage .btn.ghost:hover { border-color: var(--sp-pink); color: var(--sp-pink); background: #fff; }
+.browser { box-shadow: 0 1px 3px rgba(0, 0, 0, .06), 0 20px 40px -24px rgba(0, 23, 48, .35); border: 1px solid var(--sp-line); }
+
+/* directory: Shops-style cards */
+.directory { background: #fff; }
+.filters { background: var(--sp-soft); border: 1px solid #F3F4F6; border-radius: 16px; }
+.catlist button[aria-pressed="true"] { background: rgba(236, 0, 140, .08); color: var(--sp-pink-d); }
+.chip[aria-pressed="true"] { background: var(--sp-pink); border-color: var(--sp-pink); }
+.switch input:checked { background: var(--sp-pink); }
+.card { border: 1px solid #F3F4F6; border-radius: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.card:hover { transform: translateY(-2px); border-color: #F3F4F6; box-shadow: 0 12px 28px -14px rgba(0, 23, 48, .28); }
+.card::before { content: none; }
+.card h3 { color: var(--sp-ink); font-weight: 700; }
+.avatar { background: rgba(236, 0, 140, .08); color: var(--sp-pink); border-radius: 12px; }
+.card.t-biz .avatar { background: rgba(26, 100, 165, .09); color: var(--m-blue); }
+.card.t-space .avatar { background: rgba(47, 168, 100, .1); color: var(--m-green); }
+.avatar.img { background: #fff; }
+.act { border-radius: 8px; border-color: var(--sp-line); }
+.act.wa { background: #22C55E; border-color: #22C55E; }
+.card .more { color: var(--sp-pink); font-weight: 700; }
+.card .more:hover { background: rgba(236, 0, 140, .05); color: var(--sp-pink-d); }
+.feat { border-radius: 16px; border: 1px solid #F3F4F6; border-top: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.toolbar .count { color: var(--sp-ink); }
+
+/* join: soft grey panel */
+.join { background: var(--sp-soft); background-image: none; color: var(--sp-ink); border: 1px solid #F3F4F6; }
+.join h2 { color: var(--sp-ink); -webkit-text-fill-color: var(--sp-ink); }
+.join-copy > p, .steps span { color: var(--sp-grey); }
+.steps li::before { background: var(--sp-pink) !important; color: #fff; border-radius: 10px; }
+.joinform { border: 1px solid var(--sp-line); box-shadow: 0 1px 3px rgba(0, 0, 0, .06); border-radius: 16px; }
+.joinform .btn.yellow { background: var(--sp-pink); box-shadow: none; border-radius: 8px; }
+
+/* footer */
+.site-footer { box-shadow: none; border-top: 1px solid var(--sp-line); background: #fff; }
+.site-footer h4 { color: var(--sp-ink); }
+.f-list a:hover { color: var(--sp-pink); }
+.slogan { color: var(--sp-navy); }
+.quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 640px; }
+.quick button { min-width: 0; font-size: 13px; padding-inline: 6px; }
+@media (max-width: 900px) { .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.quick { align-items: stretch; } .quick button { justify-content: flex-start; }
