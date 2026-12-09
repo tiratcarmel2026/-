@@ -895,3 +895,70 @@ h1, h2, h3, h4 { font-family: "Heebo", "Assistant", sans-serif; }
 .quick button { min-width: 0; font-size: 13px; padding-inline: 6px; }
 @media (max-width: 900px) { .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .quick { align-items: stretch; } .quick button { justify-content: flex-start; }
+
+/* =================================================================
+   v7.3 polish — audit fixes:
+   1. contrast: action pink moved to the logo pink #D3157A (white text 4.9:1),
+      pink text to #A80F60 (7:1); grey copy to #5B6170 (6:1).
+   2. category tiles get their own icon, tinted by track (Shops pink /
+      Biz blue / Space green) so the logo colour system reads everywhere.
+   3. one consistent focus ring; calmer card chrome; tighter rhythm.
+   ================================================================= */
+:root { --sp-pink: #D3157A; --sp-pink-d: #A80F60; --sp-grey: #5B6170; }
+:focus-visible { outline: 3px solid var(--sp-pink); outline-offset: 2px; }
+.card h3 button:focus-visible, .track:focus-visible .fold { outline: 3px solid #F5BD17; outline-offset: 2px; }
+.notice { color: var(--sp-pink-d); }
+.nav a:hover, .f-list a:hover { color: var(--sp-pink-d); }
+.card .more, .catlist button[aria-pressed="true"], .linkbtn { color: var(--sp-pink-d); }
+.linkbtn:hover { color: var(--sp-pink); }
+.hero-meta { color: #D5DEEA; }
+.hero .lead { color: #D5DEEA; }
+.stage-head h2 b { color: var(--sp-pink); }
+.card .desc, .sec-head p, .stage-head p, .join-copy > p, .steps span { color: var(--sp-grey); }
+/* tiles */
+.quick button::before { background-size: 22px; transition: transform .2s; }
+.quick button:hover::before { transform: scale(1.08); }
+.quick button { transition: transform .2s, box-shadow .2s, border-color .2s, color .2s; }
+.quick button:hover { color: var(--ink); }
+
+.quick button[data-cat="food"]::before { background-color: rgba(211,21,122,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D3157A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7'/%3E%3C/svg%3E"); }
+.quick button[data-cat="food"]:hover { border-color: #D3157A55; box-shadow: 0 8px 20px -10px #D3157A88; }
+.quick button[data-cat="grocery"]::before { background-color: rgba(211,21,122,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D3157A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.6L22 7H5.1'/%3E%3C/svg%3E"); }
+.quick button[data-cat="grocery"]:hover { border-color: #D3157A55; box-shadow: 0 8px 20px -10px #D3157A88; }
+.quick button[data-cat="retail"]::before { background-color: rgba(211,21,122,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D3157A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E"); }
+.quick button[data-cat="retail"]:hover { border-color: #D3157A55; box-shadow: 0 8px 20px -10px #D3157A88; }
+.quick button[data-cat="beauty"]::before { background-color: rgba(26,100,165,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A64A5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'/%3E%3C/svg%3E"); }
+.quick button[data-cat="beauty"]:hover { border-color: #1A64A555; box-shadow: 0 8px 20px -10px #1A64A588; }
+.quick button[data-cat="health"]::before { background-color: rgba(26,100,165,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A64A5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7ZM3.2 12h6.3l.5-1 2 4.5 2-7 1.5 3.5h5.3'/%3E%3C/svg%3E"); }
+.quick button[data-cat="health"]:hover { border-color: #1A64A555; box-shadow: 0 8px 20px -10px #1A64A588; }
+.quick button[data-cat="pro"]::before { background-color: rgba(26,100,165,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A64A5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'/%3E%3C/svg%3E"); }
+.quick button[data-cat="pro"]:hover { border-color: #1A64A555; box-shadow: 0 8px 20px -10px #1A64A588; }
+.quick button[data-cat="auto"]::before { background-color: rgba(26,100,165,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A64A5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10l-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9 17h6M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'/%3E%3C/svg%3E"); }
+.quick button[data-cat="auto"]:hover { border-color: #1A64A555; box-shadow: 0 8px 20px -10px #1A64A588; }
+.quick button[data-cat="home"]::before { background-color: rgba(26,100,165,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A64A5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10 12 3l9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10'/%3E%3C/svg%3E"); }
+.quick button[data-cat="home"]:hover { border-color: #1A64A555; box-shadow: 0 8px 20px -10px #1A64A588; }
+.quick button[data-cat="edu"]::before { background-color: rgba(26,100,165,.09); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A64A5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E"); }
+.quick button[data-cat="edu"]:hover { border-color: #1A64A555; box-shadow: 0 8px 20px -10px #1A64A588; }
+.quick button[data-cat="cowork"]::before { background-color: rgba(47,168,100,.11); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F7F49' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.3 2.6a1 1 0 0 1-.9 1.4H3.6a1 1 0 0 1-.9-1.4L4 16'/%3E%3C/svg%3E"); }
+.quick button[data-cat="cowork"]:hover { border-color: #1F7F4955; box-shadow: 0 8px 20px -10px #1F7F4988; }
+.quick button[data-cat="industry"]::before { background-color: rgba(47,168,100,.11); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F7F49' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM17 18h1M12 18h1M7 18h1'/%3E%3C/svg%3E"); }
+.quick button[data-cat="industry"]:hover { border-color: #1F7F4955; box-shadow: 0 8px 20px -10px #1F7F4988; }
+
+/* cards: quieter chrome, clearer hierarchy */
+.card .top { padding: 20px 20px 10px; }
+.card h3 { font-size: 19px; }
+.card .facts { font-size: 15px; color: #374151; }
+.socials { padding-top: 10px; }
+.soc { width: 32px; height: 32px; border-radius: 8px; border-color: #ECEDEF; }
+.soc:hover { color: var(--sp-pink-d); border-color: var(--sp-pink); }
+.actions { padding: 14px 20px 16px; gap: 8px; }
+.act { font-weight: 600; }
+.act:hover { border-color: #C9CDD3; background: #fff; }
+.card .more { border-top-color: #F3F4F6; }
+.results { gap: 18px; }
+/* section rhythm */
+.directory { padding-top: 64px; }
+.featured { padding-top: 48px; }
+.join { padding-block: 56px 60px; }
+@media (prefers-reduced-motion: reduce) { .quick button:hover, .quick button:hover::before { transform: none; } }
+

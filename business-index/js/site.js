@@ -402,7 +402,7 @@
         '<span class="sc-title">Shops בעיר</span>' +
         '<span class="sc-sub">כל החנויות של טירת כרמל, מבצעים וקנייה מקומית — באתר הקניון הדיגיטלי</span>' +
         '<span class="sc-tags" aria-hidden="true"><i>אופנה</i><i>מזון</i><i>בית וגן</i><i>מתנות</i><i>שירותים</i></span>' +
-        '<span class="btn shops sc-go">כניסה לקניון הדיגיטלי ←</span><span class="sc-url">shops-city.co.il</span>';
+        '<span class="btn shops sc-go">כניסה לקניון הדיגיטלי</span><span class="sc-url">shops-city.co.il</span>';
       box.querySelector('.browser-body').appendChild(c);
       if ($('stageFull')) $('stageFull').hidden = true;
     }
