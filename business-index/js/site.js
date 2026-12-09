@@ -37,7 +37,13 @@
   });
 
   function applySettings() {
-    if (SETTINGS.hero_title) $('heroTitle').textContent = SETTINGS.hero_title;
+    if (SETTINGS.hero_title) {
+      // stack the title like the administration logo: light / extra-bold / light
+      var w = String(SETTINGS.hero_title).trim().split(/\s+/), k = w.length >= 4 ? Math.round(w.length * 2 / 7) : 0;
+      $('heroTitle').innerHTML = k ? '<span class="lt">' + esc(w.slice(0, k).join(' ')) + '</span> <span class="hv">' +
+        esc(w.slice(k, w.length - k).join(' ')) + '</span> <span class="lt">' + esc(w.slice(w.length - k).join(' ')) + '</span>'
+        : '<span class="hv">' + esc(w.join(' ')) + '</span>';
+    }
     if (SETTINGS.hero_lead) $('heroLead').textContent = SETTINGS.hero_lead;
     if (SETTINGS.notice) { $('notice').textContent = SETTINGS.notice; $('notice').hidden = false; }
     if (SETTINGS.org_name) $('orgName').textContent = SETTINGS.org_name;
@@ -65,9 +71,8 @@
       var n = BIZ.filter(function (b) { return trackOf(b) === k; }).length;
       var p = t.label.split(' ');
       return '<button type="button" class="track t-' + k + '" data-track="' + k + '" aria-pressed="false">' +
-        '<span class="badge">' + I[k] + '</span>' +
-        '<span><h3><span dir="ltr">' + esc(p[0]) + '</span> ' + esc(p.slice(1).join(' ')) + '</h3><p>' + esc(t.he) + '</p></span>' +
-        '<span class="n">' + n + '</span></button>';
+        '<span class="fold"><span class="tl"><b dir="ltr">' + esc(p[0]) + '</b> ' + esc(p.slice(1).join(' ')) + '</span>' +
+        '<span class="th">' + n + ' עסקים · ' + esc(t.he) + '</span></span></button>';
     }).join('');
 
     $('areaChips').innerHTML = ['הכול'].concat(AREAS).map(function (a, i) {
@@ -143,12 +148,12 @@
     });
     return out;
   }
-  function actions(b) {
+  function actions(b, compact) {
     var s = esc(b.slug);
-    return (b.phone ? '<a class="act call" href="' + TC.telHref(b.phone) + '" data-track="call" data-slug="' + s + '">' + I.phone + 'חיוג</a>' : '<span class="act" aria-disabled="true">' + I.phone + 'חיוג</span>') +
-      (b.whatsapp ? '<a class="act wa" href="' + TC.waHref(b) + '" target="_blank" rel="noopener" data-track="whatsapp" data-slug="' + s + '">' + I.wa + 'ווטסאפ</a>' : '<span class="act" aria-disabled="true">' + I.wa + 'ווטסאפ</span>') +
-      '<a class="act gmaps" href="' + TC.gmapsHref(b) + '" target="_blank" rel="noopener" data-track="maps" data-slug="' + s + '">' + I.map + 'גוגל מפות</a>' +
-      '<a class="act waze" href="' + TC.wazeHref(b) + '" target="_blank" rel="noopener" data-track="waze" data-slug="' + s + '">' + I.waze + 'וויז</a>';
+    return (b.phone ? '<a class="act call" href="' + TC.telHref(b.phone) + '" data-track="call" data-slug="' + s + '">' + I.phone + 'חיוג</a>' : (compact ? '' : '<span class="act" aria-disabled="true">' + I.phone + 'חיוג</span>')) +
+      (b.whatsapp ? '<a class="act wa" href="' + TC.waHref(b) + '" target="_blank" rel="noopener" data-track="whatsapp" data-slug="' + s + '">' + I.wa + 'ווטסאפ</a>' : (compact ? '' : '<span class="act" aria-disabled="true">' + I.wa + 'ווטסאפ</span>')) +
+      '<a class="act gmaps" href="' + TC.gmapsHref(b) + '" target="_blank" rel="noopener" data-track="maps" data-slug="' + s + '">' + I.map + (compact ? 'ניווט' : 'גוגל מפות') + '</a>' +
+      (compact ? '' : '<a class="act waze" href="' + TC.wazeHref(b) + '" target="_blank" rel="noopener" data-track="waze" data-slug="' + s + '">' + I.waze + 'וויז</a>');
   }
   function card(b) {
     var c = catById[b.category_id] || { label: '' }, st = TC.status(b.hours), soc = socialLinks(b, 'soc');
@@ -160,11 +165,9 @@
       (b.description ? '<p class="desc">' + esc(b.description) + '</p>' : '') +
       '<ul class="facts">' +
       (b.address ? '<li>' + I.pin + '<span>' + esc(b.address) + '</span></li>' : '') +
-      (b.phone ? '<li>' + I.phone + '<a href="' + TC.telHref(b.phone) + '" class="ltr" data-track="call" data-slug="' + esc(b.slug) + '">' + esc(b.phone) + '</a></li>' : '') +
-      (b.email ? '<li>' + I.mail + '<a href="mailto:' + esc(b.email) + '" class="ltr" style="overflow-wrap:anywhere" data-track="email" data-slug="' + esc(b.slug) + '">' + esc(b.email) + '</a></li>' : '') +
       '</ul>' +
       (soc ? '<div class="socials">' + soc + '</div>' : '') +
-      '<div class="actions-wrap"><div class="actions">' + actions(b) + '</div>' +
+      '<div class="actions-wrap"><div class="actions">' + actions(b, true) + '</div>' +
       '<button type="button" class="more" data-open="' + esc(b.slug) + '">כל הפרטים, שעות פעילות ומפה</button></div>' +
       '</article>';
   }
@@ -380,12 +383,6 @@
     if (sheet.open) return;
     e.preventDefault(); $('q').focus(); $('q').select();
   });
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.tracks .wrap, .featured .wrap, .directory .sec-head, .join-copy, .joinform, .site-footer .wrap').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
-  }
 
   // v6: Shops בעיר stage — lazy-load iframe, fullscreen
   (function () {

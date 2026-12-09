@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=6">
-<link rel="stylesheet" href="css/site.css?v=6">
-<link rel="stylesheet" href="css/a11y.css?v=6">
-<script src="js/a11y.js?v=6"></script>
+<link rel="stylesheet" href="css/base.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/a11y.css?v=7">
+<script src="js/a11y.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#directory">דילוג לאינדקס העסקים</a>
@@ -59,43 +59,29 @@
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-  <svg class="rib-art rib-hero" viewBox="20 -50 220 380" aria-hidden="true" focusable="false">
-    <polygon points="160,198 40,168 40,212 160,242" fill="#3F413E"/>
-    <polygon points="160,98 40,68 40,112 160,142" fill="#3F413E"/>
-    <polygon points="40,268 160,198 160,242 40,312" fill="#2FA864"/>
-    <polygon points="40,168 160,98 160,142 40,212" fill="#D3157A"/>
-    <polygon points="40,68 186,-17 186,27 40,112" fill="#1A64A5"/>
-    <polygon points="186,-44 186,54 232,-21" fill="#1A64A5"/>
-  </svg>
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">אינדקס העסקים העירוני</span>
-      <h1 id="heroTitle">כל העסקים של טירת כרמל במקום אחד</h1>
-      <p class="lead" id="heroLead">מחפשים מסעדה, מוסך, רואה חשבון או חלל עבודה? מצאו עסק מקומי, בדקו אם הוא פתוח עכשיו, התקשרו, שלחו ווטסאפ או נווטו אליו בלחיצה.</p>
+      <h1 id="heroTitle"><span class="lt">כל העסקים</span> <span class="hv">של טירת כרמל</span> <span class="lt">במקום אחד</span></h1>
+      <p class="lead" id="heroLead">מסעדה, מוסך, רואה חשבון או חלל עבודה: בודקים אם העסק פתוח עכשיו, מתקשרים, שולחים ווטסאפ או מנווטים אליו.</p>
       <form class="search" id="searchForm" role="search">
         <label for="q" class="q">
           <span class="sr">חיפוש עסק</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" autocomplete="off" placeholder="שם עסק, תחום או רחוב…">
+          <input id="q" type="search" autocomplete="off" placeholder="שם עסק, תחום או רחוב">
           <button type="button" class="q-clear" id="qClear" aria-label="ניקוי החיפוש" hidden>✕</button>
         </label>
         <label class="sr" for="heroCat">תחום</label>
         <select id="heroCat"><option value="">כל התחומים</option></select>
         <button class="btn" type="submit">חיפוש</button>
       </form>
-      <div class="quick" id="quick" aria-label="חיפושים מהירים"></div>
+      <p class="hero-meta"><b id="statBiz">–</b> עסקים ב־<b id="statCats">–</b> תחומים, <b id="statOpen" class="open-n">–</b> פתוחים עכשיו</p>
+      <div class="quick" id="quick" aria-label="תחומים מבוקשים"></div>
     </div>
-    <dl class="stats">
-      <div><dt>עסקים באינדקס</dt><dd id="statBiz">–</dd></div>
-      <div><dt>תחומי פעילות</dt><dd id="statCats">–</dd></div>
-      <div><dt>פתוחים עכשיו</dt><dd id="statOpen">–</dd></div>
-    </dl>
+    <nav class="ribbon-nav" id="tracks" aria-label="מסלולי המינהלת">
+      <svg class="rn-arrow" viewBox="0 0 60 50" aria-hidden="true" focusable="false"><polygon points="0,50 60,0 60,50" fill="#1A64A5"/></svg>
+      <div class="track-grid" id="trackGrid"></div>
+    </nav>
   </div>
-</section>
-
-<section class="tracks" id="tracks" aria-label="מסלולי המינהלת">
-  <div class="wrap"><div class="track-grid" id="trackGrid"></div></div>
 </section>
 
 <section class="stage" id="shops" aria-labelledby="stageTitle">
@@ -103,7 +89,7 @@
     <div class="stage-head">
       <div>
         <span class="eyebrow shops">Shops בעיר</span>
-        <h2 id="stageTitle">הקניון הדיגיטלי של טירת כרמל</h2>
+        <h2 id="stageTitle">הקניון הדיגיטלי <b>של טירת כרמל</b></h2>
         <p>חנויות העיר במקום אחד: מוצרים, מבצעים וקנייה מהעסקים המקומיים בלי לצאת מהבית.</p>
       </div>
       <div class="stage-actions">
@@ -194,14 +180,6 @@
 </main>
 
 <section class="join" id="join">
-  <svg class="rib-art rib-join" viewBox="20 -50 220 380" aria-hidden="true" focusable="false">
-    <polygon points="160,198 40,168 40,212 160,242" fill="#3F413E"/>
-    <polygon points="160,98 40,68 40,112 160,142" fill="#3F413E"/>
-    <polygon points="40,268 160,198 160,242 40,312" fill="#2FA864"/>
-    <polygon points="40,168 160,98 160,142 40,212" fill="#D3157A"/>
-    <polygon points="40,68 186,-17 186,27 40,112" fill="#1A64A5"/>
-    <polygon points="186,-44 186,54 232,-21" fill="#1A64A5"/>
-  </svg>
   <div class="wrap">
     <div class="join-copy">
       <h2>בעלי עסק בטירת כרמל? הצטרפו לאינדקס</h2>
@@ -273,6 +251,6 @@
 <script>window.supabase||document.write('<script src="js/vendor/supabase.js"><\/script>')</script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
-<script src="js/site.js?v=6"></script>
+<script src="js/site.js?v=7"></script>
 </body>
 </html>
