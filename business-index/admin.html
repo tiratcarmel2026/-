@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול אינדקס העסקים · טירת כרמל</title>
+<meta name="theme-color" content="#005589">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ============ login ============ -->
+<section class="login" id="loginView" hidden>
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="login-logos">
+      <img class="logo-img" src="assets/logo-tirat-carmel.png" alt="עיריית טירת כרמל" width="458" height="245">
+      <img class="logo-img" src="assets/logo-minhelet-mark.jpg" alt="מינהלת העסקים והצמיחה בעיר" width="427" height="295">
+    </div>
+    <h1>ניהול אינדקס העסקים</h1>
+    <p class="sub">כניסה לצוות מינהלת העסקים והצמיחה בעיר</p>
+    <div class="field"><label for="lUser">שם משתמש</label><input id="lUser" autocomplete="username" dir="ltr" required></div>
+    <div class="field"><label for="lPass">סיסמה</label><input id="lPass" type="password" autocomplete="current-password" dir="ltr" required></div>
+    <button class="btn" type="submit" id="lBtn">כניסה</button>
+    <p class="err" id="lErr" aria-live="polite"></p>
+    <a class="back" href="./">← חזרה לאתר</a>
+  </form>
+</section>
+
+<!-- ============ app ============ -->
+<div class="app" id="appView" hidden>
+  <aside class="side">
+    <div class="side-logos">
+      <img class="logo-img" src="assets/logo-tirat-carmel.png" alt="עיריית טירת כרמל" width="458" height="245">
+    </div>
+    <p class="side-title">ניהול אינדקס העסקים</p>
+    <nav class="side-nav" id="sideNav" aria-label="ניהול">
+      <button type="button" data-tab="dash">לוח בקרה</button>
+      <button type="button" data-tab="biz">עסקים <span class="pill" id="navBiz"></span></button>
+      <button type="button" data-tab="req">בקשות הצטרפות <span class="pill hot" id="navReq"></span></button>
+      <button type="button" data-tab="cats">תחומים</button>
+      <button type="button" data-tab="settings">הגדרות האתר</button>
+      <button type="button" data-tab="io">ייבוא וייצוא</button>
+      <button type="button" data-tab="users">משתמשים</button>
+    </nav>
+    <div class="side-foot">
+      <span>מחובר/ת: <b id="whoami"></b></span>
+      <a href="./" target="_blank" rel="noopener">צפייה באתר ↗</a>
+      <button type="button" class="linkish" id="logoutBtn">יציאה</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- dashboard -->
+    <section class="tab" data-panel="dash">
+      <header class="tab-head"><h1>לוח בקרה</h1><p>מבט מהיר על האינדקס ועל הפעילות ב־30 הימים האחרונים.</p></header>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>העסקים הפופולריים</h2>
+          <p class="muted">צפיות בכרטיס ולחיצות על חיוג, ווטסאפ וניווט ב־30 הימים האחרונים.</p>
+          <div class="tablewrap"><table class="tbl" id="topTable"></table></div>
+        </div>
+        <div class="panel">
+          <h2>דורש טיפול</h2>
+          <p class="muted">עסקים שחסר בהם מידע חשוב לתושבים.</p>
+          <ul class="todo" id="todoList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- businesses -->
+    <section class="tab" data-panel="biz" hidden>
+      <header class="tab-head row">
+        <div><h1>עסקים</h1><p>הוספה, עריכה, הסתרה והמלצה על עסקים באינדקס.</p></div>
+        <button class="btn yellow" type="button" id="addBiz">+ עסק חדש</button>
+      </header>
+      <div class="filterbar">
+        <input class="input" id="bq" type="search" placeholder="חיפוש לפי שם, כתובת או טלפון">
+        <select class="input" id="bcat"><option value="">כל התחומים</option></select>
+        <select class="input" id="bstate">
+          <option value="">כל המצבים</option>
+          <option value="pub">מוצגים באתר</option>
+          <option value="hidden">מוסתרים</option>
+          <option value="feat">מומלצים</option>
+          <option value="sample">נתוני דוגמה</option>
+          <option value="missing">חסר מידע</option>
+        </select>
+      </div>
+      <div class="tablewrap"><table class="tbl biz-tbl" id="bizTable"></table></div>
+    </section>
+
+    <!-- join requests -->
+    <section class="tab" data-panel="req" hidden>
+      <header class="tab-head"><h1>בקשות הצטרפות</h1><p>בקשות שבעלי עסקים שלחו מהטופס באתר.</p></header>
+      <div class="seg-tabs" id="reqTabs">
+        <button type="button" data-st="new" aria-pressed="true">חדשות</button>
+        <button type="button" data-st="approved" aria-pressed="false">אושרו</button>
+        <button type="button" data-st="rejected" aria-pressed="false">נדחו</button>
+      </div>
+      <div class="req-list" id="reqList"></div>
+    </section>
+
+    <!-- categories -->
+    <section class="tab" data-panel="cats" hidden>
+      <header class="tab-head"><h1>תחומים</h1><p>תחומי הפעילות שמופיעים בסינון באתר, והשיוך שלהם למסלולי המינהלת.</p></header>
+      <div class="panel">
+        <div class="tablewrap"><table class="tbl" id="catTable"></table></div>
+      </div>
+      <form class="panel addcat" id="addCat">
+        <h2>תחום חדש</h2>
+        <div class="field"><label for="ncLabel">שם התחום</label><input id="ncLabel" required maxlength="60" placeholder="לדוגמה: תיירות ואירוח"></div>
+        <div class="field"><label for="ncId">מזהה באנגלית</label><input id="ncId" dir="ltr" required pattern="[a-z0-9-]{2,40}" placeholder="tourism"><span class="hint">אותיות קטנות באנגלית, ספרות ומקף</span></div>
+        <div class="field"><label for="ncTrack">מסלול</label><select id="ncTrack"><option value="shops">Shops בעיר</option><option value="biz" selected>Biz בעיר</option><option value="space">Space בעיר</option></select></div>
+        <button class="btn" type="submit">הוספת תחום</button>
+      </form>
+    </section>
+
+    <!-- settings -->
+    <section class="tab" data-panel="settings" hidden>
+      <header class="tab-head"><h1>הגדרות האתר</h1><p>טקסטים, הודעה עליונה ופרטי הקשר של המינהלת.</p></header>
+      <form class="panel form2" id="setForm">
+        <div class="field full"><label for="s_hero_title">כותרת ראשית</label><input id="s_hero_title" maxlength="120"></div>
+        <div class="field full"><label for="s_hero_lead">טקסט פתיחה</label><textarea id="s_hero_lead" maxlength="400"></textarea></div>
+        <div class="field full"><label for="s_notice">הודעה בפס העליון</label><input id="s_notice" maxlength="160"><span class="hint">השאירו ריק כדי להסתיר את ההודעה</span></div>
+        <div class="field full"><label for="s_areas">אזורים בעיר</label><textarea id="s_areas" rows="5"></textarea><span class="hint">אזור אחד בכל שורה. אלה האפשרויות בסינון "אזור בעיר".</span></div>
+        <div class="field"><label for="s_org_name">שם המינהלת</label><input id="s_org_name" maxlength="120"></div>
+        <div class="field"><label for="s_org_address">כתובת</label><input id="s_org_address" maxlength="200"></div>
+        <div class="field"><label for="s_org_phone">טלפון</label><input id="s_org_phone" dir="ltr" maxlength="40"></div>
+        <div class="field"><label for="s_org_whatsapp">ווטסאפ</label><input id="s_org_whatsapp" dir="ltr" maxlength="40"></div>
+        <div class="field"><label for="s_org_email">מייל</label><input id="s_org_email" dir="ltr" maxlength="120"></div>
+        <div class="field full"><button class="btn" type="submit">שמירת ההגדרות</button></div>
+      </form>
+    </section>
+
+    <!-- import / export -->
+    <section class="tab" data-panel="io" hidden>
+      <header class="tab-head"><h1>ייבוא וייצוא</h1><p>טעינת עסקים מקובץ אקסל, הורדת גיבוי וניקוי נתוני הדוגמה.</p></header>
+      <div class="grid2">
+        <div class="panel">
+          <h2>ייבוא מאקסל</h2>
+          <ol class="howto">
+            <li>מורידים את <button type="button" class="linkish" id="tplBtn">קובץ התבנית</button>.</li>
+            <li>ממלאים שורה לכל עסק. שעות לכל יום בפורמט <span class="ltr">08:00-13:00, 16:00-19:00</span>, או משאירים ריק ליום סגור.</li>
+            <li>בוחרים את הקובץ (xlsx או csv), בודקים את התצוגה המקדימה ומאשרים.</li>
+          </ol>
+          <div class="field"><label for="impFile">קובץ לייבוא</label><input id="impFile" type="file" accept=".xlsx,.xls,.csv"></div>
+          <div id="impPreview"></div>
+        </div>
+        <div class="panel">
+          <h2>ייצוא וגיבוי</h2>
+          <p class="muted">כל העסקים, כולל מוסתרים, עם כל השדות ושעות הפעילות.</p>
+          <div class="btnrow">
+            <button class="btn" type="button" id="expXlsx">הורדה כאקסל</button>
+            <button class="btn ghost" type="button" id="expCsv">הורדה כ־CSV</button>
+          </div>
+          <hr>
+          <h2>נתוני דוגמה</h2>
+          <p class="muted">העסקים שהוזנו לסקיצה מסומנים כ"נתוני דוגמה". כשהנתונים האמיתיים נטענו, אפשר למחוק אותם בלחיצה.</p>
+          <button class="btn danger" type="button" id="delSamples">מחיקת כל נתוני הדוגמה</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- users -->
+    <section class="tab" data-panel="users" hidden>
+      <header class="tab-head"><h1>משתמשים</h1><p>אנשי הצוות שיכולים להיכנס לממשק הניהול.</p></header>
+      <div class="grid2">
+        <div class="panel">
+          <h2>משתמשי ניהול</h2>
+          <div class="tablewrap"><table class="tbl" id="userTable"></table></div>
+          <form id="addUser" class="stack">
+            <h3>הוספת משתמש</h3>
+            <div class="field"><label for="nuName">שם משתמש</label><input id="nuName" dir="ltr" required pattern="[a-z0-9._-]{3,40}" placeholder="dana"><span class="hint">באנגלית: אותיות קטנות, ספרות, נקודה או מקף</span></div>
+            <div class="field"><label for="nuPass">סיסמה ראשונית</label><input id="nuPass" dir="ltr" required minlength="8"></div>
+            <button class="btn" type="submit">הוספה</button>
+          </form>
+        </div>
+        <form class="panel stack" id="pwForm">
+          <h2>החלפת הסיסמה שלי</h2>
+          <div class="field"><label for="pw1">סיסמה חדשה</label><input id="pw1" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></div>
+          <div class="field"><label for="pw2">אימות הסיסמה</label><input id="pw2" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></div>
+          <button class="btn" type="submit">עדכון סיסמה</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ business editor ============ -->
+<dialog class="editor" id="editor" aria-labelledby="edTitle">
+  <form id="edForm" novalidate>
+    <header class="ed-head">
+      <h2 id="edTitle">עריכת עסק</h2>
+      <button type="button" class="x" id="edClose" aria-label="סגירה">✕</button>
+    </header>
+    <div class="ed-body">
+      <div class="req-note" id="edReqNote" hidden></div>
+      <fieldset>
+        <legend>פרטי העסק</legend>
+        <div class="form2">
+          <div class="field"><label for="e_name">שם העסק *</label><input id="e_name" required maxlength="120"></div>
+          <div class="field"><label for="e_category_id">תחום</label><select id="e_category_id"></select></div>
+          <div class="field"><label for="e_area">אזור בעיר</label><input id="e_area" list="areaList" maxlength="80"><datalist id="areaList"></datalist></div>
+          <div class="field"><label for="e_slug">כתובת קישור</label><input id="e_slug" dir="ltr" maxlength="80" pattern="[a-z0-9-]{2,80}"><span class="hint">באנגלית. נוצרת אוטומטית אם משאירים ריק</span></div>
+          <div class="field full"><label for="e_description">תיאור קצר</label><textarea id="e_description" maxlength="600"></textarea><span class="hint"><span id="descCount">0</span>/600</span></div>
+          <div class="field full"><label for="e_tags">מאפיינים</label><input id="e_tags" placeholder="כשר, נגיש, חניה, משלוחים"><span class="hint">מופרדים בפסיקים. "משלוחים" או "שירות עד הבית" מופיעים בסינון המשלוחים</span></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>יצירת קשר וניווט</legend>
+        <div class="form2">
+          <div class="field full"><label for="e_address">כתובת</label><input id="e_address" maxlength="200" placeholder="רחוב ומספר, טירת כרמל"><span class="hint">משמשת לניווט בגוגל ובוויז ולמפה בכרטיס העסק</span></div>
+          <div class="field"><label for="e_phone">טלפון</label><input id="e_phone" dir="ltr" maxlength="40"></div>
+          <div class="field"><label for="e_whatsapp">ווטסאפ</label><input id="e_whatsapp" dir="ltr" maxlength="40" placeholder="050-1234567"></div>
+          <div class="field"><label for="e_email">מייל</label><input id="e_email" type="email" dir="ltr" maxlength="120"></div>
+          <div class="field"><label for="e_website">אתר</label><input id="e_website" dir="ltr" maxlength="300"></div>
+          <div class="field"><label for="e_facebook">פייסבוק</label><input id="e_facebook" dir="ltr" maxlength="300"></div>
+          <div class="field"><label for="e_instagram">אינסטגרם</label><input id="e_instagram" dir="ltr" maxlength="300"></div>
+          <div class="field"><label for="e_tiktok">טיקטוק</label><input id="e_tiktok" dir="ltr" maxlength="300"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>שעות פעילות</legend>
+        <div class="hours-ed" id="hoursEd"></div>
+        <div class="btnrow"><button type="button" class="btn ghost sm" id="copySun">העתקת יום ראשון לימים ב׳–ה׳</button><button type="button" class="btn ghost sm" id="clearHours">ניקוי שעות</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>לוגו ותצוגה</legend>
+        <div class="logo-ed">
+          <div class="logo-prev" id="logoPrev"></div>
+          <div class="stack">
+            <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <span class="hint">PNG, JPG, WEBP או SVG, עד 2MB. רצוי לוגו ריבועי.</span>
+            <button type="button" class="linkish" id="logoRemove">הסרת הלוגו</button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="e_published"> מוצג באתר</label>
+        <label class="check"><input type="checkbox" id="e_featured"> עסק מומלץ (מופיע בפס "עסקים מומלצים")</label>
+      </fieldset>
+    </div>
+    <footer class="ed-foot">
+      <button class="btn" type="submit" id="edSave">שמירה</button>
+      <button class="btn ghost" type="button" id="edCancel">ביטול</button>
+      <span class="spacer"></span>
+      <button class="btn danger" type="button" id="edDelete">מחיקת העסק</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
