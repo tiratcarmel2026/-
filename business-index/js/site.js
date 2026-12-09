@@ -6,7 +6,8 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var BIZ = [], CATS = [], AREAS = [], catById = {}, SETTINGS = {};
-  var state = { q: '', cat: '', track: '', area: '', open: false, wa: false, del: false, sort: 'name' };
+  var state = { q: '', cat: '', track: '', area: '', open: false, wa: false, del: false, sort: 'name', view: 'grid' };
+  try { var v = localStorage.getItem('tc-index-view'); if (v === 'list' || v === 'grid') state.view = v; } catch (e) {}
 
   function trackOf(b) { var c = catById[b.category_id]; return c ? c.track : 'biz'; }
   function hasDelivery(b) { return (b.tags || []).some(function (t) { return /משלוח|עד הבית/.test(t); }); }
@@ -36,7 +37,13 @@
   });
 
   function applySettings() {
-    if (SETTINGS.hero_title) $('heroTitle').textContent = SETTINGS.hero_title;
+    if (SETTINGS.hero_title) {
+      // stack the title like the administration logo: light / extra-bold / light
+      var w = String(SETTINGS.hero_title).trim().split(/\s+/), k = w.length >= 4 ? Math.round(w.length * 2 / 7) : 0;
+      $('heroTitle').innerHTML = k ? '<span class="lt">' + esc(w.slice(0, k).join(' ')) + '</span> <span class="hv">' +
+        esc(w.slice(k, w.length - k).join(' ')) + '</span> <span class="lt">' + esc(w.slice(w.length - k).join(' ')) + '</span>'
+        : '<span class="hv">' + esc(w.join(' ')) + '</span>';
+    }
     if (SETTINGS.hero_lead) $('heroLead').textContent = SETTINGS.hero_lead;
     if (SETTINGS.notice) { $('notice').textContent = SETTINGS.notice; $('notice').hidden = false; }
     if (SETTINGS.org_name) $('orgName').textContent = SETTINGS.org_name;
@@ -56,22 +63,34 @@
 
     var counts = {};
     BIZ.forEach(function (b) { counts[b.category_id] = (counts[b.category_id] || 0) + 1; });
-    $('quick').innerHTML = CATS.filter(function (c) { return counts[c.id]; }).map(function (c) {
-      return '<button type="button" data-cat="' + esc(c.id) + '"><span>' + esc(c.label) + '</span><i aria-hidden="true"></i><b>' + counts[c.id] + '</b></button>';
-    }).join('');
+    $('quick').innerHTML = CATS.slice().sort(function (a, b) { return (counts[b.id] || 0) - (counts[a.id] || 0); })
+      .slice(0, 5).map(function (c) { return '<button type="button" data-cat="' + esc(c.id) + '">' + esc(c.label) + '</button>'; }).join('');
 
     $('trackGrid').innerHTML = Object.keys(TC.TRACKS).map(function (k) {
       var t = TC.TRACKS[k];
       var n = BIZ.filter(function (b) { return trackOf(b) === k; }).length;
       var p = t.label.split(' ');
       return '<button type="button" class="track t-' + k + '" data-track="' + k + '" aria-pressed="false">' +
-        '<span class="tn"><b dir="ltr">' + esc(p[0]) + '</b> ' + esc(p.slice(1).join(' ')) + '</span>' +
-        '<span class="td">' + esc(t.he) + '</span><span class="tc">' + n + ' עסקים</span></button>';
+        '<span class="fold"><span class="tl"><b dir="ltr">' + esc(p[0]) + '</b> ' + esc(p.slice(1).join(' ')) + '</span>' +
+        '<span class="th">' + n + ' עסקים · ' + esc(t.he) + '</span></span></button>';
     }).join('');
 
     $('areaChips').innerHTML = ['הכול'].concat(AREAS).map(function (a, i) {
       return '<button type="button" class="chip" data-area="' + (i ? esc(a) : '') + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(a) + '</button>';
     }).join('');
+
+    var feat = BIZ.filter(function (b) { return b.featured; });
+    if (feat.length) {
+      $('featured').hidden = false;
+      $('featRow').innerHTML = feat.map(function (b) {
+        var c = catById[b.category_id] || { label: '' }, st = TC.status(b.hours);
+        return '<button type="button" class="feat t-' + trackOf(b) + '" data-open="' + esc(b.slug) + '">' +
+          '<span class="row">' + avatar(b) + '<span style="min-width:0"><h3>' + esc(b.name) + '</h3>' +
+          '<span class="meta"><span class="cat-tag">' + esc(c.label) + '</span><span class="status ' + st.cls + '">' + esc(st.text) + '</span></span></span></span>' +
+          '<p>' + esc(b.description) + '</p>' +
+          '<span class="star">' + I.star + 'מומלץ על ידי המינהלת</span></button>';
+      }).join('');
+    }
 
     $('statBiz').textContent = BIZ.length;
     $('statCats').textContent = CATS.filter(function (c) { return counts[c.id]; }).length;
@@ -136,22 +155,20 @@
       '<a class="act gmaps" href="' + TC.gmapsHref(b) + '" target="_blank" rel="noopener" data-track="maps" data-slug="' + s + '">' + I.map + (compact ? 'ניווט' : 'גוגל מפות') + '</a>' +
       (compact ? '' : '<a class="act waze" href="' + TC.wazeHref(b) + '" target="_blank" rel="noopener" data-track="waze" data-slug="' + s + '">' + I.waze + 'וויז</a>');
   }
-  function letterOf(name) { var m = String(name || '').trim().match(/[\u05D0-\u05EA]/); var ch = m ? m[0] : '#';
-    return ({ 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' })[ch] || ch; }
-  var ABC = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
-  function entry(b, i) {
-    var c = catById[b.category_id] || { label: '' }, st = TC.status(b.hours), s = esc(b.slug), ad = !!b.featured;
-    return '<article class="entry t-' + trackOf(b) + (ad ? ' ad' : '') + '" style="--i:' + Math.min(i, 14) + '">' +
-      '<h3 class="e-name"><button type="button" data-open="' + s + '">' + esc(b.name) + '</button></h3>' +
-      '<span class="e-cat">' + esc(c.label) + '</span>' +
-      '<span class="e-addr">' + esc(b.address || b.area || '') + '</span>' +
-      '<span class="e-st ' + st.cls + '">' + esc(st.text) + '</span>' +
-      '<span class="e-acts">' +
-        (b.phone ? '<a class="ea call" href="' + TC.telHref(b.phone) + '" data-track="call" data-slug="' + s + '" aria-label="חיוג ל' + esc(b.name) + '">' + I.phone + '<span>חיוג</span></a>' : '') +
-        (b.whatsapp ? '<a class="ea wa" href="' + TC.waHref(b) + '" target="_blank" rel="noopener" data-track="whatsapp" data-slug="' + s + '" aria-label="ווטסאפ ל' + esc(b.name) + '">' + I.wa + '<span>ווטסאפ</span></a>' : '') +
-        '<a class="ea nav" href="' + TC.gmapsHref(b) + '" target="_blank" rel="noopener" data-track="maps" data-slug="' + s + '" aria-label="ניווט ל' + esc(b.name) + '">' + I.map + '<span>ניווט</span></a>' +
-      '</span>' +
-      (ad ? '<p class="e-desc">' + esc(b.description || '') + '</p><span class="e-ad">מומלץ על ידי המינהלת</span>' : '') +
+  function card(b) {
+    var c = catById[b.category_id] || { label: '' }, st = TC.status(b.hours), soc = socialLinks(b, 'soc');
+    return '<article class="card t-' + trackOf(b) + '">' +
+      '<div class="top">' + avatar(b) + '<div style="min-width:0">' +
+      '<h3><button type="button" data-open="' + esc(b.slug) + '">' + esc(b.name) + '</button></h3>' +
+      '<div class="meta"><span class="cat-tag">' + esc(c.label) + '</span><span class="status ' + st.cls + '">' + esc(st.text) + '</span></div>' +
+      '</div></div>' +
+      (b.description ? '<p class="desc">' + esc(b.description) + '</p>' : '') +
+      '<ul class="facts">' +
+      (b.address ? '<li>' + I.pin + '<span>' + esc(b.address) + '</span></li>' : '') +
+      '</ul>' +
+      (soc ? '<div class="socials">' + soc + '</div>' : '') +
+      '<div class="actions-wrap"><div class="actions">' + actions(b, true) + '</div>' +
+      '<button type="button" class="more" data-open="' + esc(b.slug) + '">כל הפרטים, שעות פעילות ומפה</button></div>' +
       '</article>';
   }
 
@@ -167,26 +184,10 @@
       return a.name.localeCompare(b.name, 'he');
     });
 
-    var res = $('results'), html = '', present = {};
-    if (!list.length) {
-      html = '<div class="empty"><h3>לא נמצאו עסקים</h3><p>נסו מילת חיפוש אחרת או נקו חלק מהסינונים.</p><button class="linkbtn" type="button" data-reset>ניקוי כל הסינונים</button></div>';
-    } else if (state.sort === 'name') {
-      var cur = null, n = 0;
-      list.forEach(function (b) {
-        var L = letterOf(b.name);
-        if (L !== cur) { if (cur !== null) html += '</div></section>'; cur = L; present[L] = 1;
-          html += '<section class="group" id="L-' + L + '" aria-label="אות ' + L + '"><h3 class="letter" aria-hidden="true">' + L + '</h3><div class="entries">'; }
-        html += entry(b, n++);
-      });
-      html += '</div></section>';
-    } else {
-      html = '<section class="group flat"><div class="entries">' + list.map(entry).join('') + '</div></section>';
-    }
-    res.className = 'results';
-    res.innerHTML = html;
-    $('azIndex').innerHTML = ABC.map(function (L) {
-      return present[L] ? '<a href="#L-' + L + '">' + L + '</a>' : '<span aria-hidden="true">' + L + '</span>';
-    }).join('');
+    var res = $('results');
+    res.className = 'results' + (state.view === 'list' ? ' list' : '');
+    res.innerHTML = list.length ? list.map(card).join('') :
+      '<div class="empty"><h3>לא נמצאו עסקים</h3><p>נסו מילת חיפוש אחרת או נקו חלק מהסינונים.</p><button class="linkbtn" type="button" data-reset>ניקוי כל הסינונים</button></div>';
     $('count').innerHTML = list.length + ' <span>עסקים' + (list.length !== BIZ.length ? ' מתוך ' + BIZ.length : '') + '</span>';
     $('statOpen').textContent = BIZ.filter(function (b) { return TC.status(b.hours).open; }).length;
 
@@ -205,6 +206,8 @@
     buildCatList();
     document.querySelectorAll('.track').forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.track === state.track)); });
     document.querySelectorAll('#areaChips .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.area === state.area)); });
+    $('vGrid').setAttribute('aria-pressed', String(state.view === 'grid'));
+    $('vList').setAttribute('aria-pressed', String(state.view === 'list'));
     $('fOpen').checked = state.open; $('fWa').checked = state.wa; $('fDel').checked = state.del;
     if (document.activeElement !== $('q')) $('q').value = state.q;
     $('qClear').hidden = !$('q').value;
@@ -321,6 +324,9 @@
   $('fWa').addEventListener('change', function () { state.wa = this.checked; render(); });
   $('fDel').addEventListener('change', function () { state.del = this.checked; render(); });
   $('sort').addEventListener('change', function () { state.sort = this.value; render(); });
+  function setView(v) { state.view = v; try { localStorage.setItem('tc-index-view', v); } catch (e) {} render(); }
+  $('vGrid').addEventListener('click', function () { setView('grid'); });
+  $('vList').addEventListener('click', function () { setView('list'); });
   $('resetBtn').addEventListener('click', reset);
   $('ftoggle').addEventListener('click', function () {
     var f = $('filters'), c = f.dataset.collapsed === 'true';
@@ -366,8 +372,7 @@
 
   /* ---------- v5 UX touches ---------- */
   var body = document.body;
-  var cityEl = document.querySelector('.city span'), reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function onScroll() { var y = window.scrollY || 0; if (cityEl && !reduceMotion && y < 1400) cityEl.style.transform = 'translateX(' + (-y * 0.12).toFixed(1) + 'px)'; body.classList.toggle('scrolled', y > 140); body.classList.toggle('far', y > 900); }
+  function onScroll() { var y = window.scrollY || 0; body.classList.toggle('scrolled', y > 140); body.classList.toggle('far', y > 900); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   function syncClear() { $('qClear').hidden = !$('q').value; }
   $('q').addEventListener('input', syncClear);
@@ -397,7 +402,7 @@
         '<span class="sc-title">Shops בעיר</span>' +
         '<span class="sc-sub">כל החנויות של טירת כרמל, מבצעים וקנייה מקומית — באתר הקניון הדיגיטלי</span>' +
         '<span class="sc-tags" aria-hidden="true"><i>אופנה</i><i>מזון</i><i>בית וגן</i><i>מתנות</i><i>שירותים</i></span>' +
-        '<span class="btn shops sc-go">כניסה לקניון הדיגיטלי</span><span class="sc-url">shops-city.co.il</span>';
+        '<span class="btn shops sc-go">כניסה לקניון הדיגיטלי ←</span><span class="sc-url">shops-city.co.il</span>';
       box.querySelector('.browser-body').appendChild(c);
       if ($('stageFull')) $('stageFull').hidden = true;
     }
@@ -405,7 +410,6 @@
       if (fr.src || blocked) return;
       check().then(function (ok) { if (ok) fr.src = fr.getAttribute('data-src'); else { fr.remove(); showCard(); } });
     }
-    check().then(function (ok) { if (!ok && !blocked) { fr.remove(); showCard(); } });
     if ('IntersectionObserver' in window) {
       var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '600px 0px' });
       o.observe(box);
