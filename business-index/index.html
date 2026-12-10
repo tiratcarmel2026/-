@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=7">
-<link rel="stylesheet" href="css/site.css?v=7">
-<link rel="stylesheet" href="css/a11y.css?v=7">
-<script src="js/a11y.js?v=7"></script>
+<link rel="stylesheet" href="css/base.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/a11y.css?v=8">
+<script src="js/a11y.js?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#directory">דילוג לאינדקס העסקים</a>
@@ -47,7 +47,7 @@
     <div class="wrap">
       <nav class="nav" aria-label="ניווט ראשי">
         <a href="#directory">אינדקס העסקים</a>
-        <a href="#featured">מומלצים</a>
+        <a href="#deals">הטבות</a>
         <a href="#tracks">מסלולים</a>
         <a href="#shops" class="nav-shops">Shops בעיר</a>
         <a href="#contact">יצירת קשר</a>
@@ -115,6 +115,16 @@
   </div>
 </section>
 
+<section class="deals" id="deals" aria-labelledby="dealsTitle" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="dealsTitle">הטבות לתושבי העיר</h2>
+      <p>מבצעים והטבות שעסקים בטירת כרמל נותנים לתושבות ולתושבים. לחצו על הטבה לפרטי העסק.</p>
+    </div>
+    <div class="deal-row" id="dealRow"></div>
+  </div>
+</section>
+
 <section class="featured" id="featured" aria-labelledby="featTitle" hidden>
   <div class="wrap">
     <div class="sec-head">
@@ -162,12 +172,15 @@
             <option value="cat">מיון: לפי תחום</option>
             <option value="new">מיון: חדשים באינדקס</option>
           </select>
+          <button type="button" class="near-btn" id="nearBtn" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>קרוב אליי</button>
           <div class="seg" role="group" aria-label="תצוגה">
             <button type="button" id="vGrid" aria-pressed="true" aria-label="תצוגת כרטיסים"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
             <button type="button" id="vList" aria-pressed="false" aria-label="תצוגת רשימה"><svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+            <button type="button" id="vMap" aria-pressed="false" aria-label="תצוגת מפה"><svg class="icon" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button>
           </div>
         </div>
         <div class="active-filters" id="activeFilters"></div>
+        <div class="bizmap" id="bizMap" role="region" aria-label="מפת העסקים" hidden></div>
         <div class="results" id="results">
           <p class="sr" id="loading">טוען את העסקים…</p>
           <div class="card skel" aria-hidden="true"><div class="sk-top"><i class="sk-av"></i><span><i class="sk-l w70"></i><i class="sk-l w40"></i></span></div><i class="sk-l w90"></i><i class="sk-l w60"></i><i class="sk-btns"></i></div>
@@ -251,6 +264,6 @@
 <script>window.supabase||document.write('<script src="js/vendor/supabase.js"><\/script>')</script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
-<script src="js/site.js?v=7"></script>
+<script src="js/site.js?v=8"></script>
 </body>
 </html>

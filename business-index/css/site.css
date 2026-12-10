@@ -962,3 +962,72 @@ h1, h2, h3, h4 { font-family: "Heebo", "Assistant", sans-serif; }
 .join { padding-block: 56px 60px; }
 @media (prefers-reduced-motion: reduce) { .quick button:hover, .quick button:hover::before { transform: none; } }
 
+
+/* =================================================================
+   v8 features: deals row, map view with pins, near-me, deal markers
+   ================================================================= */
+/* deals */
+.deals { padding-block: 56px 8px; }
+.deal-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 1fr); gap: 16px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.deal { --tc: var(--m-pink); all: unset; box-sizing: border-box; scroll-snap-align: start; cursor: pointer; position: relative; display: grid; gap: 8px; align-content: start;
+  background: #fff; border: 1px solid #F3F4F6; border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.deal.t-biz { --tc: var(--m-blue); } .deal.t-space { --tc: var(--m-green); }
+.deal::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 5px; background: var(--tc); }
+.deal:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(0, 23, 48, .3); }
+.deal:focus-visible { outline: 3px solid var(--sp-pink); outline-offset: 2px; }
+.deal-tag { display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-size: 13px; font-weight: 700; color: var(--sp-pink-d); background: rgba(211, 21, 122, .08); border-radius: 99px; padding: 3px 10px; }
+.deal-tag .icon { width: 15px; height: 15px; }
+.deal-title { font-size: 21px; font-weight: 800; line-height: 1.25; color: var(--sp-ink); }
+.deal-det { font-size: 15px; color: var(--sp-grey); line-height: 1.5; }
+.deal-biz { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 1px solid #F3F4F6; }
+.deal-biz .avatar { width: 40px; height: 40px; font-size: 18px; border-radius: 10px; }
+.deal.t-shops .avatar { background: rgba(211, 21, 122, .09); color: var(--m-pink); }
+.deal.t-biz .avatar { background: rgba(26, 100, 165, .09); color: var(--m-blue); }
+.deal.t-space .avatar { background: rgba(47, 168, 100, .1); color: var(--m-green); }
+.deal-biz b { display: block; font-size: 15px; }
+.deal-biz small { display: block; font-size: 13px; color: var(--sp-grey); }
+.deal-line { display: flex; align-items: center; gap: 8px; margin: 10px 20px 0; padding: 8px 12px; border-radius: 10px; background: rgba(211, 21, 122, .07); color: var(--sp-pink-d); font-weight: 700; font-size: 14px; }
+.deal-line .icon { width: 16px; height: 16px; flex: none; }
+.sheet-deal { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(211, 21, 122, .07); border: 1px dashed rgba(211, 21, 122, .45); color: var(--sp-ink); }
+.sheet-deal .icon { color: var(--sp-pink); width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.sheet-deal b { display: block; font-size: 17px; color: var(--sp-pink-d); }
+.sheet-deal span { display: block; color: #374151; }
+.sheet-deal small { display: block; color: var(--sp-grey); margin-top: 2px; }
+.km { font-weight: 700; color: var(--m-blue); white-space: nowrap; }
+
+/* toolbar: near-me + map toggle */
+.near-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--sp-line, #E5E5E5); background: #fff; color: var(--sp-ink, #0A0A0A); border-radius: 10px; padding: 7px 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.near-btn .icon { width: 18px; height: 18px; color: var(--m-blue); }
+.near-btn:hover { border-color: var(--m-blue); }
+.near-btn[aria-pressed="true"] { background: rgba(26, 100, 165, .08); border-color: var(--m-blue); color: var(--m-blue); }
+.near-btn.busy .icon { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.seg button[aria-pressed="true"] { background: rgba(211, 21, 122, .08); color: var(--sp-pink-d); }
+
+/* map */
+.bizmap { height: min(70vh, 640px); min-height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid #ECEDEF; background: #EEF1F4; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); z-index: 0; }
+.bizmap[hidden] { display: none; }
+.pin { --tc: var(--m-blue); background: none; border: 0; }
+.pin.t-shops { --tc: var(--m-pink); } .pin.t-space { --tc: var(--m-green); }
+.pin span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--tc); border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .3); color: #fff; font: 800 15px/1 "Heebo", sans-serif; }
+.pin span::first-letter { }
+.pin span { text-indent: 0; }
+.pin.has-deal span { box-shadow: 0 0 0 3px #F5BD17, 0 4px 10px rgba(0, 0, 0, .3); }
+.leaflet-container { font-family: "Heebo", "Assistant", sans-serif; }
+.leaflet-popup-content-wrapper { border-radius: 14px; }
+.leaflet-popup-content { margin: 14px 16px; direction: rtl; text-align: right; }
+.pop { display: grid; gap: 4px; min-width: 190px; }
+.pop b { font-size: 16px; }
+.pop > span { font-size: 13px; color: var(--sp-grey); }
+.pop .status { justify-self: start; }
+.pop-deal { color: var(--sp-pink-d) !important; font-weight: 700; }
+.pop-acts { display: flex; gap: 6px; margin-top: 6px; }
+.pop-acts button, .pop-acts a { flex: 1; text-align: center; border-radius: 8px; padding: 7px 8px; font: 700 14px "Heebo", sans-serif; cursor: pointer; text-decoration: none; }
+.pop-acts button { border: 0; background: var(--sp-pink); color: #fff; }
+.pop-acts a { border: 1px solid #E5E5E5; color: var(--sp-ink) !important; }
+@media (max-width: 620px) {
+  .bizmap { height: 62vh; min-height: 360px; }
+  .toolbar .near-btn { order: 5; }
+}
+.pin span i { font-style: normal; transform: rotate(45deg); }

@@ -1,20 +1,60 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/biz/:slug",
+      "destination": "/api/biz?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/js/vendor/:f",
+      "destination": "https://hcppfwfoibepzxaihssj.supabase.co/storage/v1/object/public/site/app/js/:f"
+    },
+    {
+      "source": "/js/:f",
+      "destination": "https://hcppfwfoibepzxaihssj.supabase.co/storage/v1/object/public/site/app/js/:f"
+    },
+    {
+      "source": "/css/:f",
+      "destination": "https://hcppfwfoibepzxaihssj.supabase.co/storage/v1/object/public/site/app/css/:f"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self)"
+        }
       ]
     },
     {
       "source": "/admin(.html)?",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     }
   ]

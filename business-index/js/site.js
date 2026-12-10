@@ -3,11 +3,12 @@
 (function () {
   'use strict';
   var TC = window.TC, esc = TC.esc, I = TC.I;
+  I.tag = I.tag || '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
 
-  var BIZ = [], CATS = [], AREAS = [], catById = {}, SETTINGS = {};
+  var BIZ = [], CATS = [], AREAS = [], catById = {}, SETTINGS = {}, DEALS = {}, HERE = null;
   var state = { q: '', cat: '', track: '', area: '', open: false, wa: false, del: false, sort: 'name', view: 'grid' };
-  try { var v = localStorage.getItem('tc-index-view'); if (v === 'list' || v === 'grid') state.view = v; } catch (e) {}
+  try { var v = localStorage.getItem('tc-index-view'); if (v === 'list' || v === 'grid' || v === 'map') state.view = v; } catch (e) {}
 
   function trackOf(b) { var c = catById[b.category_id]; return c ? c.track : 'biz'; }
   function hasDelivery(b) { return (b.tags || []).some(function (t) { return /משלוח|עד הבית/.test(t); }); }
@@ -16,9 +17,11 @@
   /* ---------- load ---------- */
   Promise.all([
     TC.sb.from('categories').select('*').order('sort'),
-    TC.sb.from('businesses').select('slug,name,category_id,area,description,address,phone,whatsapp,email,website,facebook,instagram,tiktok,hours,tags,logo_url,featured,created_at').eq('published', true),
-    TC.loadSettings()
+    TC.sb.from('businesses').select('id,slug,name,lat,lng,category_id,area,description,address,phone,whatsapp,email,website,facebook,instagram,tiktok,hours,tags,logo_url,featured,created_at').eq('published', true),
+    TC.loadSettings(),
+    TC.sb.from('deals').select('id,business_id,title,details,valid_until').order('created_at', { ascending: false })
   ]).then(function (res) {
+    (res[3] && res[3].data || []).forEach(function (d) { (DEALS[d.business_id] = DEALS[d.business_id] || []).push(d); });
     if (res[0].error || res[1].error) throw (res[0].error || res[1].error);
     CATS = res[0].data || [];
     CATS.forEach(function (c) { catById[c.id] = c; });
@@ -92,9 +95,34 @@
       }).join('');
     }
 
+    var withDeals = BIZ.filter(function (b) { return DEALS[b.id]; });
+    if (withDeals.length && $('deals')) {
+      $('deals').hidden = false;
+      $('dealRow').innerHTML = withDeals.map(function (b) {
+        var d = DEALS[b.id][0];
+        return '<button type="button" class="deal t-' + trackOf(b) + '" data-open="' + esc(b.slug) + '">' +
+          '<span class="deal-tag">' + I.tag + 'הטבה לתושבים</span>' +
+          '<span class="deal-title">' + esc(d.title) + '</span>' +
+          (d.details ? '<span class="deal-det">' + esc(d.details) + '</span>' : '') +
+          '<span class="deal-biz">' + avatar(b) + '<span><b>' + esc(b.name) + '</b><small>' + esc((catById[b.category_id] || {}).label || '') + (d.valid_until ? ' · בתוקף עד ' + fmtDate(d.valid_until) : '') + '</small></span></span>' +
+          '</button>';
+      }).join('');
+      if ($('statDeals')) $('statDeals').textContent = withDeals.length;
+    }
+
     $('statBiz').textContent = BIZ.length;
     $('statCats').textContent = CATS.filter(function (c) { return counts[c.id]; }).length;
   }
+
+  function fmtDate(iso) { var p = String(iso).split('-'); return p.length === 3 ? (+p[2]) + '.' + (+p[1]) + '.' + p[0].slice(2) : iso; }
+  function distKm(b) {
+    if (!HERE || b.lat == null) return null;
+    var R = 6371, r = Math.PI / 180, dLa = (b.lat - HERE[0]) * r, dLo = (b.lng - HERE[1]) * r;
+    var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(HERE[0] * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  function fmtKm(k) { return k < 1 ? Math.round(k * 1000 / 10) * 10 + ' מ׳' : k.toFixed(1) + ' ק״מ'; }
+  function bizUrl(b) { return '/biz/' + b.slug; }
 
   function avatar(b) {
     var u = TC.safeUrl(b.logo_url);
@@ -164,8 +192,9 @@
       '</div></div>' +
       (b.description ? '<p class="desc">' + esc(b.description) + '</p>' : '') +
       '<ul class="facts">' +
-      (b.address ? '<li>' + I.pin + '<span>' + esc(b.address) + '</span></li>' : '') +
+      (b.address ? '<li>' + I.pin + '<span>' + esc(b.address) + (distKm(b) != null ? ' <b class="km">' + fmtKm(distKm(b)) + '</b>' : '') + '</span></li>' : '') +
       '</ul>' +
+      (DEALS[b.id] ? '<p class="deal-line">' + I.tag + '<span>' + esc(DEALS[b.id][0].title) + '</span></p>' : '') +
       (soc ? '<div class="socials">' + soc + '</div>' : '') +
       '<div class="actions-wrap"><div class="actions">' + actions(b, true) + '</div>' +
       '<button type="button" class="more" data-open="' + esc(b.slug) + '">כל הפרטים, שעות פעילות ומפה</button></div>' +
@@ -181,11 +210,16 @@
       if (state.sort === 'open' && openMap[a.slug] !== openMap[b.slug]) return openMap[a.slug] ? -1 : 1;
       if (state.sort === 'cat' && a.category_id !== b.category_id) return (catIdx[a.category_id] || 0) - (catIdx[b.category_id] || 0);
       if (state.sort === 'new') return String(b.created_at).localeCompare(String(a.created_at));
+      if (state.sort === 'near' && HERE) { var da = distKm(a), db = distKm(b); if (da != null || db != null) return (da == null ? 1e9 : da) - (db == null ? 1e9 : db); }
       return a.name.localeCompare(b.name, 'he');
     });
 
     var res = $('results');
     res.className = 'results' + (state.view === 'list' ? ' list' : '');
+    res.hidden = state.view === 'map';
+    $('bizMap').hidden = state.view !== 'map';
+    if (state.view === 'map') drawMap(list);
+    $('vMap').setAttribute('aria-pressed', String(state.view === 'map'));
     res.innerHTML = list.length ? list.map(card).join('') :
       '<div class="empty"><h3>לא נמצאו עסקים</h3><p>נסו מילת חיפוש אחרת או נקו חלק מהסינונים.</p><button class="linkbtn" type="button" data-reset>ניקוי כל הסינונים</button></div>';
     $('count').innerHTML = list.length + ' <span>עסקים' + (list.length !== BIZ.length ? ' מתוך ' + BIZ.length : '') + '</span>';
@@ -238,6 +272,7 @@
       '</div></div></div>' +
       '<div class="body">' +
       (b.description ? '<p>' + esc(b.description) + '</p>' : '') +
+      (DEALS[b.id] ? DEALS[b.id].map(function (d) { return '<div class="sheet-deal">' + I.tag + '<div><b>' + esc(d.title) + '</b>' + (d.details ? '<span>' + esc(d.details) + '</span>' : '') + (d.valid_until ? '<small>בתוקף עד ' + fmtDate(d.valid_until) + '</small>' : '') + '</div></div>'; }).join('') : '') +
       '<div class="big-actions">' + actions(b) + '</div>' +
       '<div class="cols"><div><h4>פרטי התקשרות</h4><ul class="contact-list">' +
       (b.address ? '<li>' + I.pin + '<span class="v">' + esc(b.address) + '</span><button class="copy" type="button" data-copy="' + esc(b.address) + '">העתקה</button></li>' : '') +
@@ -247,6 +282,7 @@
       '</ul>' +
       (soc ? '<h4 style="margin-top:18px">ברשתות ובאתר</h4><div class="links">' + soc + '</div>' : '') +
       '<h4 style="margin-top:18px">שמירה ושיתוף</h4><div class="links">' +
+      '<a href="' + bizUrl(b) + '">' + I.globe + 'עמוד העסק</a>' +
       '<button type="button" data-share>' + I.share + 'שיתוף העסק</button>' +
       '<button type="button" data-vcard>' + I.card + 'שמירה באנשי הקשר</button></div>' +
       ((b.tags && b.tags.length) ? '<h4 style="margin-top:18px">מאפיינים</h4><div class="tags">' + b.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
@@ -276,7 +312,7 @@
   });
 
   function share(b) {
-    var url = location.origin + location.pathname + '#biz-' + b.slug;
+    var url = location.origin + bizUrl(b);
     track(b, 'share');
     if (navigator.share) {
       navigator.share({ title: b.name, text: b.name + ' — אינדקס העסקים טירת כרמל', url: url }).catch(function () {});
@@ -327,6 +363,61 @@
   function setView(v) { state.view = v; try { localStorage.setItem('tc-index-view', v); } catch (e) {} render(); }
   $('vGrid').addEventListener('click', function () { setView('grid'); });
   $('vList').addEventListener('click', function () { setView('list'); });
+  $('vMap').addEventListener('click', function () { setView('map'); });
+  $('nearBtn').addEventListener('click', function () {
+    var btn = this;
+    if (!navigator.geolocation) { TC.toast && TC.toast('הדפדפן לא תומך באיתור מיקום'); return; }
+    btn.disabled = true; btn.classList.add('busy');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      HERE = [pos.coords.latitude, pos.coords.longitude];
+      btn.disabled = false; btn.classList.remove('busy'); btn.setAttribute('aria-pressed', 'true');
+      if (!$('sort').querySelector('[value="near"]')) $('sort').insertAdjacentHTML('afterbegin', '<option value="near">מיון: הכי קרובים</option>');
+      state.sort = 'near'; render();
+    }, function () {
+      btn.disabled = false; btn.classList.remove('busy');
+      if (TC.toast) TC.toast('לא התקבלה הרשאת מיקום. אפשר לאשר מיקום בהגדרות הדפדפן.');
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+  });
+
+  /* ---------- map (Leaflet + OpenStreetMap, loaded only when the map view is opened) ---------- */
+  var LMAP = null, LLAYER = null, LHERE = null, leafletP = null;
+  function loadLeaflet() {
+    if (leafletP) return leafletP;
+    leafletP = new Promise(function (ok, bad) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(l);
+      var sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload = function () { ok(window.L); }; sc.onerror = bad; document.head.appendChild(sc);
+    });
+    return leafletP;
+  }
+  function drawMap(list) {
+    var box = $('bizMap');
+    loadLeaflet().then(function (L) {
+      if (!LMAP) {
+        box.innerHTML = '';
+        LMAP = L.map(box, { scrollWheelZoom: false, zoomControl: true }).setView([32.762, 34.970], 14);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(LMAP);
+        LLAYER = L.layerGroup().addTo(LMAP);
+      }
+      LLAYER.clearLayers();
+      var pts = [];
+      list.forEach(function (b) {
+        if (b.lat == null) return;
+        var st = TC.status(b.hours), c = catById[b.category_id] || { label: '' };
+        var icon = L.divIcon({ className: 'pin t-' + trackOf(b) + (DEALS[b.id] ? ' has-deal' : ''), html: '<span><i>' + esc(TC.initial(b.name)) + '</i></span>', iconSize: [36, 44], iconAnchor: [18, 44], popupAnchor: [0, -40] });
+        var m = L.marker([b.lat, b.lng], { icon: icon, title: b.name, alt: b.name });
+        m.bindPopup('<div class="pop"><b>' + esc(b.name) + '</b><span>' + esc(c.label) + '</span><span class="status ' + st.cls + '">' + esc(st.text) + '</span>' +
+          (DEALS[b.id] ? '<span class="pop-deal">' + esc(DEALS[b.id][0].title) + '</span>' : '') +
+          '<span class="pop-acts"><button type="button" data-open="' + esc(b.slug) + '">פרטים</button><a href="' + TC.wazeHref(b) + '" target="_blank" rel="noopener" data-track="waze" data-slug="' + esc(b.slug) + '">ניווט</a></span></div>');
+        m.addTo(LLAYER); pts.push([b.lat, b.lng]);
+      });
+      if (HERE) {
+        if (LHERE) LHERE.remove();
+        LHERE = L.circleMarker(HERE, { radius: 9, color: '#fff', weight: 3, fillColor: '#1A64A5', fillOpacity: 1 }).bindTooltip('המיקום שלך').addTo(LMAP);
+        pts.push(HERE);
+      }
+      setTimeout(function () { LMAP.invalidateSize(); if (pts.length) LMAP.fitBounds(pts, { padding: [40, 40], maxZoom: 16 }); }, 30);
+    }, function () { box.innerHTML = '<div class="empty"><h3>לא הצלחנו לטעון את המפה</h3><p>בדקו את החיבור ונסו שוב.</p></div>'; });
+  }
   $('resetBtn').addEventListener('click', reset);
   $('ftoggle').addEventListener('click', function () {
     var f = $('filters'), c = f.dataset.collapsed === 'true';

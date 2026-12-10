@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://tirat-carmel-business-index.vercel.app/sitemap.xml
