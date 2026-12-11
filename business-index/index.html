@@ -23,13 +23,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=8">
-<link rel="stylesheet" href="css/site.css?v=8">
-<link rel="stylesheet" href="css/a11y.css?v=8">
-<script src="js/a11y.js?v=8"></script>
+<link rel="stylesheet" href="css/base.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/a11y.css?v=9">
+<script src="js/a11y.js?v=9"></script>
 </head>
 <body>
-<a class="skip" href="#directory">דילוג לאינדקס העסקים</a>
+<div class="skips"><a class="skip" href="#directory">דילוג לאינדקס העסקים</a><a class="skip" href="#q">דילוג לחיפוש</a></div>
 
 <div class="ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
 
@@ -49,7 +49,7 @@
         <a href="#directory">אינדקס העסקים</a>
         <a href="#deals">הטבות</a>
         <a href="#tracks">מסלולים</a>
-        <a href="#shops" class="nav-shops">Shops בעיר</a>
+        <a href="#shops" class="nav-shops"><span lang="en">Shops</span> בעיר</a>
         <a href="#contact">יצירת קשר</a>
       </nav>
       <span class="notice" id="notice" hidden></span>
@@ -58,7 +58,8 @@
   </div>
 </header>
 
-<section class="hero" id="top">
+<main id="main">
+<section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 id="heroTitle"><span class="lt">כל העסקים</span> <span class="hv">של טירת כרמל</span> <span class="lt">במקום אחד</span></h1>
@@ -88,13 +89,13 @@
   <div class="wrap">
     <div class="stage-head">
       <div>
-        <span class="eyebrow shops">Shops בעיר</span>
+        <span class="eyebrow shops"><span lang="en">Shops</span> בעיר</span>
         <h2 id="stageTitle">הקניון הדיגיטלי <b>של טירת כרמל</b></h2>
         <p>חנויות העיר במקום אחד: מוצרים, מבצעים וקנייה מהעסקים המקומיים בלי לצאת מהבית.</p>
       </div>
       <div class="stage-actions">
         <button class="btn ghost" type="button" id="stageFull"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>מסך מלא</button>
-        <a class="btn ghost" href="shops.html">עמוד Shops בעיר</a>
+        <a class="btn ghost" href="shops.html">עמוד <span lang="en">Shops</span> בעיר</a>
         <a class="btn shops" href="https://shops-city.co.il" target="_blank" rel="noopener">לאתר המלא<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
       </div>
     </div>
@@ -120,8 +121,12 @@
     <div class="sec-head">
       <h2 id="dealsTitle">הטבות לתושבי העיר</h2>
       <p>מבצעים והטבות שעסקים בטירת כרמל נותנים לתושבות ולתושבים. לחצו על הטבה לפרטי העסק.</p>
+      <div class="row-nav" id="dealNav" hidden>
+        <button type="button" data-dealnav="prev" aria-label="להטבות הקודמות" aria-controls="dealRow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" data-dealnav="next" aria-label="להטבות הבאות" aria-controls="dealRow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
     </div>
-    <div class="deal-row" id="dealRow"></div>
+    <div class="deal-row" id="dealRow" role="list" aria-label="רשימת ההטבות"></div>
   </div>
 </section>
 
@@ -135,35 +140,36 @@
   </div>
 </section>
 
-<main class="directory" id="directory">
+<section class="directory" id="directory" aria-labelledby="dirTitle" tabindex="-1">
   <div class="wrap">
     <div class="sec-head">
-      <h2>אינדקס העסקים</h2>
+      <h2 id="dirTitle">אינדקס העסקים</h2>
       <p>סננו לפי תחום, אזור ושעות פעילות. לחצו על עסק לכל הפרטים.</p>
     </div>
     <div class="layout">
-      <aside class="filters" id="filters" data-collapsed="true" aria-label="סינון">
+      <section class="filters" id="filters" data-collapsed="true" aria-labelledby="filtersTitle">
         <div class="ftop">
-          <h3>סינון</h3>
+          <h3 id="filtersTitle">סינון</h3>
           <div>
             <button class="linkbtn" id="resetBtn" type="button">ניקוי</button>
             <button class="linkbtn ftoggle" id="ftoggle" type="button" aria-expanded="false" aria-controls="fbody">הצגת סינון</button>
           </div>
         </div>
         <div class="fbody" id="fbody">
-          <div class="fgroup"><span>תחום</span><div class="catlist" id="catList"></div></div>
-          <div class="fgroup"><span>אזור בעיר</span><div class="chips" id="areaChips"></div></div>
-          <div class="fgroup">
-            <span>זמינות</span>
+          <div class="fgroup" role="group" aria-labelledby="fgCat"><span id="fgCat">תחום</span><div class="catlist" id="catList"></div></div>
+          <div class="fgroup" role="group" aria-labelledby="fgArea"><span id="fgArea">אזור בעיר</span><div class="chips" id="areaChips"></div></div>
+          <div class="fgroup" role="group" aria-labelledby="fgAvail">
+            <span id="fgAvail">זמינות</span>
             <label class="switch" for="fOpen">פתוח עכשיו <input id="fOpen" type="checkbox"></label>
             <label class="switch" for="fWa">זמין בווטסאפ <input id="fWa" type="checkbox"></label>
             <label class="switch" for="fDel">משלוחים / שירות עד הבית <input id="fDel" type="checkbox"></label>
           </div>
         </div>
-      </aside>
-      <section aria-label="תוצאות">
+      </section>
+      <section aria-labelledby="resTitle">
+        <h3 class="sr" id="resTitle">תוצאות החיפוש</h3>
         <div class="toolbar">
-          <div class="count" id="count" aria-live="polite"></div>
+          <div class="count" id="count"></div>
           <div class="spacer"></div>
           <label class="sr" for="sort">מיון</label>
           <select id="sort" class="input slim">
@@ -174,13 +180,13 @@
           </select>
           <button type="button" class="near-btn" id="nearBtn" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>קרוב אליי</button>
           <div class="seg" role="group" aria-label="תצוגה">
-            <button type="button" id="vGrid" aria-pressed="true" aria-label="תצוגת כרטיסים"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
-            <button type="button" id="vList" aria-pressed="false" aria-label="תצוגת רשימה"><svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
-            <button type="button" id="vMap" aria-pressed="false" aria-label="תצוגת מפה"><svg class="icon" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+            <button type="button" id="vGrid" aria-pressed="true" aria-label="תצוגת כרטיסים"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+            <button type="button" id="vList" aria-pressed="false" aria-label="תצוגת רשימה"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+            <button type="button" id="vMap" aria-pressed="false" aria-label="תצוגת מפה"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button>
           </div>
         </div>
         <div class="active-filters" id="activeFilters"></div>
-        <div class="bizmap" id="bizMap" role="region" aria-label="מפת העסקים" hidden></div>
+        <div class="bizmap-wrap" id="bizMapWrap" hidden><p class="map-note" id="mapNote"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>במפה אפשר לנווט במקלדת: Tab עובר בין העסקים ו־Enter פותח את פרטי העסק. רשימת כל העסקים שבמפה מופיעה מתחת למפה.</p><div class="bizmap" id="bizMap" role="region" aria-label="מפת העסקים" aria-describedby="mapNote"></div></div>
         <div class="results" id="results">
           <p class="sr" id="loading">טוען את העסקים…</p>
           <div class="card skel" aria-hidden="true"><div class="sk-top"><i class="sk-av"></i><span><i class="sk-l w70"></i><i class="sk-l w40"></i></span></div><i class="sk-l w90"></i><i class="sk-l w60"></i><i class="sk-btns"></i></div>
@@ -190,12 +196,12 @@
       </section>
     </div>
   </div>
-</main>
+</section>
 
-<section class="join" id="join">
+<section class="join" id="join" aria-labelledby="joinTitle">
   <div class="wrap">
     <div class="join-copy">
-      <h2>בעלי עסק בטירת כרמל? הצטרפו לאינדקס</h2>
+      <h2 id="joinTitle">בעלי עסק בטירת כרמל? הצטרפו לאינדקס</h2>
       <p>הרישום ללא עלות. העסק שלכם יופיע עם כל פרטי הקשר, שעות הפעילות, קישורים לרשתות החברתיות וניווט ישיר בגוגל ובוויז.</p>
       <ol class="steps">
         <li><div><b>ממלאים את הטופס</b><span>פרטי העסק, שעות פעילות ודרכי התקשרות.</span></div></li>
@@ -203,24 +209,26 @@
         <li><div><b>העסק עולה לאוויר</b><span>ותושבות ותושבי העיר ימצאו אתכם בקלות.</span></div></li>
       </ol>
     </div>
-    <form class="joinform" id="joinForm" novalidate>
-      <div class="field"><label for="jName">שם העסק *</label><input id="jName" required maxlength="120" placeholder="לדוגמה: קפה הכרמל"></div>
-      <div class="field"><label for="jContact">שם איש/אשת קשר</label><input id="jContact" maxlength="80"></div>
+    <form class="joinform" id="joinForm" novalidate aria-describedby="joinReq">
+      <p class="field full req-note" id="joinReq">שדות המסומנים בכוכבית (*) הם שדות חובה. צריך להשאיר לפחות דרך אחת לחזור אליכם: טלפון, ווטסאפ או מייל.</p>
+      <div class="field"><label for="jName">שם העסק *</label><input id="jName" required aria-required="true" autocomplete="organization" maxlength="120" placeholder="לדוגמה: קפה הכרמל"></div>
+      <div class="field"><label for="jContact">שם איש/אשת קשר</label><input id="jContact" autocomplete="name" maxlength="80"></div>
       <div class="field"><label for="jCat">תחום</label><select id="jCat"></select></div>
-      <div class="field"><label for="jAddr">כתובת</label><input id="jAddr" maxlength="200" placeholder="רחוב ומספר, טירת כרמל"></div>
-      <div class="field"><label for="jPhone">טלפון *</label><input id="jPhone" type="tel" dir="ltr" maxlength="40" placeholder="04-8xxxxxx"></div>
+      <div class="field"><label for="jAddr">כתובת</label><input id="jAddr" autocomplete="street-address" maxlength="200" placeholder="רחוב ומספר, טירת כרמל"></div>
+      <div class="field"><label for="jPhone">טלפון</label><input id="jPhone" type="tel" autocomplete="tel" dir="ltr" maxlength="40" placeholder="04-8xxxxxx"></div>
       <div class="field"><label for="jWa">ווטסאפ</label><input id="jWa" type="tel" dir="ltr" maxlength="40" placeholder="05x-xxxxxxx"></div>
-      <div class="field"><label for="jMail">מייל</label><input id="jMail" type="email" dir="ltr" maxlength="120" placeholder="name@business.co.il"></div>
+      <div class="field"><label for="jMail">מייל</label><input id="jMail" type="email" autocomplete="email" dir="ltr" maxlength="120" placeholder="name@business.co.il"></div>
       <div class="field"><label for="jSocial">אתר / פייסבוק / אינסטגרם</label><input id="jSocial" dir="ltr" maxlength="300" placeholder="קישורים לעמודים"></div>
       <div class="field full"><label for="jHours">שעות פעילות</label><textarea id="jHours" maxlength="500" placeholder="א׳–ה׳ 09:00–19:00, ו׳ 09:00–14:00"></textarea></div>
       <div class="field full"><label for="jNotes">מה חשוב שנדע על העסק?</label><textarea id="jNotes" maxlength="1000"></textarea></div>
       <div class="field full form-end">
         <button class="btn yellow" type="submit" id="joinBtn">שליחת בקשה להצטרפות</button>
-        <p class="formnote" id="joinNote" aria-live="polite"></p>
+        <p class="formnote" id="joinNote" role="status"></p>
       </div>
     </form>
   </div>
 </section>
+</main>
 
 <footer class="site-footer" id="contact">
   <div class="wrap">
@@ -230,11 +238,11 @@
       <img class="logo-img tracks-strip" src="https://hcppfwfoibepzxaihssj.supabase.co/storage/v1/object/public/site/logo-tracks-t.png" alt="Space בעיר, Biz בעיר, Shops בעיר" width="362" height="48">
     </div>
     <div>
-      <h4 id="orgName">מינהלת העסקים והצמיחה בעיר</h4>
+      <h2 class="f-h" id="orgName">מינהלת העסקים והצמיחה בעיר</h2>
       <ul class="f-list" id="orgContact"><li>עיריית טירת כרמל</li></ul>
     </div>
     <div>
-      <h4>קישורים</h4>
+      <h2 class="f-h">קישורים</h2>
       <ul class="f-list">
         <li><a href="#directory">אינדקס העסקים</a></li>
         <li><a href="#join">הוספת עסק לאינדקס</a></li>
@@ -243,7 +251,7 @@
       </ul>
     </div>
     <div>
-      <h4>מידע משפטי ונגישות</h4>
+      <h2 class="f-h">מידע משפטי ונגישות</h2>
       <ul class="f-list">
         <li><a href="terms.html">תקנון ותנאי שימוש</a></li>
         <li><a href="privacy.html">מדיניות פרטיות ועוגיות</a></li>
@@ -254,16 +262,17 @@
     </div>
     <p class="legal">© עיריית טירת כרמל · מינהלת העסקים והצמיחה בעיר · <span class="slogan">סביבה טובה בין כרמל לים</span><br>המידע באינדקס נמסר על ידי בעלי העסקים. מומלץ לוודא שעות פעילות מול העסק.</p>
   </div>
+<a class="to-top" id="toTop" href="#top" aria-label="חזרה לראש העמוד"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 </footer>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
 <div class="toast" id="toast" role="status"></div>
-<a class="to-top" id="toTop" href="#top" aria-label="חזרה לראש העמוד"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.supabase||document.write('<script src="js/vendor/supabase.js"><\/script>')</script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
-<script src="js/site.js?v=8"></script>
+<script src="js/site.js?v=9"></script>
 </body>
 </html>

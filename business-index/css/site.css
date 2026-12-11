@@ -1031,3 +1031,84 @@ h1, h2, h3, h4 { font-family: "Heebo", "Assistant", sans-serif; }
   .toolbar .near-btn { order: 5; }
 }
 .pin span i { font-style: normal; transform: rotate(45deg); }
+
+/* ============================================================
+   v9 — accessibility audit fixes + visual polish
+   ============================================================ */
+/* contrast (WCAG 1.4.3): category tags and WhatsApp buttons */
+.cat-tag { color: color-mix(in srgb, var(--tc) 70%, #000); }
+.act.wa { background: #0F7A41; border-color: #0F7A41; color: #fff; }
+.act.wa:hover { background: #0B6636; border-color: #0B6636; }
+
+/* skip links */
+.skips .skip + .skip { right: 220px; }
+
+/* headings that changed level (structure fix, same look) */
+.site-footer .f-h { font-size: 17px; font-weight: 800; color: var(--sp-ink); margin: 0 0 10px; }
+.sheet .sh { margin: 18px 0 10px; font-size: 14px; letter-spacing: .06em; color: var(--muted); font-weight: 800; }
+.sheet .cols > div > .sh:first-child, .sheet .body > div > .sh:first-child { margin-top: 0; }
+.feat .fn { display: block; font-size: 18px; font-weight: 800; line-height: 1.25; color: var(--sp-ink); }
+table.hours th { padding: 7px 10px; border-bottom: 1px solid var(--line-2); text-align: start; font-weight: 600; }
+table.hours tr.today th { font-weight: 800; background: var(--tint); }
+.directory:focus { outline: none; }
+
+/* map view: note + list under the map (text alternative to the map) */
+.bizmap-wrap { display: grid; gap: 10px; margin-bottom: 18px; }
+.bizmap-wrap[hidden] { display: none; }
+.map-note { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--sp-grey); }
+.map-note .icon { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--m-blue); }
+.results.under-map::before { content: "העסקים שבמפה"; display: block; font-weight: 800; font-size: 18px; color: var(--sp-ink); margin: 4px 0 2px; }
+.card .locate { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 0; border-top: 1px solid var(--line-2); background: none; padding: 10px; font: inherit; font-weight: 700; font-size: 14px; color: var(--m-blue); cursor: pointer; }
+.card .locate .icon { width: 16px; height: 16px; }
+.card .locate:hover { background: var(--tint-2); }
+.leaflet-container :focus-visible, .leaflet-marker-icon:focus-visible { outline: 3px solid var(--sp-pink) !important; outline-offset: 3px; border-radius: 50%; }
+.leaflet-container:focus-visible { outline: 3px solid var(--sp-pink); outline-offset: 2px; }
+.leaflet-control-zoom a { width: 36px !important; height: 36px !important; line-height: 34px !important; font-size: 20px !important; }
+.leaflet-popup-close-button { width: 32px !important; height: 32px !important; font-size: 22px !important; line-height: 30px !important; }
+.mapbox { aspect-ratio: auto; height: 260px; position: relative; z-index: 0; }
+
+/* deals: carousel with buttons, fading edges, coupon-style cards */
+.deals .sec-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; }
+.deals .sec-head > :not(.row-nav) { grid-column: 1; }
+.row-nav { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; }
+.row-nav[hidden] { display: none; }
+.row-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E5E7EB; background: #fff; color: var(--sp-ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 23, 48, .06); transition: background .15s, border-color .15s, opacity .15s; }
+.row-nav button:hover:not(:disabled) { border-color: var(--sp-pink); color: var(--sp-pink-d); }
+.row-nav button:disabled { opacity: .35; cursor: default; }
+.row-nav .icon { width: 20px; height: 20px; }
+.deal-row { scroll-padding-inline: 2px; -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); scrollbar-width: none; }
+.deal-row::-webkit-scrollbar { display: none; }
+.deal-li { display: grid; scroll-snap-align: start; }
+.deal { height: 100%; }
+.deal-biz { border-top: 2px dashed #ECEDEF; position: relative; }
+@media (max-width: 640px) { .row-nav { display: none !important; } .deal-row { grid-auto-columns: 82%; } }
+
+/* card entrance + hover polish */
+@media (prefers-reduced-motion: no-preference) {
+  .card.enter { animation: card-in .42s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+  .results:not(.under-map) .card:hover .avatar { transform: scale(1.06) rotate(-3deg); }
+  .avatar { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .deal-li { animation: card-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .deal-li:nth-child(2) { animation-delay: 60ms; } .deal-li:nth-child(3) { animation-delay: 120ms; } .deal-li:nth-child(n+4) { animation-delay: 180ms; }
+  .bizmap-wrap:not([hidden]) { animation: fade .3s ease both; }
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(14px); } }
+html.a11y-still .card.enter, html.a11y-still .deal-li { animation: none !important; }
+
+/* empty state */
+.empty-ic { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(211, 21, 122, .08); color: var(--sp-pink); margin-bottom: 10px; }
+.empty-ic .icon { width: 30px; height: 30px; }
+
+/* join form note */
+.req-note { margin: 0 0 4px; font-size: 14px; color: var(--sp-grey); }
+.joinform [aria-invalid="true"] { border-color: #B42318 !important; box-shadow: 0 0 0 3px rgba(180, 35, 24, .15); }
+.formnote.err { color: #B42318; font-weight: 700; }
+
+/* Windows high contrast / forced colours */
+@media (forced-colors: active) {
+  .card, .deal, .feat, .sheet-deal, .bizmap, .mapbox, .filters, .row-nav button, .act, .chip, .quick button { border: 1px solid CanvasText !important; }
+  .status::before, .pin span { forced-color-adjust: none; }
+  .icon { color: CanvasText; }
+  a .icon, button .icon { color: inherit; }
+  .deal-row { -webkit-mask-image: none; mask-image: none; }
+}

@@ -111,7 +111,7 @@
   function buildBanner() {
     if (banner) { banner.hidden = false; return; }
     banner = el('<section class="cookie-bar" role="region" aria-label="הודעה על שימוש בעוגיות">' +
-      '<p><b>שימוש בעוגיות.</b> האתר שומר במכשיר שלכם רק מידע הכרחי לפעולתו (העדפות תצוגה ונגישות). הצגת מפות Google בכרטיסי העסקים כרוכה בעוגיות של Google. ' +
+      '<p><b>שימוש בעוגיות.</b> האתר שומר במכשיר שלכם רק מידע הכרחי לפעולתו (העדפות תצוגה ונגישות). האתר לא משתמש בעוגיות פרסום או מעקב. ' +
       '<a href="privacy.html#cookies">מדיניות הפרטיות והעוגיות</a></p>' +
       '<div class="cookie-btns"><button type="button" class="btn sm" data-consent="all">אישור הכול</button>' +
       '<button type="button" class="btn ghost sm" data-consent="essential">הכרחיות בלבד</button></div>' +

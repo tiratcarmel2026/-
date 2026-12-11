@@ -49,3 +49,28 @@
   padding: 8px 13px; border-radius: 10px; font: 600 15px "Heebo", sans-serif; cursor: pointer; }
 .bz .links a:hover, .bz .links button:hover { border-color: var(--sp-pink); color: var(--sp-pink-d); }
 .bz .links .icon { width: 17px; height: 17px; }
+
+/* v9: contrast, map note, sticky mobile actions, motion */
+.bz-act.wa { background: #0F7A41; border-color: #0F7A41; color: #fff; }
+.bz-act.wa:hover { background: #0B6636; }
+.bz-mapnote { margin: 10px 0 0; font-size: 14px; color: var(--sp-grey); }
+.bz-mapnote a { color: var(--m-blue); font-weight: 700; }
+.bz-map { position: relative; z-index: 0; }
+.bz-mob { display: none; }
+@media (max-width: 720px) {
+  .bz-mob { position: fixed; z-index: 50; inset-inline: 0; bottom: 0; display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-top: 1px solid #ECEDEF; box-shadow: 0 -8px 24px -16px rgba(0, 23, 48, .35); }
+  .bz-mob a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; color: var(--sp-ink); background: #fff; border: 1px solid #E5E7EB; }
+  .bz-mob a .icon { width: 20px; height: 20px; }
+  .bz-mob a.call { background: var(--sp-pink); border-color: var(--sp-pink); color: #fff; }
+  .bz-mob a.wa { background: #0F7A41; border-color: #0F7A41; color: #fff; }
+  body.bizpage { padding-bottom: 76px; }
+  body.bizpage .a11y-root { bottom: 84px; }
+  body.bizpage .cookie-bar { bottom: 150px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bz-hero { animation: card-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .bz-box { animation: card-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .bz-box:nth-child(2) { animation-delay: 70ms; } .bz-box:nth-child(3) { animation-delay: 140ms; }
+}
+html.a11y-still .bz-hero, html.a11y-still .bz-box { animation: none !important; }
+@media (forced-colors: active) { .bz-mob a, .bz-box, .bz-hero { border: 1px solid CanvasText; } }

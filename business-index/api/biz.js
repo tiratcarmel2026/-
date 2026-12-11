@@ -51,7 +51,7 @@ const ICON = {
   back: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 
-function shell({ title, desc, canonical, image, body, jsonld, status: code }) {
+function shell({ title, desc, canonical, image, body, jsonld, mob, status: code }) {
   return `<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -72,9 +72,11 @@ ${code === 404 ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap">
-<link rel="stylesheet" href="/css/base.css?v=8">
-<link rel="stylesheet" href="/css/site.css?v=8">
-<link rel="stylesheet" href="/css/biz.css?v=8">
+<link rel="stylesheet" href="/css/base.css?v=9">
+<link rel="stylesheet" href="/css/site.css?v=9">
+<link rel="stylesheet" href="/css/biz.css?v=9">
+<link rel="stylesheet" href="/css/a11y.css?v=9">
+<script src="/js/a11y.js?v=9"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="bizpage">
@@ -87,7 +89,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
     <a class="brand" href="/" aria-label="אינדקס העסקים — עמוד הבית"><img class="logo-img" src="${LOGO}logo-minhelet-mark-t.png" alt="מינהלת העסקים והצמיחה בעיר" width="427" height="280"></a>
   </div>
   <div class="navbar"><div class="wrap">
-    <nav class="nav" aria-label="ניווט ראשי"><a href="/#directory">אינדקס העסקים</a><a href="/#deals">הטבות</a><a href="/#shops" class="nav-shops">Shops בעיר</a></nav>
+    <nav class="nav" aria-label="ניווט ראשי"><a href="/#directory">אינדקס העסקים</a><a href="/#deals">הטבות</a><a href="/#shops" class="nav-shops"><span lang="en">Shops</span> בעיר</a></nav>
     <a class="btn yellow join-cta" href="/#join">הוספת עסק</a>
   </div></div>
 </header>
@@ -95,6 +97,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <footer class="site-footer"><div class="wrap">
   <p class="legal">© עיריית טירת כרמל · מינהלת העסקים והצמיחה בעיר · <span class="slogan">סביבה טובה בין כרמל לים</span><br>המידע באינדקס נמסר על ידי בעלי העסקים. מומלץ לוודא שעות פעילות מול העסק. · <a href="/terms">תקנון</a> · <a href="/privacy">פרטיות</a> · <a href="/accessibility">נגישות</a></p>
 </div></footer>
+${mob || ''}
 <script>
 document.querySelectorAll('[data-share]').forEach(function (b) { b.addEventListener('click', function () {
   var d = { title: document.title, url: location.href };
@@ -106,9 +109,11 @@ if (m) {
   var s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
   s.onload = function () {
     var p = [+m.dataset.lat, +m.dataset.lng], L = window.L;
-    var map = L.map(m, { scrollWheelZoom: false }).setView(p, 16);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-    L.marker(p, { icon: L.divIcon({ className: 'pin ' + m.dataset.track, html: '<span><i>' + m.dataset.ini + '</i></span>', iconSize: [36, 44], iconAnchor: [18, 44] }), alt: m.dataset.name }).addTo(map);
+    var map = L.map(m, { scrollWheelZoom: false, zoomControl: false }).setView(p, 16);
+    L.control.zoom({ position: 'topleft', zoomInTitle: 'הגדלת המפה', zoomOutTitle: 'הקטנת המפה' }).addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" lang="en">Leaflet</a>');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" lang="en">OpenStreetMap</a>' }).addTo(map);
+    L.marker(p, { icon: L.divIcon({ className: 'pin ' + m.dataset.track, html: '<span><i aria-hidden="true">' + m.dataset.ini + '</i></span>', iconSize: [36, 44], iconAnchor: [18, 44] }), keyboard: false, interactive: false }).addTo(map);
   };
   document.head.appendChild(s);
 }
@@ -154,10 +159,15 @@ module.exports = async (req, res) => {
   const links = [[b.website, 'אתר העסק', 'website'], [b.facebook, 'פייסבוק', 'social'], [b.instagram, 'אינסטגרם', 'social'], [b.tiktok, 'טיקטוק', 'social']]
     .map(([u, l, k]) => safeUrl(u) && `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener" ${t(k)}>${ICON.globe}${l}</a>`).filter(Boolean).join('');
   const hours = hasHours(b.hours)
-    ? '<table class="hours"><tbody>' + DAYS.map((d, i) => { const f = fmt(b.hours[i]); return `<tr${i === now ? ' class="today"' : ''}><td>${d}${i === now ? ' (היום)' : ''}</td><td${f ? '' : ' class="off"'}>${f || 'סגור'}</td></tr>`; }).join('') + '</tbody></table>'
+    ? '<table class="hours"><caption class="sr">שעות הפעילות של ' + esc(b.name) + '</caption><tbody>' + DAYS.map((d, i) => { const f = fmt(b.hours[i]); return `<tr${i === now ? ' class="today"' : ''}><th scope="row">${d}${i === now ? ' (היום)' : ''}</th><td${f ? '' : ' class="off"'}>${f || 'סגור'}</td></tr>`; }).join('') + '</tbody></table>'
     : '<p class="muted">שעות הפעילות עדיין לא עודכנו. מומלץ להתקשר לפני שמגיעים.</p>';
   const dealHtml = deals.map(d => `<div class="sheet-deal">${ICON.tag}<div><b>${esc(d.title)}</b>${d.details ? `<span>${esc(d.details)}</span>` : ''}${d.valid_until ? `<small>בתוקף עד ${fmtDate(d.valid_until)}</small>` : ''}</div></div>`).join('');
 
+  const mob = `<nav class="bz-mob t-${tr}" aria-label="פעולות מהירות: ${esc(b.name)}">` + [
+    b.phone && `<a class="call" href="tel:${esc(String(b.phone).replace(/[^\d+]/g, ''))}" ${t('call')}>${ICON.phone}<span>חיוג</span></a>`,
+    b.whatsapp && `<a class="wa" href="https://wa.me/${intl(b.whatsapp)}?text=${encodeURIComponent('שלום ' + b.name + ', הגעתי אליכם דרך אינדקס העסקים של טירת כרמל.')}" target="_blank" rel="noopener" ${t('whatsapp')}>${ICON.wa}<span>ווטסאפ</span></a>`,
+    `<a href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener" ${t('waze')}>${ICON.waze}<span>ניווט</span></a>`
+  ].filter(Boolean).join('') + '</nav>';
   const body = `
 <div class="wrap bz">
   <nav class="crumbs" aria-label="מיקום בעמוד"><a href="/">אינדקס העסקים</a><span aria-hidden="true">/</span><a href="/#directory">${esc(cat.label)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(b.name)}</span></nav>
@@ -186,7 +196,7 @@ module.exports = async (req, res) => {
     <div class="links bz-share"><button type="button" data-share>${ICON.share}שיתוף העמוד</button><a href="/#directory">${ICON.back}חזרה לאינדקס</a></div>
     </section>
     <section class="bz-box"><h2>שעות פעילות</h2>${hours}</section>
-    ${b.lat != null ? `<section class="bz-box bz-mapbox"><h2>מיקום</h2><div class="bz-map" id="bmap" data-lat="${+b.lat}" data-lng="${+b.lng}" data-track="t-${tr}" data-ini="${esc(ini)}" data-name="${esc(b.name)}" role="img" aria-label="מפה: ${esc(b.name)}, ${esc(addr)}"></div></section>` : ''}
+    ${b.lat != null ? `<section class="bz-box bz-mapbox"><h2>מיקום</h2><div class="bz-map" id="bmap" data-lat="${+b.lat}" data-lng="${+b.lng}" data-track="t-${tr}" data-ini="${esc(ini)}" data-name="${esc(b.name)}" role="region" aria-label="מפה: ${esc(b.name)}, ${esc(addr)}"></div><p class="bz-mapnote">${esc(addr)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener" ${t('maps')}>הוראות הגעה<span class="sr"> (נפתח בחלון חדש)</span></a></p></section>` : ''}
   </div>
 </div>`;
 
@@ -202,7 +212,7 @@ module.exports = async (req, res) => {
   };
   const desc = (b.description || `${b.name} — ${cat.label} בטירת כרמל`) + (addr ? ` · ${addr}` : '') + (deals[0] ? ` · הטבה: ${deals[0].title}` : '');
   res.setHeader('cache-control', 'public, s-maxage=300, stale-while-revalidate=3600');
-  res.end(shell({ title: `${b.name} · ${cat.label} בטירת כרמל | אינדקס העסקים`, desc: desc.slice(0, 300), canonical: url, image: logo || LOGO + 'og-v2.png', body, jsonld }));
+  res.end(shell({ title: `${b.name} · ${cat.label} בטירת כרמל | אינדקס העסקים`, desc: desc.slice(0, 300), canonical: url, image: logo || LOGO + 'og-v2.png', body, jsonld, mob }));
 };
 
 function notFound(res) {
