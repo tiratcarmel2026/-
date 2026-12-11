@@ -1112,3 +1112,54 @@ html.a11y-still .card.enter, html.a11y-still .deal-li { animation: none !importa
   a .icon, button .icon { color: inherit; }
   .deal-row { -webkit-mask-image: none; mask-image: none; }
 }
+
+/* ===== v10 visual polish ===== */
+/* section rhythm: deals on a soft pink band, featured on white, directory on paper */
+.deals:not([hidden]) { background: linear-gradient(180deg, #FDF2F8 0%, #fff 100%); padding-block: 44px 34px; }
+.sec-head h2 { display: flex; align-items: center; gap: 12px; }
+.sec-head h2::before { content: ""; flex: none; width: 8px; height: .9em; border-radius: 2px;
+  background: linear-gradient(180deg, var(--m-green) 0 33%, var(--m-pink) 33% 66%, var(--m-blue) 66%); }
+
+/* cards: calmer, denser, with depth on hover */
+.card { border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 23, 48, .04); transition: border-color .15s, box-shadow .2s, transform .2s; }
+.card:hover { box-shadow: 0 14px 30px -18px rgba(0, 23, 48, .35); border-color: color-mix(in srgb, var(--tc) 55%, #E1E3E1); }
+@media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-2px); } }
+html.a11y-still .card:hover { transform: none; }
+.card .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.avatar { border-radius: 10px; background: linear-gradient(145deg, color-mix(in srgb, var(--tc) 14%, #fff), color-mix(in srgb, var(--tc) 26%, #fff));
+  color: color-mix(in srgb, var(--tc) 80%, #000); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 22%, #fff); }
+.avatar.img { background: #fff; }
+.card .socials { margin-top: 10px; }
+.card .actions-wrap { margin-top: auto; }
+.card .more { background: #FAFAFB; border-top-color: #EEF0F2; border-radius: 0 0 10px 10px; }
+.card .more:hover { background: color-mix(in srgb, var(--tc) 7%, #fff); }
+.results.list .card .more { background: none; }
+.act { border-radius: 8px; }
+.feat { border-radius: 10px; }
+.feat:hover { box-shadow: 0 14px 30px -18px rgba(0, 23, 48, .35); }
+.deal { border-radius: 10px; }
+
+/* hero: the open-now pill turns neutral when nothing is open */
+#statOpen.none { background: rgba(255, 255, 255, .16); color: #fff; }
+
+/* search bar: a little more presence */
+.search { box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .55); }
+
+/* hours tables: today gets a pink marker */
+table.hours tr.today th, table.hours tr.today td { background: #FDF2F8; color: var(--pink-d, #A30F5E); }
+table.hours tr.today th { box-shadow: inset -4px 0 0 var(--m-pink); }
+
+/* footer: ribbon strip on top, soft paper */
+.site-footer { background: linear-gradient(180deg, #F7F8FA, #fff 70%); }
+
+/* phones: shorter cards (socials live in the business sheet) */
+@media (max-width: 620px) {
+  .card .socials { display: none; }
+  .card .desc { -webkit-line-clamp: 2; }
+  .card .top { padding: 16px 18px 8px 16px; }
+  .deals:not([hidden]) { padding-block: 32px 24px; }
+}
+@media (forced-colors: active) {
+  .sec-head h2::before { forced-color-adjust: none; background: CanvasText; }
+  table.hours tr.today th { box-shadow: none; border-inline-start: 4px solid Highlight; }
+}

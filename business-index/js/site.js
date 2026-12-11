@@ -241,7 +241,7 @@
     $('count').innerHTML = list.length + ' <span>עסקים' + (list.length !== BIZ.length ? ' מתוך ' + BIZ.length : '') + '</span>';
     if (lastCount !== null && countTxt !== lastCount) announce('נמצאו ' + countTxt);
     lastCount = countTxt;
-    $('statOpen').textContent = BIZ.filter(function (b) { return TC.status(b.hours).open; }).length;
+    (function (n) { var e = $('statOpen'); e.textContent = n; e.classList.toggle('none', !n); })(BIZ.filter(function (b) { return TC.status(b.hours).open; }).length);
 
     var af = [];
     if (state.q) af.push(['q', '״' + state.q + '״']);
@@ -278,7 +278,7 @@
       var b = by[el.dataset.st]; if (!b) return;
       var st = TC.status(b.hours); el.className = 'status ' + st.cls; el.textContent = st.text;
     });
-    $('statOpen').textContent = BIZ.filter(function (b) { return TC.status(b.hours).open; }).length;
+    (function (n) { var e = $('statOpen'); e.textContent = n; e.classList.toggle('none', !n); })(BIZ.filter(function (b) { return TC.status(b.hours).open; }).length);
   }
 
   /* ---------- detail sheet ---------- */
