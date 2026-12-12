@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=9">
-<link rel="stylesheet" href="css/site.css?v=9">
-<link rel="stylesheet" href="css/a11y.css?v=9">
-<script src="js/a11y.js?v=9"></script>
+<link rel="stylesheet" href="css/base.css?v=11">
+<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="stylesheet" href="css/a11y.css?v=11">
+<script src="js/a11y.js?v=11"></script>
 </head>
 <body>
 <div class="skips"><a class="skip" href="#directory">דילוג לאינדקס העסקים</a><a class="skip" href="#q">דילוג לחיפוש</a></div>
@@ -68,14 +68,16 @@
         <label for="q" class="q">
           <span class="sr">חיפוש עסק</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" autocomplete="off" placeholder="שם עסק, תחום או רחוב">
+          <input id="q" type="search" autocomplete="off" placeholder="שם עסק, תחום או רחוב" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSuggest" aria-describedby="qHint">
           <button type="button" class="q-clear" id="qClear" aria-label="ניקוי החיפוש" hidden>✕</button>
         </label>
         <label class="sr" for="heroCat">תחום</label>
         <select id="heroCat"><option value="">כל התחומים</option></select>
         <button class="btn" type="submit">חיפוש</button>
+        <ul class="suggest" id="qSuggest" role="listbox" aria-label="הצעות חיפוש" hidden></ul>
       </form>
-      <p class="hero-meta"><b id="statBiz">–</b> עסקים ב־<b id="statCats">–</b> תחומים, <b id="statOpen" class="open-n">–</b> פתוחים עכשיו</p>
+      <p class="sr" id="qHint">תוך כדי הקלדה יופיעו הצעות. אפשר לעבור ביניהן בחיצים ולבחור ב־Enter.</p>
+      <p class="hero-meta"><b id="statBiz">–</b> עסקים ב־<b id="statCats">–</b> תחומים, <button type="button" class="open-now" id="openNow" aria-pressed="false"><b id="statOpen" class="open-n">–</b> פתוחים עכשיו<span class="sr">: הצגת העסקים הפתוחים בלבד</span></button></p>
       <div class="quick" id="quick" aria-label="תחומים מבוקשים"></div>
     </div>
     <nav class="ribbon-nav" id="tracks" aria-label="מסלולי המינהלת">
@@ -179,6 +181,7 @@
             <option value="new">מיון: חדשים באינדקס</option>
           </select>
           <button type="button" class="near-btn" id="nearBtn" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>קרוב אליי</button>
+          <button type="button" class="near-btn saved-btn" id="savedBtn" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>שמורים <span class="n" id="savedN">0</span></button>
           <div class="seg" role="group" aria-label="תצוגה">
             <button type="button" id="vGrid" aria-pressed="true" aria-label="תצוגת כרטיסים"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
             <button type="button" id="vList" aria-pressed="false" aria-label="תצוגת רשימה"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
@@ -273,6 +276,6 @@
 <script>window.supabase||document.write('<script src="js/vendor/supabase.js"><\/script>')</script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=11"></script>
 </body>
 </html>

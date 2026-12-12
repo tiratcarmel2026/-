@@ -151,7 +151,7 @@
     var t = e.target.closest('[data-clear-cookies]');
     if (t) {
       e.preventDefault();
-      if (!confirm('לנקות את העוגיות והנתונים שהאתר שמר במכשיר הזה? (העדפות תצוגה, נגישות והסכמה לעוגיות)')) return;
+      if (!confirm('לנקות את העוגיות והנתונים שהאתר שמר במכשיר הזה? (העדפות תצוגה, נגישות, עסקים שמורים והסכמה לעוגיות)')) return;
       clearAll();
       var msg = document.getElementById('clearMsg');
       if (msg) msg.textContent = 'העוגיות והנתונים המקומיים נמחקו.';
