@@ -78,7 +78,7 @@ html.a-contrast .icon-btn{color:#fff;border-color:#fff}
 <header id="hdr">
   <div class="hd">
     <nav aria-label="ניווט ראשי">
-      <a href="#products">הקולקציה</a><a href="#story">הסיפור</a><a href="#film">הסרטון</a><a href="#workshops">סדנאות</a><a href="#faq">שאלות</a><a href="#contact">יצירת קשר</a><a href="https://tinyurl.com/5fk42bna" target="_blank" rel="noopener">החוברת</a>
+      <a href="#products">הקולקציה</a><a href="#how">איך מזמינים</a><a href="#story">הסיפור</a><a href="#workshops">סדנאות</a><a href="#contact">יצירת קשר</a><a href="https://tinyurl.com/5fk42bna" target="_blank" rel="noopener">החוברת</a>
     </nav>
     <button class="icon-btn burger" type="button" aria-label="תפריט" aria-haspopup="dialog" aria-controls="mnav" data-open="mnav">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -156,6 +156,17 @@ html.a-contrast .partners{background:#000}
 </section>
 
 <style>
+.trust{background:var(--deep);color:#fff}
+.trust ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;list-style:none;margin:0 auto;padding:16px 20px;max-width:1240px}
+.trust li{display:flex;align-items:center;gap:10px;font-weight:600}
+.trust li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+html.a-contrast .trust{background:#000}
+</style>
+<div class="trust" role="note" aria-label="למה אפשר לסמוך עלינו"><ul>
+  <li>מיוצר בטירת כרמל</li><li>עץ אורן מלא</li><li>עבודת יד של נוער העיר</li><li>איסוף או משלוח בתיאום</li><li>תוכנית של עיריית טירת כרמל</li>
+</ul></div>
+
+<style>
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
 .why li{background:var(--soft);border-radius:var(--r);padding:26px}
 .why svg{color:var(--navy);margin-bottom:12px}
@@ -175,7 +186,19 @@ html.a-contrast .partners{background:#000}
 </section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card.hero-card{grid-column:1/-1;flex-direction:row}
+.card.hero-card .ph{flex:1.35}
+.card.hero-card img{height:100%;aspect-ratio:auto;min-height:380px}
+.card.hero-card .b{flex:1;padding:34px;justify-content:center}
+.card.hero-card h3{font-size:2.4rem}
+.card.hero-card p{font-size:1.1rem}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.card.hero-card{flex-direction:column}.card.hero-card img{aspect-ratio:4/3;min-height:0}.card.hero-card .b{padding:18px}}
+.badge{position:absolute;top:12px;right:12px;background:var(--deep);color:#fff;font-weight:700;font-size:.85rem;border-radius:999px;padding:5px 12px}
+.wa-mini{width:48px;min-height:48px;border-radius:999px;border:0;background:#25D366;color:#073b1d;display:inline-grid;place-items:center;text-decoration:none;flex:none}
+.made{font-size:.92rem;color:var(--navy);font-weight:600}
+html.a-contrast .made{color:#fff}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 26px #0000000d;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #00000018}
 .card .ph{position:relative;overflow:hidden}
@@ -261,8 +284,41 @@ html.a-contrast .partners{background:#000}
     <div class="phone rv">
       <video controls playsinline preload="none" poster="assets/reel-poster.jpg" aria-label="סרטון תדמית נוטעים יחד, עם קריינות">
         <source src="assets/reel.mp4" type="video/mp4">
+        <track kind="captions" src="assets/reel-he.vtt" srclang="he" label="עברית" default>
       </video>
     </div>
+  </div>
+</section>
+
+<style>
+.order{position:relative;background:#002e4c url(assets/rings-bg.jpg) center/cover no-repeat;color:#fff}
+.order .in{max-width:1240px;margin:0 auto;padding:84px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.order ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:o}
+.order li{counter-increment:o;display:flex;gap:16px;align-items:center;background:#002e4ccc;border:1px solid #ffffff22;border-radius:18px;padding:16px;backdrop-filter:blur(3px)}
+.order li::before{content:counter(o);flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:1.5rem}
+.order li b{display:block;font-size:1.2rem}
+.inst{margin-top:26px;background:var(--gold);color:var(--ink);border-radius:20px;padding:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.inst b{font-size:1.3rem;display:block}
+@media(max-width:900px){.order .in{grid-template-columns:minmax(0,1fr)}.order{background-position:20% center}}
+html.a-contrast .order{background:#000}
+</style>
+<section class="order" id="how" aria-labelledby="h-how">
+  <div class="in">
+    <div>
+      <p class="eyebrow" style="color:var(--gold)">איך מזמינים</p>
+      <h2 id="h-how" style="font-size:clamp(2rem,4.4vw,3.1rem);margin-bottom:24px">ארבעה צעדים, בלי תשלום באתר</h2>
+      <ol>
+        <li class="rv"><span><b>בוחרים</b>מוסיפים לסל או לוחצים על וואטסאפ ליד המוצר.</span></li>
+        <li class="rv"><span><b>שולחים</b>ההזמנה נשלחת אלינו בוואטסאפ – או פשוט מתקשרים.</span></li>
+        <li class="rv"><span><b>מאשרים</b>חוזרים אליכם לאישור דגם, מידות, מחיר ומועד.</span></li>
+        <li class="rv"><span><b>מקבלים</b>איסוף מהסדנה או משלוח, ותיאום התשלום.</span></li>
+      </ol>
+      <div class="inst rv">
+        <div><b>גן, בית ספר, מוסד או ארגון?</b>הצעת מחיר לכמויות של שולחנות פיקניק ואדניות.</div>
+        <a class="btn navy" id="instBtn" href="#" rel="noopener">לבקשת הצעת מחיר</a>
+      </div>
+    </div>
+    <div aria-hidden="true"></div>
   </div>
 </section>
 
@@ -305,7 +361,7 @@ html.a-contrast .err{color:#ffd400}
       </div>
       <div class="f"><label for="w-date">מועד מועדף</label><input id="w-date" placeholder="למשל: אמצע ינואר, אחר הצהריים"></div>
       <div class="f"><label for="w-msg">פרטים נוספים</label><textarea id="w-msg"></textarea></div>
-      <p class="err" id="w-err" role="alert"></p>
+      <p class="err" id="w-err" role="alert"></p><p class="note" style="margin:0 0 10px">מסירת הפרטים היא לבחירתכם. הם ישמשו את עיריית טירת כרמל לטיפול בפנייה בלבד. <button type="button" class="rm" data-open="privacy" style="min-height:0;padding:0;color:inherit">מדיניות הפרטיות</button></p>
       <button class="btn gold" type="submit" style="width:100%">המשך לשליחה בוואטסאפ</button>
       <div id="w-out" aria-live="polite" style="margin-top:12px"></div>
     </form>
@@ -459,7 +515,7 @@ footer .credit{color:#fff;font-weight:600}
         <div class="f"><label for="c-note">הערות</label><textarea id="c-note"></textarea></div>
         <div class="row" style="align-items:flex-start;margin-bottom:8px"><input id="c-ok" type="checkbox" style="width:24px;min-height:24px;margin-top:4px"><label for="c-ok" style="flex:1;font-weight:400">קראתי ואני מסכים/ה ל<button type="button" data-open="terms" class="rm" style="min-height:0;padding:0;color:inherit">תנאי הרכישה</button>, ל<button type="button" data-open="tou" class="rm" style="min-height:0;padding:0;color:inherit">תנאי השימוש</button> ול<button type="button" data-open="privacy" class="rm" style="min-height:0;padding:0;color:inherit">מדיניות הפרטיות</button> *</label></div>
         <div class="pay"><b>ההזמנה נשלחת אלינו בוואטסאפ.</b><br>נחזור אליכם בטלפון לאישור המחיר, המועד, האיסוף או המשלוח – ולתיאום התשלום.</div>
-        <p class="err" id="c-err" role="alert"></p>
+        <p class="err" id="c-err" role="alert"></p><p class="note" style="margin:0 0 10px">מסירת הפרטים היא לבחירתכם. הם ישמשו את עיריית טירת כרמל לטיפול בפנייה בלבד. <button type="button" class="rm" data-open="privacy" style="min-height:0;padding:0;color:inherit">מדיניות הפרטיות</button></p>
         <button class="btn gold" type="submit" style="width:100%">המשך לשליחת ההזמנה</button>
         <div id="c-out" aria-live="polite" style="margin-top:12px"></div>
       </form>
@@ -473,7 +529,7 @@ footer .credit{color:#fff;font-weight:600}
     <div class="dh"><h2 id="h-mnav">תפריט</h2><button class="x" data-close aria-label="סגירת התפריט">×</button></div>
     <div class="db">
       <nav aria-label="ניווט במובייל">
-        <a href="#products" data-close>הקולקציה</a><a href="#story" data-close>הסיפור</a><a href="#film" data-close>הסרטון</a><a href="#workshops" data-close>סדנאות</a><a href="#faq" data-close>שאלות נפוצות</a><a href="#contact" data-close>יצירת קשר</a><a href="https://tinyurl.com/5fk42bna" target="_blank" rel="noopener">חוברת המוצרים</a>
+        <a href="#products" data-close>הקולקציה</a><a href="#how" data-close>איך מזמינים</a><a href="#story" data-close>הסיפור</a><a href="#film" data-close>הסרטון</a><a href="#workshops" data-close>סדנאות</a><a href="#faq" data-close>שאלות נפוצות</a><a href="#contact" data-close>יצירת קשר</a><a href="https://tinyurl.com/5fk42bna" target="_blank" rel="noopener">חוברת המוצרים</a>
       </nav>
       <a class="btn gold" href="tel:+972546327213" style="width:100%;margin-top:20px">חיוג: 054-6327213</a>
       <button class="btn navy" type="button" data-share="site" style="width:100%;margin-top:10px">שיתוף האתר</button>
@@ -585,7 +641,7 @@ footer .credit{color:#fff;font-weight:600}
         <li>טקסט חלופי לתמונות ומבנה כותרות היררכי.</li>
         <li>טפסים עם תוויות והודעות שגיאה מוקראות; מונה הסל מתעדכן לקוראי מסך.</li>
         <li>ניגודיות צבעים תקינה, התאמה למובייל ולהגדלת טקסט.</li>
-        <li>וידאו רקע ללא קול עם כפתור עצירה, והסרטון המלא עם פקדי ניגון.</li>
+        <li>וידאו רקע ללא קול עם כפתור עצירה, והסרטון המלא עם פקדי ניגון וכתוביות בעברית.</li>
         <li>תפריט נגישות: הגדלה והקטנה של טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li>
         <li>כיבוד הגדרת ״הפחתת תנועה״ של מערכת ההפעלה.</li>
       </ul>
@@ -653,12 +709,14 @@ html.a-contrast .a11y-btn{background:#000;border-color:#ffd400}
 const PHONE = '972546327213';
 const SITE = 'https://notim-yachad-shop.vercel.app/';
 const P = [
-  {id:'milan', name:'פינת גן מילאן', desc:'פינת ישיבה מלאה לגינה: ספות, כורסה ושולחן נמוך.', more:['ספות, כורסה ושולחן נמוך','עץ אורן מלא בגימור לשימוש בחוץ','נבנה בעבודת יד בטירת כרמל'], price:1500, from:false, lbl:'כל הפינה רק', img:'assets/milan.jpg', alt:'פינת גן מילאן מעץ אורן עם כריות בחצר'},
+  {id:'milan', name:'פינת גן מילאן', desc:'פינת ישיבה מלאה לגינה: ספות, כורסה ושולחן נמוך.', more:['ספות, כורסה ושולחן נמוך','עץ אורן מלא בגימור לשימוש בחוץ','נבנה בעבודת יד בטירת כרמל'], price:1500, from:false, lbl:'כל הפינה רק', badge:'פינה מלאה', img:'assets/milan.jpg', alt:'פינת גן מילאן מעץ אורן עם כריות בחצר'},
   {id:'zula', name:'פינת זולה רינה', desc:'פינת ישיבה נמוכה ומפנקת, מושלמת לערבי קיץ.', more:['ישיבה נמוכה ונינוחה','עץ אורן מלא בגימור לשימוש בחוץ','נבנה בעבודת יד בטירת כרמל'], price:1250, from:false, lbl:'כל הפינה רק', img:'assets/zula.jpg', alt:'פינת זולה רינה מעץ אורן עם כריות ושולחן נמוך'},
-  {id:'picnic', name:'שולחנות פיקניק', desc:'בהשראת שולחן קק״ל המוכר – לחצר, לגינה ולמוסדות.', more:['שולחן עם ספסלים מחוברים','כמה דגמים ומידות – המחיר לפי הדגם','עץ אורן מלא בגימור לשימוש בחוץ'], price:400, from:true, lbl:'החל מ־', img:'assets/picnic.jpg', alt:'שולחן פיקניק מעץ עם ספסלים מחוברים בגינה'},
+  {id:'picnic', name:'שולחנות פיקניק', desc:'בהשראת שולחן קק״ל המוכר – לחצר, לגינה ולמוסדות.', more:['שולחן עם ספסלים מחוברים','כמה דגמים ומידות – המחיר לפי הדגם','עץ אורן מלא בגימור לשימוש בחוץ'], price:400, from:true, lbl:'החל מ־', badge:'בהשראת קק״ל', img:'assets/picnic.jpg', alt:'שולחן פיקניק מעץ עם ספסלים מחוברים בגינה'},
   {id:'plant', name:'אדניות עץ', desc:'אדניות מאורן מלא לגינה ולמרפסת, בגדלים שונים.', more:['לגינה, למרפסת ולחצר','כמה גדלים – המחיר לפי המידה','עץ אורן מלא בגימור לשימוש בחוץ'], price:400, from:true, lbl:'החל מ־', img:'assets/plant.jpg', alt:'אדנית עץ מלבנית עם צמחי תבלין בגינה'},
 ];
 const ils = n => n.toLocaleString('he-IL') + ' ₪';
+const waLink = txt => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(txt);
+const prodMsg = p => `שלום, אשמח להזמין / לקבל פרטים על ${p.name} (${p.lbl} ${ils(p.price)}) – נוטעים יחד [אתר]`;
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
 let cart = {};
@@ -667,16 +725,17 @@ const save = () => { try { localStorage.setItem('ny-cart', JSON.stringify(cart))
 const qtys = Object.fromEntries(P.map(p => [p.id, 1]));
 const shareIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 
-$('#cards').innerHTML = P.map(p => `
-  <article class="card rv" aria-labelledby="t-${p.id}" id="p-${p.id}">
+$('#cards').innerHTML = P.map((p, i) => `
+  <article class="card rv${i === 0 ? ' hero-card' : ''}" aria-labelledby="t-${p.id}" id="p-${p.id}">
     <div class="ph">
       <img src="${p.img}" alt="${p.alt}" loading="lazy" data-qv="${p.id}">
-      <div class="pt"><small>${p.lbl}</small><span>${ils(p.price)}</span></div>
+      <div class="pt"><small>${p.lbl}</small><span>${ils(p.price)}</span></div>${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
       <button class="shr" type="button" data-share="${p.id}" aria-label="שיתוף ${p.name}">${shareIcon}</button>
     </div>
     <div class="b">
       <h3 id="t-${p.id}"><button type="button" data-qv="${p.id}" style="all:unset;cursor:pointer">${p.name}</button></h3>
       <p>${p.desc}</p>
+      <p class="made">נבנה בעבודת יד בידי נוער טירת כרמל</p>
       <div class="row" style="margin-top:auto">
         <div class="qty" role="group" aria-label="כמות – ${p.name}">
           <button type="button" data-q="${p.id}" data-d="1" aria-label="הוספת יחידה">+</button>
@@ -684,6 +743,7 @@ $('#cards').innerHTML = P.map(p => `
           <button type="button" data-q="${p.id}" data-d="-1" aria-label="הפחתת יחידה">−</button>
         </div>
         <button class="btn gold add" type="button" data-add="${p.id}">הוספה לסל</button>
+        <a class="wa-mini" href="${waLink(prodMsg(p))}" rel="noopener" aria-label="הזמנת ${p.name} בוואטסאפ"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.2Z"/></svg></a>
       </div>
     </div>
   </article>`).join('');
@@ -731,6 +791,7 @@ async function share(id){
   $('#shareGrid').innerHTML = `<a href="${l.wa}" rel="noopener">וואטסאפ</a><a href="${l.fb}" rel="noopener">פייסבוק</a><a href="${l.tg}" rel="noopener">טלגרם</a><a href="${l.x}" rel="noopener">X</a><a href="${l.mail}">דוא״ל</a><button type="button" data-copy="${encodeURIComponent(d.url)}">העתקת קישור</button>`;
   openD('shareDlg');
 }
+$('#instBtn').href = waLink('שלום, אשמח לקבל הצעת מחיר לכמויות (מוסד / ארגון) – נוטעים יחד [אתר]\nמה: \nכמות: \nמועד רצוי: ');
 { const l = links(shareData('site')); $('#sh-wa').href = l.wa; $('#sh-fb').href = l.fb; $('#sh-tg').href = l.tg; $('#sh-x').href = l.x; $('#sh-mail').href = l.mail; }
 async function copy(url, btn){
   try { await navigator.clipboard.writeText(url); btn.textContent = 'הקישור הועתק ✓'; }
@@ -742,7 +803,9 @@ function quickView(id){
   $('#qvBody').innerHTML = `<div class="grid"><img src="${p.img}" alt="${p.alt}"><div><h3 id="qv-t">${p.name}</h3><p style="margin:0;color:var(--muted);font-size:1.1rem">${p.desc}</p>
     <ul>${p.more.map(m => `<li>${m}</li>`).join('')}</ul>
     <p class="pr"><small>${p.lbl} </small>${ils(p.price)}</p>
-    <div class="row"><button class="btn gold" type="button" data-add="${p.id}" style="flex:1">הוספה לסל</button><button class="btn navy" type="button" data-share="${p.id}">שיתוף</button></div>
+    <div class="row"><button class="btn gold" type="button" data-add="${p.id}" style="flex:1">הוספה לסל</button><a class="btn" style="background:#25D366;color:#073b1d" href="${waLink(prodMsg(p))}" rel="noopener">הזמנה בוואטסאפ</a><button class="btn navy" type="button" data-share="${p.id}">שיתוף</button></div>
+    <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">מידות, איסוף ומשלוח</summary><p style="margin:6px 0">מידות מדויקות לכל דגם נשלח לכם בוואטסאפ. איסוף מהסדנה או משלוח בתיאום טלפוני.</p><a class="rm" href="${waLink('שלום, אשמח לקבל מידות של ' + p.name + ' – נוטעים יחד [אתר]')}" rel="noopener">בקשת מידות בוואטסאפ</a></details>
+    <details><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">חומר ותחזוקה</summary><p style="margin:6px 0">עץ אורן מלא בגימור לשימוש בחוץ. זהו עץ טבעי: עם הזמן ייתכנו שינויי גוון וסדקים דקים, וזה חלק מהאופי שלו. כדי להאריך את חיי הרהיט מומלץ להימנע ממים עומדים, לכסות בחורף ולחדש את השמן מדי פעם.</p></details>
     <p class="note" style="margin-top:12px">המוצרים בעבודת יד – ייתכנו הבדלים קלים בגוון העץ.</p></div></div>`;
   openD('qv');
 }
@@ -772,7 +835,6 @@ document.addEventListener('keydown', e => {
 });
 
 const phoneOk = v => /^0\d{1,2}-?\d{7}$/.test(v.replace(/\s/g, ''));
-const waLink = txt => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(txt);
 
 
 function waButton(box, href, label, note){
@@ -789,7 +851,7 @@ $('#coForm').addEventListener('submit', e => {
   $('#c-err').textContent = err; if (err) return;
   const items = Object.keys(cart).filter(k => cart[k] > 0).map(k => { const p = P.find(x => x.id === k); return {id:k, name:p.name, qty:cart[k], price:p.price, from:p.from}; });
   const order = {name, phone, email:$('#c-mail').value.trim(), delivery:$('#c-del').value, address:$('#c-addr').value.trim(), note:$('#c-note').value.trim(), items, total:$('#cartTotal').textContent};
-  const lines = ['הזמנה חדשה – נוטעים יחד', ...items.map(i => `• ${i.name} × ${i.qty} (${i.from ? 'החל מ־' : ''}${ils(i.price)})`), `סה״כ משוער: ${order.total}`, `שם: ${name}`, `טלפון: ${phone}`, order.email && `דוא״ל: ${order.email}`, order.delivery, order.address && `כתובת: ${order.address}`, order.note && `הערות: ${order.note}`].filter(Boolean);
+  const lines = ['הזמנה חדשה – נוטעים יחד [אתר]', ...items.map(i => `• ${i.name} × ${i.qty} (${i.from ? 'החל מ־' : ''}${ils(i.price)})`), `סה״כ משוער: ${order.total}`, `שם: ${name}`, `טלפון: ${phone}`, order.email && `דוא״ל: ${order.email}`, order.delivery, order.address && `כתובת: ${order.address}`, order.note && `הערות: ${order.note}`].filter(Boolean);
   waButton($('#c-out'), waLink(lines.join('\n')), 'שליחת ההזמנה בוואטסאפ', 'אם וואטסאפ לא נפתח, התקשרו אלינו: 054-6327213.');
 });
 $('#wsForm').addEventListener('submit', e => {
@@ -845,7 +907,7 @@ applyA11y();
 addEventListener('scroll', () => $('#hdr').classList.toggle('sh', scrollY > 10), {passive:true});
 const navLinks = [...document.querySelectorAll('.hd nav a')];
 const secObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-['products','story','film','workshops','faq','contact'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+['products','how','story','film','workshops','faq','contact'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
 const revObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); revObs.unobserve(en.target); } }), {threshold:.12});
 document.querySelectorAll('.rv').forEach(el => revObs.observe(el));
 
