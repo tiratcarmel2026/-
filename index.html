@@ -56,35 +56,44 @@ html.a-still *{animation:none!important;transition:none!important}html.a-still .
 header{position:sticky;top:0;z-index:40;background:#ffffffee;backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid #0000000d;transition:box-shadow .2s}
 header.sh{box-shadow:0 6px 24px #0000001a}
 html.a-contrast header{background:#000;color:#fff}
-.hd{display:flex;align-items:center;gap:10px;min-height:80px;max-width:1240px;margin:0 auto;padding:0 20px}
-.hd nav{display:flex;gap:2px;flex-wrap:wrap}
-.hd nav a{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;min-height:92px;max-width:1240px;margin:0 auto;padding:0 20px;transition:min-height .25s}
+header.sh .hd{min-height:72px}
+.hd nav{display:flex;gap:2px;flex-wrap:wrap;justify-self:start}
+.hd nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600}
 .hd nav a:hover,.hd nav a.on{background:#00558914;color:var(--navy)}
-.hd .sp{flex:1}
-.brand{display:flex;align-items:center;text-decoration:none}
-.brand img{height:60px;width:auto}
-.icon-btn{position:relative;min-height:48px;min-width:48px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-weight:800;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.hd .acts{display:flex;gap:10px;justify-self:end;align-items:center}
+.brand{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.brand img{height:72px;width:auto;transition:height .25s}
+header.sh .brand img{height:56px}
+.icon-btn{position:relative;min-height:48px;min-width:48px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-weight:800;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 html.a-contrast .icon-btn{color:#fff;border-color:#fff}
 .icon-btn b{background:var(--gold);color:var(--ink);border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center;font-size:.9rem;transition:transform .25s}
 .icon-btn b.bump{transform:scale(1.35)}
-.hd .call{display:inline-flex}
-@media(max-width:900px){.hd nav,.hd .call{display:none}.brand img{height:48px}}
+.burger{display:none;justify-self:start;padding:0}
+@media(max-width:1100px){.hd nav a{padding:10px 8px}}
+@media(max-width:980px){.hd nav,.hd .call{display:none}.burger{display:inline-flex}.brand img{height:54px}header.sh .brand img{height:46px}.hd{min-height:72px}.cart-lbl{display:none}}
+.mnav .panel{left:auto;right:0}
+.mnav nav a{display:flex;align-items:center;min-height:56px;padding:0 6px;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.25rem;font-weight:700}
 </style>
 <header id="hdr">
   <div class="hd">
     <nav aria-label="ניווט ראשי">
       <a href="#products">הקולקציה</a><a href="#story">הסיפור</a><a href="#film">הסרטון</a><a href="#workshops">סדנאות</a><a href="#faq">שאלות</a><a href="#contact">יצירת קשר</a>
     </nav>
-    <span class="sp"></span>
-    <a class="icon-btn call" href="tel:+972546327213" aria-label="חיוג להזמנות 054-6327213">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-      <span style="direction:ltr">054-6327213</span>
-    </a>
-    <button class="icon-btn" id="openCart" aria-haspopup="dialog" aria-controls="cart">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
-      <span>הסל</span> <b id="cartCount" aria-live="polite">0</b>
+    <button class="icon-btn burger" type="button" aria-label="תפריט" aria-haspopup="dialog" aria-controls="mnav" data-open="mnav">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <a class="brand" href="#top" aria-label="עיריית טירת כרמל – לראש העמוד"><img src="assets/logo.png" alt="עיריית טירת כרמל – סביבה טובה בין כרמל לים"></a>
+    <div class="acts">
+      <a class="icon-btn call" href="tel:+972546327213" aria-label="חיוג להזמנות 054-6327213">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span style="direction:ltr">054-6327213</span>
+      </a>
+      <button class="icon-btn" id="openCart" aria-haspopup="dialog" aria-controls="cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span class="cart-lbl">הסל</span> <b id="cartCount" aria-live="polite">0</b>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -453,6 +462,39 @@ footer .credit{color:#fff;font-weight:600}
   </div>
 </div>
 
+<div class="drawer mnav" id="mnav" role="dialog" aria-modal="true" aria-labelledby="h-mnav">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <div class="dh"><h2 id="h-mnav">תפריט</h2><button class="x" data-close aria-label="סגירת התפריט">×</button></div>
+    <div class="db">
+      <nav aria-label="ניווט במובייל">
+        <a href="#products" data-close>הקולקציה</a><a href="#story" data-close>הסיפור</a><a href="#film" data-close>הסרטון</a><a href="#workshops" data-close>סדנאות</a><a href="#faq" data-close>שאלות נפוצות</a><a href="#contact" data-close>יצירת קשר</a>
+      </nav>
+      <a class="btn gold" href="tel:+972546327213" style="width:100%;margin-top:20px">חיוג: 054-6327213</a>
+      <button class="btn navy" type="button" data-share="site" style="width:100%;margin-top:10px">שיתוף האתר</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.qv .panel{width:min(980px,96vw)}
+.qv .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:start}
+.qv img{width:100%;border-radius:16px;aspect-ratio:4/3;object-fit:cover}
+.qv h3{font-size:2rem;margin-bottom:8px}
+.qv .pr{font-size:2rem;font-weight:800;color:var(--navy);margin:12px 0}
+.qv .pr small{font-size:1rem;color:var(--muted);font-weight:600}
+.qv ul{margin:12px 0;padding-inline-start:20px}
+@media(max-width:760px){.qv .grid{grid-template-columns:minmax(0,1fr)}}
+.card .ph{cursor:zoom-in}
+</style>
+<div class="drawer modal qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qv-t">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <div class="dh"><h2 style="font-size:1.2rem">פרטי מוצר</h2><button class="x" data-close aria-label="סגירה">×</button></div>
+    <div class="db" id="qvBody"></div>
+  </div>
+</div>
+
 <div class="drawer modal" id="shareDlg" role="dialog" aria-modal="true" aria-labelledby="h-share">
   <div class="shade" data-close></div>
   <div class="panel">
@@ -546,10 +588,10 @@ html.a-contrast .a11y-btn{background:#000;border-color:#ffd400}
 const PHONE = '972546327213';
 const SITE = /^https?:/.test(location.href) && location.hostname.endsWith('vercel.app') ? location.origin + '/' : 'https://notim-yachad-shop.vercel.app/';
 const P = [
-  {id:'milan', name:'פינת גן מילאן', desc:'פינת ישיבה מלאה לגינה: ספות, כורסה ושולחן נמוך.', price:1500, from:false, lbl:'כל הפינה רק', img:'assets/milan.jpg', alt:'פינת גן מילאן מעץ אורן עם כריות בחצר'},
-  {id:'zula', name:'פינת זולה רינה', desc:'פינת ישיבה נמוכה ומפנקת, מושלמת לערבי קיץ.', price:1250, from:false, lbl:'כל הפינה רק', img:'assets/zula.jpg', alt:'פינת זולה רינה מעץ אורן עם כריות ושולחן נמוך'},
-  {id:'picnic', name:'שולחנות פיקניק', desc:'בהשראת שולחן קק״ל המוכר – לחצר, לגינה ולמוסדות.', price:400, from:true, lbl:'החל מ־', img:'assets/picnic.jpg', alt:'שולחן פיקניק מעץ עם ספסלים מחוברים בגינה'},
-  {id:'plant', name:'אדניות עץ', desc:'אדניות מאורן מלא לגינה ולמרפסת, בגדלים שונים.', price:400, from:true, lbl:'החל מ־', img:'assets/plant.jpg', alt:'אדנית עץ מלבנית עם צמחי תבלין בגינה'},
+  {id:'milan', name:'פינת גן מילאן', desc:'פינת ישיבה מלאה לגינה: ספות, כורסה ושולחן נמוך.', more:['ספות, כורסה ושולחן נמוך','עץ אורן מלא בגימור לשימוש בחוץ','נבנה בעבודת יד בטירת כרמל'], price:1500, from:false, lbl:'כל הפינה רק', img:'assets/milan.jpg', alt:'פינת גן מילאן מעץ אורן עם כריות בחצר'},
+  {id:'zula', name:'פינת זולה רינה', desc:'פינת ישיבה נמוכה ומפנקת, מושלמת לערבי קיץ.', more:['ישיבה נמוכה ונינוחה','עץ אורן מלא בגימור לשימוש בחוץ','נבנה בעבודת יד בטירת כרמל'], price:1250, from:false, lbl:'כל הפינה רק', img:'assets/zula.jpg', alt:'פינת זולה רינה מעץ אורן עם כריות ושולחן נמוך'},
+  {id:'picnic', name:'שולחנות פיקניק', desc:'בהשראת שולחן קק״ל המוכר – לחצר, לגינה ולמוסדות.', more:['שולחן עם ספסלים מחוברים','כמה דגמים ומידות – המחיר לפי הדגם','עץ אורן מלא בגימור לשימוש בחוץ'], price:400, from:true, lbl:'החל מ־', img:'assets/picnic.jpg', alt:'שולחן פיקניק מעץ עם ספסלים מחוברים בגינה'},
+  {id:'plant', name:'אדניות עץ', desc:'אדניות מאורן מלא לגינה ולמרפסת, בגדלים שונים.', more:['לגינה, למרפסת ולחצר','כמה גדלים – המחיר לפי המידה','עץ אורן מלא בגימור לשימוש בחוץ'], price:400, from:true, lbl:'החל מ־', img:'assets/plant.jpg', alt:'אדנית עץ מלבנית עם צמחי תבלין בגינה'},
 ];
 const ils = n => n.toLocaleString('he-IL') + ' ₪';
 const $ = s => document.querySelector(s);
@@ -563,12 +605,12 @@ const shareIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 $('#cards').innerHTML = P.map(p => `
   <article class="card rv" aria-labelledby="t-${p.id}" id="p-${p.id}">
     <div class="ph">
-      <img src="${p.img}" alt="${p.alt}" loading="lazy">
+      <img src="${p.img}" alt="${p.alt}" loading="lazy" data-qv="${p.id}">
       <div class="pt"><small>${p.lbl}</small><span>${ils(p.price)}</span></div>
       <button class="shr" type="button" data-share="${p.id}" aria-label="שיתוף ${p.name}">${shareIcon}</button>
     </div>
     <div class="b">
-      <h3 id="t-${p.id}">${p.name}</h3>
+      <h3 id="t-${p.id}"><button type="button" data-qv="${p.id}" style="all:unset;cursor:pointer">${p.name}</button></h3>
       <p>${p.desc}</p>
       <div class="row" style="margin-top:auto">
         <div class="qty" role="group" aria-label="כמות – ${p.name}">
@@ -630,7 +672,17 @@ async function copy(url, btn){
   catch(e){ btn.textContent = url; }
 }
 
+function quickView(id){
+  const p = P.find(x => x.id === id); if (!p) return;
+  $('#qvBody').innerHTML = `<div class="grid"><img src="${p.img}" alt="${p.alt}"><div><h3 id="qv-t">${p.name}</h3><p style="margin:0;color:var(--muted);font-size:1.1rem">${p.desc}</p>
+    <ul>${p.more.map(m => `<li>${m}</li>`).join('')}</ul>
+    <p class="pr"><small>${p.lbl} </small>${ils(p.price)}</p>
+    <div class="row"><button class="btn gold" type="button" data-add="${p.id}" style="flex:1">הוספה לסל</button><button class="btn navy" type="button" data-share="${p.id}">שיתוף</button></div>
+    <p class="note" style="margin-top:12px">המוצרים בעבודת יד – ייתכנו הבדלים קלים בגוון העץ.</p></div></div>`;
+  openD('qv');
+}
 document.addEventListener('click', e => {
+  const q = e.target.closest('[data-qv]'); if (q){ quickView(q.dataset.qv); return; }
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.dataset.q){ const id = t.dataset.q; qtys[id] = Math.max(1, Math.min(20, qtys[id] + +t.dataset.d)); $('#q-' + id).textContent = qtys[id]; }
   if (t.dataset.add){ const id = t.dataset.add, p = P.find(x => x.id === id), n = qtys[id]; cart[id] = (cart[id] || 0) + n; save(); renderCart();
