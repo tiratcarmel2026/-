@@ -389,6 +389,8 @@ footer .credit{color:#fff;font-weight:600}
     <div class="row">
       <button type="button" data-open="stmt">הצהרת נגישות</button>
       <button type="button" data-open="terms">תנאי רכישה</button>
+      <button type="button" data-open="tou">תנאי שימוש</button>
+      <button type="button" data-open="privacy">פרטיות ועוגיות</button>
       <button type="button" data-share="site">שיתוף האתר</button>
     </div>
   </div>
@@ -414,7 +416,7 @@ footer .credit{color:#fff;font-weight:600}
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button type="button" id="toastBtn">לסל</button></div>
 
 <style>
-.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer{position:fixed;inset:0;z-index:90;display:none}
 .drawer.on{display:block}
 .drawer .shade{position:absolute;inset:0;background:#000a}
 .drawer .panel{position:absolute;top:0;bottom:0;left:0;width:min(470px,100%);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:0 0 40px #0006}
@@ -452,7 +454,7 @@ footer .credit{color:#fff;font-weight:600}
           <select id="c-del"><option>איסוף עצמי מהסדנה</option><option>משלוח (בתיאום טלפוני)</option></select></div>
         <div class="f" id="addrF" hidden><label for="c-addr">כתובת למשלוח</label><input id="c-addr" autocomplete="street-address"></div>
         <div class="f"><label for="c-note">הערות</label><textarea id="c-note"></textarea></div>
-        <div class="row" style="align-items:flex-start;margin-bottom:8px"><input id="c-ok" type="checkbox" style="width:24px;min-height:24px;margin-top:4px"><label for="c-ok" style="flex:1;font-weight:400">קראתי ואני מסכים/ה ל<button type="button" data-open="terms" class="rm" style="min-height:0;padding:0;color:inherit">תנאי הרכישה</button> *</label></div>
+        <div class="row" style="align-items:flex-start;margin-bottom:8px"><input id="c-ok" type="checkbox" style="width:24px;min-height:24px;margin-top:4px"><label for="c-ok" style="flex:1;font-weight:400">קראתי ואני מסכים/ה ל<button type="button" data-open="terms" class="rm" style="min-height:0;padding:0;color:inherit">תנאי הרכישה</button>, ל<button type="button" data-open="tou" class="rm" style="min-height:0;padding:0;color:inherit">תנאי השימוש</button> ול<button type="button" data-open="privacy" class="rm" style="min-height:0;padding:0;color:inherit">מדיניות הפרטיות</button> *</label></div>
         <div class="pay"><b>תשלום מאובטח בכרטיס אשראי – יתווסף בקרוב.</b><br>בינתיים ההזמנה נשלחת אלינו בוואטסאפ, ונחזור אליכם לאישור ולתשלום.</div>
         <p class="err" id="c-err" role="alert"></p>
         <button class="btn gold" type="submit" style="width:100%">המשך להזמנה</button>
@@ -493,6 +495,66 @@ footer .credit{color:#fff;font-weight:600}
     <div class="dh"><h2 style="font-size:1.2rem">פרטי מוצר</h2><button class="x" data-close aria-label="סגירה">×</button></div>
     <div class="db" id="qvBody"></div>
   </div>
+</div>
+
+<div class="drawer modal" id="tou" role="dialog" aria-modal="true" aria-labelledby="h-tou">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <div class="dh"><h2 id="h-tou">תנאי שימוש</h2><button class="x" data-close aria-label="סגירה">×</button></div>
+    <div class="db">
+      <p>ברוכים הבאים לאתר ״נוטעים יחד״ (להלן: ״האתר״). האתר מופעל על ידי עיריית טירת כרמל (להלן: ״העירייה״) במסגרת התוכנית ״נוטעים יחד״ במרחב היצירה בעץ ״חיבור נכון״. השימוש באתר מהווה הסכמה לתנאים אלה. התנאים מנוסחים בלשון רבים ומתייחסים לכל המגדרים.</p>
+      <h3>מטרת האתר</h3><p>האתר מציג את מוצרי העץ והסדנאות של התוכנית ומאפשר לשלוח הזמנות ופניות. ההזמנה תיקלט לאחר אישור טלפוני, בהתאם ל״תנאי הרכישה״.</p>
+      <h3>תוכן ומידע</h3><p>העירייה פועלת לכך שהמידע באתר יהיה מדויק ועדכני, אך ייתכנו טעויות או אי-התאמות. התמונות להמחשה בלבד; המוצרים נבנים בעבודת יד וייתכנו הבדלים בגוון, במרקם ובמידות. מחירים, מלאי ומועדים עשויים להשתנות, והמחיר הקובע הוא המחיר שאושר בשיחת האישור.</p>
+      <h3>קניין רוחני</h3><p>כל הזכויות באתר ובתכניו – לרבות טקסטים, תמונות, סרטונים, עיצוב, לוגואים וסמלים – שמורות לעיריית טירת כרמל או לבעלי הזכויות בהם, לרבות השותפים לתוכנית. אין להעתיק, לשכפל, להפיץ או לעשות בהם שימוש מסחרי ללא אישור מראש ובכתב. שיתוף קישור לאתר ולעמודיו מותר ואף מבורך.</p>
+      <h3>שימוש הוגן</h3><p>אין להשתמש באתר לכל מטרה בלתי חוקית, למסור בו פרטים כוזבים או פרטים של אדם אחר ללא הסכמתו, או לפגוע בפעילותו התקינה.</p>
+      <h3>קישורים ושירותים חיצוניים</h3><p>האתר כולל קישורים לשירותים חיצוניים, כגון וואטסאפ, פייסבוק, טלגרם ו-X, לצורך שליחת הזמנות ושיתוף. השימוש בשירותים אלה כפוף לתנאים ולמדיניות הפרטיות שלהם, והעירייה אינה אחראית לתוכנם או לפעולתם.</p>
+      <h3>זמינות האתר</h3><p>העירייה רשאית לעדכן, לשנות או להפסיק את פעילות האתר, כולו או חלקו, בכל עת. ייתכנו תקלות או הפסקות בזמינות האתר.</p>
+      <h3>פרטיות ועוגיות</h3><p>השימוש במידע שתמסרו כפוף ל<button type="button" class="rm" data-open="privacy" style="min-height:0;padding:0;color:inherit">מדיניות הפרטיות והעוגיות</button>.</p>
+      <h3>דין וסמכות שיפוט</h3><p>על השימוש באתר יחולו דיני מדינת ישראל.</p>
+      <h3>יצירת קשר</h3><p>לשאלות בנוגע לאתר או לתנאים אלה: 054-6327213.</p>
+      <p class="note">עודכן בדצמבר 2026.</p>
+    </div>
+  </div>
+</div>
+
+<div class="drawer modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="h-priv">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <div class="dh"><h2 id="h-priv">מדיניות פרטיות ועוגיות</h2><button class="x" data-close aria-label="סגירה">×</button></div>
+    <div class="db">
+      <p>עיריית טירת כרמל מכבדת את פרטיותכם ופועלת בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, ולתקנותיו.</p>
+      <h3>איזה מידע נאסף</h3>
+      <ul>
+        <li><b>פרטים שאתם מוסרים</b> בטופס ההזמנה או בטופס הסדנאות: שם, טלפון, דוא״ל, כתובת למשלוח והערות. הפרטים נשלחים אלינו רק כשאתם לוחצים על שליחה בוואטסאפ, ומשמשים לטיפול בהזמנה או בפנייה בלבד.</li>
+        <li><b>מידע טכני</b> שנרשם אוטומטית אצל ספק האחסון (Vercel) לצורך תפעול ואבטחה, כגון כתובת IP, סוג דפדפן ומועד הגישה.</li>
+      </ul>
+      <h3>עוגיות ואחסון מקומי</h3>
+      <p>האתר אינו משתמש בעוגיות פרסום, מעקב או ניתוח. נעשה שימוש באחסון מקומי בדפדפן שלכם (localStorage) לשתי מטרות הכרחיות בלבד:</p>
+      <ul>
+        <li>שמירת תכולת הסל בין ביקורים.</li>
+        <li>שמירת העדפות הנגישות ובחירתכם בהודעה על העוגיות.</li>
+      </ul>
+      <p>המידע הזה נשמר רק במכשיר שלכם ואינו מועבר אלינו. אפשר למחוק אותו בכל עת דרך הגדרות הדפדפן, או בכפתור למטה.</p>
+      <p><button type="button" class="btn navy" id="clearData">מחיקת הנתונים השמורים במכשיר</button></p>
+      <h3>שיתוף מידע</h3><p>איננו מוכרים או מעבירים את פרטיכם לגורמים אחרים, למעט ככל שנדרש לביצוע ההזמנה (למשל משלוח) או על פי דין. כשתשלום מקוון יתווסף לאתר, פרטי האשראי יוזנו ישירות אצל חברת הסליקה ולא יישמרו באתר.</p>
+      <h3>שירותים חיצוניים</h3><p>שליחת הזמנה בוואטסאפ ושיתוף ברשתות החברתיות מתבצעים דרך השירותים האלה, וכפופים למדיניות הפרטיות שלהם.</p>
+      <h3>הזכויות שלכם</h3><p>אתם רשאים לבקש לעיין במידע שמסרתם, לתקנו או למחוק אותו. לפניות: 054-6327213.</p>
+      <p class="note">עודכן בדצמבר 2026.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.ck{position:fixed;z-index:75;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;background:var(--bg);color:var(--ink);border:2px solid var(--navy);border-radius:18px;padding:16px 18px;box-shadow:0 14px 40px #0005;display:none;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.ck.on{display:flex}
+.ck p{margin:0;flex:1 1 320px}
+.ck .row{flex:0 0 auto}
+.ck .btn{min-height:46px;padding:8px 20px}
+@media(max-width:900px){.ck{bottom:86px}}
+</style>
+<div class="ck" id="ck" role="region" aria-label="הודעה על עוגיות">
+  <p>האתר אינו משתמש בעוגיות פרסום או מעקב. אנחנו שומרים במכשיר שלכם רק את הסל ואת העדפות הנגישות, כדי שהאתר יעבוד בנוחות. <button type="button" class="rm" data-open="privacy" style="min-height:0;padding:0;color:inherit">למדיניות הפרטיות והעוגיות</button></p>
+  <div class="row"><button class="btn gold" type="button" id="ckOk">הבנתי</button></div>
 </div>
 
 <div class="drawer modal" id="shareDlg" role="dialog" aria-modal="true" aria-labelledby="h-share">
@@ -640,7 +702,7 @@ function renderCart(){
 
 let lastFocus = null;
 function openD(id){ lastFocus = document.activeElement; const d = document.getElementById(id); d.classList.add('on'); document.body.style.overflow = 'hidden'; d.querySelector('.x').focus(); }
-function closeD(d){ d.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+function closeD(d){ d.classList.remove('on'); if (!document.querySelector('.drawer.on')) document.body.style.overflow = ''; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
 
 let tT;
 function hideToast(){ $('#toast').classList.remove('on'); }
@@ -699,8 +761,8 @@ document.querySelectorAll('.shade').forEach(s => s.addEventListener('click', () 
 $('#openCart').addEventListener('click', openCart); $('#mCart').addEventListener('click', openCart);
 $('#c-del').addEventListener('change', e => { $('#addrF').hidden = !e.target.value.startsWith('משלוח'); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){ const d = document.querySelector('.drawer.on'); if (d) closeD(d); if ($('#a11y').classList.contains('on')) toggleA11y(false); }
-  if (e.key === 'Tab'){ const d = document.querySelector('.drawer.on'); if (!d) return;
+  if (e.key === 'Escape'){ const d = [...document.querySelectorAll('.drawer.on')].pop(); if (d) closeD(d); if ($('#a11y').classList.contains('on')) toggleA11y(false); }
+  if (e.key === 'Tab'){ const d = [...document.querySelectorAll('.drawer.on')].pop(); if (!d) return;
     const f = [...d.querySelectorAll('button,a,input,select,textarea')].filter(x => !x.disabled && x.offsetParent); if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
@@ -787,6 +849,17 @@ const secObs = new IntersectionObserver(es => es.forEach(en => { if (en.isInters
 ['products','story','film','workshops','faq','contact'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
 const revObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); revObs.unobserve(en.target); } }), {threshold:.12});
 document.querySelectorAll('.rv').forEach(el => revObs.observe(el));
+
+// cookie / storage notice
+{
+  let seen = false; try { seen = localStorage.getItem('ny-ck') === '1'; } catch(e) {}
+  if (!seen) $('#ck').classList.add('on');
+  $('#ckOk').addEventListener('click', () => { try { localStorage.setItem('ny-ck', '1'); } catch(e) {} $('#ck').classList.remove('on'); });
+  $('#clearData').addEventListener('click', e => {
+    try { ['ny-cart','ny-a11y','ny-ck'].forEach(k => localStorage.removeItem(k)); } catch(err) {}
+    cart = {}; st = {fs:1, on:[]}; applyA11y(); renderCart(); e.target.textContent = 'הנתונים נמחקו ✓';
+  });
+}
 
 renderCart();
 }
