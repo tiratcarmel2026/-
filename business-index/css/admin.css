@@ -148,3 +148,10 @@ legend { font-weight: 800; color: var(--navy); padding: 0 6px; }
 .logo-prev img { width: 100%; height: 100%; object-fit: contain; }
 
 .set-sub { font-size: 17px; color: var(--navy); margin: 10px 0 0; }
+
+/* v13: city + minhelet logos side by side in the side panel */
+.side-logos { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px; }
+.side-logos img { height: 50px; width: auto; min-width: 0; }
+.side-logos img:last-child { height: 46px; }
+.side-sep { width: 1px; align-self: stretch; margin-block: 4px; background: #D9E2EC; flex: none; }
+@media (max-width: 900px) { .side-logos { justify-content: flex-start; } .side-logos img { height: 44px; } .side-logos img:last-child { height: 40px; } }
