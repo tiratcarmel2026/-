@@ -124,9 +124,11 @@ label.full{grid-column:1/-1}
   <section id="login" class="hidden">
     <form id="lform">
       <h2>כניסה למערכת</h2>
-      <p id="lmsg">הזינו את כתובת האימייל שלכם ונשלח קישור כניסה.</p>
-      <input type="email" id="lemail" required placeholder="name@company.co.il" dir="ltr" aria-label="אימייל">
-      <button class="btn" id="lsend">שליחת קישור כניסה</button>
+      <p id="lmsg">הזינו אימייל וסיסמה.</p>
+      <input type="email" id="lemail" required placeholder="name@company.co.il" dir="ltr" aria-label="אימייל" autocomplete="username">
+      <input type="password" id="lpass" placeholder="סיסמה" dir="ltr" aria-label="סיסמה" autocomplete="current-password">
+      <button class="btn" id="lsend">כניסה</button>
+      <button type="button" class="btn ghost" id="llink">שכחתי סיסמה — שלחו לי קישור במייל</button>
       <div id="lcode" class="hidden" style="display:grid;gap:8px">
         <p>קיבלתם קוד במייל? אפשר להזין אותו כאן:</p>
         <input id="lotp" inputmode="numeric" dir="ltr" placeholder="123456" aria-label="קוד">
@@ -170,13 +172,19 @@ label.full{grid-column:1/-1}
   </section>
   <section id="v-team" class="hidden">
     <div class="bar"><h2>צוות</h2></div>
-    <p class="sub">רק אנשים שברשימה הזאת יכולים לראות ולערוך את נתוני ה־CRM. כל חבר צוות יכול להוסיף אחרים.</p>
+    <p class="sub">רק אנשים שברשימה הזאת יכולים לראות ולערוך את נתוני ה־CRM. כל חבר צוות יכול להוסיף אחרים. מוסיפים אימייל וסיסמה התחלתית, ומוסרים אותה לעמית — הוא יוכל לשנות אותה כאן אחרי הכניסה.</p>
     <form id="mform" class="act" style="margin:16px 0">
       <input id="memail" type="email" required placeholder="אימייל" dir="ltr" aria-label="אימייל">
       <input id="mname" placeholder="שם" aria-label="שם">
+      <input id="mpass" type="text" placeholder="סיסמה התחלתית (8+ תווים)" dir="ltr" aria-label="סיסמה התחלתית" autocomplete="off">
       <button class="btn sm">הוספה לצוות</button>
     </form>
     <ul class="list" id="mlist"></ul>
+    <h3 style="margin-top:32px">הסיסמה שלי</h3>
+    <form id="pform" class="act">
+      <input id="pnew" type="password" minlength="8" required placeholder="סיסמה חדשה (8+ תווים)" dir="ltr" aria-label="סיסמה חדשה" autocomplete="new-password">
+      <button class="btn sm">שינוי סיסמה</button>
+    </form>
   </section>
   <p class="sample" id="sampleNote"></p>
 </main>
@@ -391,10 +399,16 @@ board.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c)return;
 
 /* ---------- team events ---------- */
 $('#mform').addEventListener('submit',async e=>{e.preventDefault();
-  const email=$('#memail').value.trim().toLowerCase(),name=$('#mname').value.trim();if(!email)return;
-  const {error}=await SB.from('crm_members').upsert({email,name});
+  const email=$('#memail').value.trim().toLowerCase(),name=$('#mname').value.trim(),pw=$('#mpass').value;if(!email)return;
+  const {data,error}=await SB.rpc('crm_add_member',{p_email:email,p_name:name,p_password:pw});
   if(error)return toast('ההוספה נכשלה: '+error.message);
-  members[email]={email,name};$('#memail').value='';$('#mname').value='';renderTeam();toast('נוסף לצוות');
+  members[email]={email,name};$('#memail').value='';$('#mname').value='';$('#mpass').value='';renderTeam();
+  toast(data=='created'?'נוסף לצוות — מסרו לו את האימייל והסיסמה':'נוסף לצוות עם החשבון הקיים שלו');
+});
+$('#pform').addEventListener('submit',async e=>{e.preventDefault();
+  const {error}=await SB.auth.updateUser({password:$('#pnew').value});
+  if(error)return toast('השינוי נכשל: '+error.message);
+  $('#pnew').value='';toast('הסיסמה עודכנה');
 });
 $('#mlist').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent='בטוח?';return}
@@ -413,8 +427,17 @@ function showLogin(on){
   if(on){$('#who').textContent='';note('')}
 }
 $('#lform').addEventListener('submit',async e=>{e.preventDefault();
-  const email=$('#lemail').value.trim().toLowerCase();const btn=$('#lsend');btn.disabled=true;
-  const {error}=await SB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  const email=$('#lemail').value.trim().toLowerCase(),password=$('#lpass').value;
+  if(!password){$('#lpass').focus();return}
+  const btn=$('#lsend');btn.disabled=true;
+  const {error}=await SB.auth.signInWithPassword({email,password});
+  btn.disabled=false;
+  if(error)$('#lmsg').textContent=/invalid/i.test(error.message)?'אימייל או סיסמה שגויים.':'הכניסה נכשלה: '+error.message;
+});
+$('#llink').addEventListener('click',async()=>{
+  const email=$('#lemail').value.trim().toLowerCase();if(!email){$('#lemail').focus();return}
+  const btn=$('#llink');btn.disabled=true;
+  const {error}=await SB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
   btn.disabled=false;
   if(error){$('#lmsg').textContent='שליחה נכשלה: '+error.message;return}
   $('#lmsg').textContent='נשלח! בדקו את תיבת הדואר ולחצו על הקישור.';$('#lcode').classList.remove('hidden');
