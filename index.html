@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crm-tc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4efec);--mute:light-dark(#666,#a99f99);--line:light-dark(#e6e2df,#2e2522);--card:light-dark(#f6f4f2,#1c1513);--acc:#ff4a1c;--acc2:light-dark(#d93a10,#ff6a42);--ok:light-dark(#127a3e,#4cc77f);--hd:"Sofia Sans Condensed","Heebo",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Heebo",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--hd);font-weight:800;line-height:1.05;margin:0}
+.scroll{overflow-x:auto}
+header{background:#111;color:#fff;padding:14px clamp(16px,3vw,32px) 0}
+:root[data-theme=dark] header,:root:not([data-theme=light]) header{background:light-dark(#111,#000)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.top h1{font-size:28px;flex:1}.top h1 b{color:var(--acc)}
+.who{font-size:14px;color:#bbb}
+nav{display:flex;gap:4px;max-width:1240px;margin:10px auto 0;overflow-x:auto}
+nav a{color:#ddd;text-decoration:none;padding:10px 16px;border-radius:8px 8px 0 0;font-weight:600;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:20px clamp(16px,3vw,32px) 60px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.bar h2{font-size:34px;flex:1 1 200px}
+.btn{border:0;background:var(--acc);color:#fff;font-weight:600;padding:10px 18px;border-radius:8px;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.del{background:transparent;color:var(--acc2);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+.search{max-width:320px}
+.notice{background:var(--card);border-inline-start:4px solid var(--acc);padding:10px 14px;margin-bottom:16px;font-size:14px}
+.hidden{display:none!important}
+/* dashboard */
+.hero{background:var(--acc);color:#fff;margin:-20px calc(-1*clamp(16px,3vw,32px)) 24px;padding:28px clamp(16px,3vw,32px)}
+.hero h2{font-size:clamp(32px,5vw,52px);max-width:22ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:22px}
+.kpi b{display:block;font-family:var(--hd);font-size:44px;line-height:1}
+.kpi span{font-size:14px;opacity:.9}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.funnel .row{display:grid;grid-template-columns:7em minmax(0,1fr) 7.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.funnel .track{background:var(--card);height:26px;border-radius:4px;overflow:hidden}
+.funnel .fill{background:var(--ink);height:100%}
+.funnel .row.won .fill{background:var(--acc)}
+.funnel .num{text-align:end;font-variant-numeric:tabular-nums}
+h3{font-size:24px;margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li .m{flex:1}
+.sub{color:var(--mute);font-size:14px}
+.late{color:var(--acc2);font-weight:600}
+/* table */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.tag.customer{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.lead{border-color:var(--acc);color:var(--acc2)}
+/* kanban */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:var(--card);border-radius:10px;padding:10px;min-height:300px;scroll-snap-align:start}
+.col.over{outline:2px dashed var(--acc)}
+.col h4{margin:2px 4px 2px;font-family:var(--hd);font-size:20px;display:flex;justify-content:space-between}
+.col .tot{font-size:13px;color:var(--mute);margin:0 4px 10px}
+.col.won h4{color:var(--acc2)}
+.deal{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.deal b{display:block}
+.deal .v{font-family:var(--hd);font-size:22px;font-weight:800}
+.deal .mv{display:flex;gap:6px;margin-top:6px}
+.deal .mv button{flex:1;border:1px solid var(--line);background:transparent;border-radius:6px;min-height:32px;cursor:pointer}
+/* tasks */
+.chk{width:26px;height:26px;min-height:26px;accent-color:var(--acc);flex:none;margin-top:2px}
+.done .m b{text-decoration:line-through;color:var(--mute)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* dialog */
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.dh h3{flex:1;margin:0}
+.x{border:0;background:transparent;font-size:26px;cursor:pointer;width:44px;height:44px}
+.db{padding:16px 20px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label.full{grid-column:1/-1}
+.df{display:flex;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
+.df .sp{flex:1}
+.sect{margin-top:22px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.act select{width:auto}
+.act input{flex:1 1 200px}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.empty{color:var(--mute);padding:20px 0}
+#login{min-height:calc(100vh - 120px);display:grid;place-items:center}
+#login form{width:min(420px,100%);display:grid;gap:12px}
+#login h2{font-size:40px}#login p{margin:0;color:var(--mute)}
+.sample{font-size:13px;color:var(--mute);margin-top:30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.funnel .row{grid-template-columns:5.5em minmax(0,1fr) 6em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+</head>
+<body>
+<header>
+  <div class="top"><h1>crm-<b>tc</b></h1><span class="who" id="who"></span><button class="btn ghost sm hidden" id="logout" style="color:#fff;border-color:#555">יציאה</button></div>
+  <nav id="nav">
+    <a href="#dashboard">סקירה</a>
+    <a href="#contacts">אנשי קשר</a>
+    <a href="#deals">עסקאות</a>
+    <a href="#tasks">משימות</a>
+    <a href="#team">צוות</a>
+  </nav>
+</header>
+<main>
+  <div class="notice hidden" id="note"></div>
+
+  <section id="login" class="hidden">
+    <form id="lform">
+      <h2>כניסה למערכת</h2>
+      <p id="lmsg">הזינו את כתובת האימייל שלכם ונשלח קישור כניסה.</p>
+      <input type="email" id="lemail" required placeholder="name@company.co.il" dir="ltr" aria-label="אימייל">
+      <button class="btn" id="lsend">שליחת קישור כניסה</button>
+      <div id="lcode" class="hidden" style="display:grid;gap:8px">
+        <p>קיבלתם קוד במייל? אפשר להזין אותו כאן:</p>
+        <input id="lotp" inputmode="numeric" dir="ltr" placeholder="123456" aria-label="קוד">
+        <button type="button" class="btn ghost" id="lverify">כניסה עם קוד</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="v-dashboard">
+    <div class="hero">
+      <h2 id="headline">טוען נתונים…</h2>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="grid2">
+      <div><h3>צינור המכירות</h3><div class="funnel" id="funnel"></div></div>
+      <div><h3>משימות קרובות</h3><ul class="list" id="upcoming"></ul></div>
+      <div><h3>פעילות אחרונה</h3><ul class="list" id="recent"></ul></div>
+      <div><h3>עסקאות גדולות פתוחות</h3><ul class="list" id="topdeals"></ul></div>
+    </div>
+  </section>
+
+  <section id="v-contacts" class="hidden">
+    <div class="bar"><h2>אנשי קשר</h2>
+      <input class="search" id="cq" type="search" placeholder="חיפוש לפי שם, חברה, טלפון…" aria-label="חיפוש אנשי קשר">
+      <select id="cs" style="width:auto" aria-label="סינון סטטוס"><option value="">כל הסטטוסים</option></select>
+      <button class="btn" id="addContact">+ איש קשר</button></div>
+    <table class="stack"><thead><tr><th>שם</th><th>חברה</th><th>טלפון</th><th>אימייל</th><th>סטטוס</th><th>אחראי</th></tr></thead><tbody id="ctable"></tbody></table>
+    <p class="empty hidden" id="cempty">אין אנשי קשר תואמים.</p>
+  </section>
+
+  <section id="v-deals" class="hidden">
+    <div class="bar"><h2>עסקאות</h2><button class="btn" id="addDeal">+ עסקה</button></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section id="v-tasks" class="hidden">
+    <div class="bar"><h2>משימות</h2>
+      <div class="filters" id="tf"></div>
+      <button class="btn" id="addTask">+ משימה</button></div>
+    <ul class="list" id="tlist"></ul>
+  </section>
+  <section id="v-team" class="hidden">
+    <div class="bar"><h2>צוות</h2></div>
+    <p class="sub">רק אנשים שברשימה הזאת יכולים לראות ולערוך את נתוני ה־CRM. כל חבר צוות יכול להוסיף אחרים.</p>
+    <form id="mform" class="act" style="margin:16px 0">
+      <input id="memail" type="email" required placeholder="אימייל" dir="ltr" aria-label="אימייל">
+      <input id="mname" placeholder="שם" aria-label="שם">
+      <button class="btn sm">הוספה לצוות</button>
+    </form>
+    <ul class="list" id="mlist"></ul>
+  </section>
+  <p class="sample" id="sampleNote"></p>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="form">
+  <div class="dh"><h3 id="dt"></h3><button type="button" class="x" id="dx" aria-label="סגירה">×</button></div>
+  <div class="db"><div class="fg" id="fields"></div><div id="extra"></div></div>
+  <div class="df"><button type="button" class="btn del hidden" id="ddel">מחיקה</button><span class="sp"></span><button type="button" class="btn ghost" id="dcancel">ביטול</button><button class="btn" id="dsave">שמירה</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtDate=s=>{if(!s)return'';const [y,m,d]=s.slice(0,10).split('-');return d+'/'+m+'/'+y.slice(2)};
+const fmtTime=t=>{const d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const money=n=>'₪'+Math.round(+n||0).toLocaleString('he-IL');
+const short=n=>{n=+n||0;return n>=1e6?'₪'+(n/1e6).toFixed(1)+'M':n>=1e3?'₪'+Math.round(n/1e3)+'K':'₪'+n};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const STAGES=[['new','חדשה'],['qualified','מוסמכת'],['proposal','הצעת מחיר'],['negotiation','משא ומתן'],['won','נסגרה'],['lost','אבודה']];
+const stageName=k=>(STAGES.find(s=>s[0]==k)||[,k])[1];
+const CSTAT=[['lead','ליד'],['customer','לקוח'],['partner','שותף'],['inactive','לא פעיל']];
+const cstatName=k=>(CSTAT.find(s=>s[0]==k)||[,k])[1];
+const ATYPES=[['call','שיחה'],['email','אימייל'],['meeting','פגישה'],['note','הערה']];
+const atypeName=k=>(ATYPES.find(s=>s[0]==k)||[,k])[1];
+const COLS=['contacts','deals','tasks','activities'];
+const S={contacts:{},deals:{},tasks:{},activities:{}};
+let me='',mode='loading';
+
+/* ---------- storage (Supabase) ---------- */
+const SB=supabase.createClient('https://hcppfwfoibepzxaihssj.supabase.co','sb_publishable_qmmrF9amOPsA1KZhS3UVOw_RxUUN1AN');
+const T=c=>'crm_'+c;
+let members={};
+async function put(col,obj){
+  obj.updated=Date.now();
+  S[col][obj.id]=obj;render();
+  const {error}=await SB.from(T(col)).upsert({id:obj.id,data:obj,updated_at:new Date().toISOString()});
+  if(error)toast('השמירה נכשלה: '+error.message);
+}
+async function del(col,id){
+  delete S[col][id];render();
+  const {error}=await SB.from(T(col)).delete().eq('id',id);
+  if(error)toast('המחיקה נכשלה: '+error.message);
+}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+
+/* ---------- people ---------- */
+const pname=id=>!id?'—':id==me?'אני':(members[id]?.name||id.split('@')[0]);
+function ownerOptions(sel){
+  const ids=new Set([me,...Object.keys(members)]);
+  if(sel)ids.add(sel);
+  return [...ids].map(id=>`<option value="${esc(id)}"${id==sel?' selected':''}>${esc(id==me?'אני':(members[id]?.name||id))}</option>`).join('');
+}
+function renderTeam(){
+  $('#mlist').innerHTML=Object.values(members).sort((a,b)=>a.email.localeCompare(b.email)).map(m=>`<li><div class="m"><b>${esc(m.name||m.email.split('@')[0])}</b><div class="sub" dir="ltr" style="text-align:end">${esc(m.email)}</div></div>${m.email==me?'<span class="tag">אני</span>':`<button class="btn del sm" data-rm="${esc(m.email)}">הסרה</button>`}</li>`).join('');
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['dashboard','contacts','deals','tasks','team'];
+let view='dashboard';
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'dashboard';
+  if(!me)return;
+  for(const v of VIEWS)$('#v-'+v).classList.toggle('hidden',v!=view);
+  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+view);
+  render()}
+addEventListener('hashchange',route);
+
+/* ---------- render ---------- */
+const vals=c=>Object.values(S[c]);
+const contactName=id=>S.contacts[id]?S.contacts[id].name+(S.contacts[id].company?' · '+S.contacts[id].company:''):'';
+function render(){
+  if(view=='dashboard')renderDash();
+  if(view=='contacts')renderContacts();
+  if(view=='deals')renderDeals();
+  if(view=='tasks')renderTasks();
+  if(view=='team')renderTeam();
+  const dl=$('#dlg');if(dl.open&&cur?.type=='contact'&&cur.id)renderContactExtra(cur.id);
+}
+function taskLi(t){
+  const late=!t.done&&t.due&&t.due<today();
+  const link=t.contactId?contactName(t.contactId):'';
+  return `<li class="${t.done?'done':''}" data-task="${esc(t.id)}"><input type="checkbox" class="chk" data-tick="${esc(t.id)}" ${t.done?'checked':''} aria-label="סימון כבוצע"><div class="m"><b>${esc(t.title)}</b><div class="sub">${t.due?`<span class="${late?'late':''}">${late?'באיחור · ':''}${esc(fmtDate(t.due))}</span> · `:''}${esc(pname(t.owner))}${link?' · '+esc(link):''}</div></div><button class="btn ghost sm" data-edit-task="${esc(t.id)}">עריכה</button></li>`;
+}
+function renderDash(){
+  $('#sampleNote').textContent=vals('contacts').some(c=>c.sample)?'חלק מהרשומות הן נתוני דוגמה (מסומנות כדוגמה) — אפשר למחוק אותן בכל עת.':'';
+  const deals=vals('deals'),open=deals.filter(d=>!['won','lost'].includes(d.stage));
+  const won=deals.filter(d=>d.stage=='won'),lost=deals.filter(d=>d.stage=='lost');
+  const pipe=open.reduce((a,d)=>a+(+d.value||0),0),wonV=won.reduce((a,d)=>a+(+d.value||0),0);
+  const rate=won.length+lost.length?Math.round(100*won.length/(won.length+lost.length)):0;
+  const tasks=vals('tasks').filter(t=>!t.done),late=tasks.filter(t=>t.due&&t.due<today());
+  $('#headline').textContent=deals.length||vals('contacts').length
+    ? `${short(pipe)} בצינור הפתוח, ${late.length?late.length+' משימות באיחור':'ואין משימות באיחור'}`
+    : 'ברוכים הבאים — הוסיפו איש קשר ראשון כדי להתחיל';
+  $('#kpis').innerHTML=[[short(pipe),open.length+' עסקאות פתוחות'],[short(wonV),'נסגרו בהצלחה'],[rate+'%','אחוז סגירה'],[vals('contacts').length,'אנשי קשר'],[tasks.length,'משימות פתוחות']]
+    .map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const sums=STAGES.map(([k,n])=>{const ds=deals.filter(d=>d.stage==k);return{k,n,c:ds.length,v:ds.reduce((a,d)=>a+(+d.value||0),0)}});
+  const max=Math.max(1,...sums.map(s=>s.v));
+  $('#funnel').innerHTML=sums.map(s=>`<div class="row ${s.k}"><span>${esc(s.n)} (${s.c})</span><div class="track"><div class="fill" style="width:${(100*s.v/max).toFixed(1)}%"></div></div><span class="num">${esc(money(s.v))}</span></div>`).join('');
+  const up=tasks.sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,6);
+  $('#upcoming').innerHTML=up.map(taskLi).join('')||'<li class="empty">אין משימות פתוחות.</li>';
+  const acts=vals('activities').sort((a,b)=>b.at-a.at).slice(0,6);
+  $('#recent').innerHTML=acts.map(a=>`<li data-contact="${esc(a.contactId)}" style="cursor:pointer"><span class="tag">${esc(atypeName(a.type))}</span><div class="m">${esc(a.text)}<div class="sub">${esc(contactName(a.contactId))} · ${esc(pname(a.by))} · ${esc(fmtTime(a.at))}</div></div></li>`).join('')||'<li class="empty">עוד לא נרשמה פעילות.</li>';
+  $('#topdeals').innerHTML=open.sort((a,b)=>b.value-a.value).slice(0,5).map(d=>`<li data-deal="${esc(d.id)}" style="cursor:pointer"><div class="m"><b>${esc(d.title)}</b><div class="sub">${esc(stageName(d.stage))} · ${esc(contactName(d.contactId))}</div></div><b>${esc(money(d.value))}</b></li>`).join('')||'<li class="empty">אין עסקאות פתוחות.</li>';
+}
+let cfilter='';
+function renderContacts(){
+  const q=$('#cq').value.trim().toLowerCase(),st=$('#cs').value;
+  const rows=vals('contacts').filter(c=>(!st||c.status==st)&&(!q||[c.name,c.company,c.phone,c.email,c.role].join(' ').toLowerCase().includes(q))).sort((a,b)=>(a.name||'').localeCompare(b.name||'','he'));
+  $('#ctable').innerHTML=rows.map(c=>`<tr data-contact="${esc(c.id)}"><td><b>${esc(c.name)}</b>${c.role?`<div class="sub">${esc(c.role)}</div>`:''}</td><td>${esc(c.company)}</td><td dir="ltr" style="text-align:end">${esc(c.phone)}</td><td dir="ltr" style="text-align:end;overflow-wrap:anywhere">${esc(c.email)}</td><td><span class="tag ${esc(c.status)}">${esc(cstatName(c.status))}</span></td><td>${esc(pname(c.owner))}</td></tr>`).join('');
+  $('#cempty').classList.toggle('hidden',rows.length>0);
+}
+function renderDeals(){
+  const deals=vals('deals');
+  $('#board').innerHTML=STAGES.map(([k,n],i)=>{const ds=deals.filter(d=>d.stage==k).sort((a,b)=>b.value-a.value);
+    return `<div class="col ${k}" data-stage="${k}"><h4>${esc(n)}<span>${ds.length}</span></h4><div class="tot">${esc(money(ds.reduce((a,d)=>a+(+d.value||0),0)))}</div>${ds.map(d=>`<div class="deal" draggable="true" data-deal="${esc(d.id)}"><b>${esc(d.title)}</b><span class="v">${esc(money(d.value))}</span><div class="sub">${esc(contactName(d.contactId))}</div><div class="sub">${esc(pname(d.owner))}${d.close?' · יעד '+esc(fmtDate(d.close)):''}</div><div class="mv">${i>0?`<button data-move="${esc(d.id)}" data-to="${STAGES[i-1][0]}" aria-label="שלב קודם">→</button>`:''}${i<STAGES.length-1?`<button data-move="${esc(d.id)}" data-to="${STAGES[i+1][0]}" aria-label="שלב הבא">←</button>`:''}</div></div>`).join('')}</div>`}).join('');
+}
+let tfilter='open';
+const TF=[['open','פתוחות'],['mine','שלי'],['late','באיחור'],['done','בוצעו'],['all','הכל']];
+function renderTasks(){
+  $('#tf').innerHTML=TF.map(([k,n])=>`<button data-tf="${k}" aria-pressed="${k==tfilter}">${n}</button>`).join('');
+  let ts=vals('tasks');const t0=today();
+  ts=ts.filter(t=>tfilter=='all'||(tfilter=='done'?t.done:!t.done&&(tfilter=='open'||(tfilter=='mine'&&t.owner==me)||(tfilter=='late'&&t.due&&t.due<t0))));
+  ts.sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+  $('#tlist').innerHTML=ts.map(taskLi).join('')||'<li class="empty">אין משימות כאן.</li>';
+}
+
+/* ---------- dialog / forms ---------- */
+let cur=null;
+const F={
+  contact:[['name','שם מלא','text',1],['company','חברה'],['role','תפקיד'],['phone','טלפון','tel'],['email','אימייל','email'],['status','סטטוס','select',0,CSTAT],['owner','אחראי','owner'],['notes','הערות','textarea']],
+  deal:[['title','שם העסקה','text',1],['value','סכום (₪)','number'],['stage','שלב','select',0,STAGES],['contactId','איש קשר','contact'],['owner','אחראי','owner'],['close','תאריך סגירה צפוי','date'],['notes','הערות','textarea']],
+  task:[['title','משימה','text',1],['due','תאריך יעד','date'],['owner','אחראי','owner'],['contactId','קשור לאיש קשר','contact'],['notes','פרטים','textarea']]
+};
+const TITLES={contact:['איש קשר חדש','איש קשר'],deal:['עסקה חדשה','עסקה'],task:['משימה חדשה','משימה']};
+const COLOF={contact:'contacts',deal:'deals',task:'tasks'};
+function field([k,l,t='text',req,opts],o){
+  const v=o[k]??'';let inp;
+  if(t=='select')inp=`<select name="${k}">${opts.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select>`;
+  else if(t=='owner')inp=`<select name="${k}">${ownerOptions(v||me)}</select>`;
+  else if(t=='contact')inp=`<select name="${k}"><option value="">—</option>${vals('contacts').sort((a,b)=>(a.name||'').localeCompare(b.name||'','he')).map(c=>`<option value="${esc(c.id)}"${c.id==v?' selected':''}>${esc(contactName(c.id))}</option>`).join('')}</select>`;
+  else if(t=='textarea')inp=`<textarea name="${k}" rows="3">${esc(v)}</textarea>`;
+  else inp=`<input name="${k}" type="${t}" value="${esc(v)}"${req?' required':''}${t=='tel'||t=='email'?' dir="ltr"':''}>`;
+  return `<label class="${t=='textarea'?'full':''}">${l}${inp}</label>`;
+}
+function open(type,id,preset={}){
+  const o=id?{...S[COLOF[type]][id]}:{...preset};
+  if(!id){if(type=='contact')o.status??='lead';if(type=='deal')o.stage??='new'}
+  cur={type,id};
+  $('#dt').textContent=id?(o.name||o.title||TITLES[type][1]):TITLES[type][0];
+  $('#fields').innerHTML=F[type].map(f=>field(f,o)).join('');
+  $('#ddel').classList.toggle('hidden',!id);
+  $('#extra').innerHTML='';
+  if(type=='contact'&&id)renderContactExtra(id);
+  const d=$('#dlg');if(!d.open)d.showModal();
+  if(!id)d.querySelector('input,select')?.focus();
+}
+function renderContactExtra(id){
+  const ex=$('#extra');const keep=ex.querySelector('#atext')?.value||'';const kt=ex.querySelector('#atype')?.value||'call';
+  const deals=vals('deals').filter(d=>d.contactId==id),tasks=vals('tasks').filter(t=>t.contactId==id),acts=vals('activities').filter(a=>a.contactId==id).sort((a,b)=>b.at-a.at);
+  const hadFocus=document.activeElement?.id=='atext';
+  ex.innerHTML=`<div class="sect"><h3>יומן פעילות</h3><div class="act"><select id="atype" aria-label="סוג">${ATYPES.map(([a,b])=>`<option value="${a}"${a==kt?' selected':''}>${b}</option>`).join('')}</select><input id="atext" placeholder="מה קרה? למשל: שיחה, סוכם לשלוח הצעה" aria-label="תיאור הפעילות"><button type="button" class="btn sm" id="alog">רישום</button></div>
+  <ul class="list">${acts.map(a=>`<li><span class="tag">${esc(atypeName(a.type))}</span><div class="m">${esc(a.text)}<div class="sub">${esc(pname(a.by))} · ${esc(fmtTime(a.at))}</div></div></li>`).join('')||'<li class="empty">אין פעילות עדיין.</li>'}</ul></div>
+  <div class="sect"><h3>עסקאות</h3><ul class="list">${deals.map(d=>`<li data-deal="${esc(d.id)}" style="cursor:pointer"><div class="m"><b>${esc(d.title)}</b><div class="sub">${esc(stageName(d.stage))}</div></div><b>${esc(money(d.value))}</b></li>`).join('')}</ul><button type="button" class="btn ghost sm" data-new-deal="${esc(id)}">+ עסקה לאיש קשר זה</button></div>
+  <div class="sect"><h3>משימות</h3><ul class="list">${tasks.map(taskLi).join('')}</ul><button type="button" class="btn ghost sm" data-new-task="${esc(id)}">+ משימה לאיש קשר זה</button></div>`;
+  const at=ex.querySelector('#atext');at.value=keep;if(hadFocus)at.focus();
+}
+function closeDlg(){$('#dlg').close();cur=null}
+$('#dx').onclick=closeDlg;$('#dcancel').onclick=closeDlg;
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();const {type,id}=cur;const fd=new FormData($('#form'));
+  const prev=id?S[COLOF[type]][id]:{};const o={...prev,id:id||uid()};
+  for(const [k] of F[type])o[k]=(fd.get(k)??'').toString().trim();
+  if(type=='deal')o.value=+o.value||0;
+  if(!id){o.created=Date.now();o.by=me}
+  if(type=='deal'&&o.stage!=prev.stage&&id)logStage(o,prev.stage);
+  put(COLOF[type],o);toast('נשמר');
+  if(!id&&type=='contact'){open('contact',o.id)}else closeDlg();
+});
+$('#ddel').onclick=()=>{const b=$('#ddel');if(b.dataset.sure){const {type,id}=cur;del(COLOF[type],id);if(type=='contact'){for(const a of vals('activities').filter(a=>a.contactId==id))del('activities',a.id)}closeDlg();toast('נמחק')}else{b.dataset.sure=1;b.textContent='בטוח? לחצו שוב';setTimeout(()=>{delete b.dataset.sure;b.textContent='מחיקה'},3000)}};
+function logStage(d,from){if(d.contactId)put('activities',{id:uid(),contactId:d.contactId,type:'note',text:`העסקה "${d.title}" עברה מ${stageName(from)} ל${stageName(d.stage)}`,by:me,at:Date.now()})}
+function moveDeal(id,to){const d=S.deals[id];if(!d||d.stage==to)return;const from=d.stage;const n={...d,stage:to};logStage(n,from);put('deals',n);if(to=='won')toast('העסקה נסגרה בהצלחה')}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tick],[data-edit-task],[data-move],[data-deal],[data-contact],[data-tf],[data-new-deal],[data-new-task],#alog');
+  if(!t)return;
+  if(t.dataset.tick){const x=S.tasks[t.dataset.tick];put('tasks',{...x,done:!x.done});return}
+  if(t.dataset.editTask)return open('task',t.dataset.editTask);
+  if(t.dataset.move)return moveDeal(t.dataset.move,t.dataset.to);
+  if(t.dataset.newDeal)return open('deal',null,{contactId:t.dataset.newDeal});
+  if(t.dataset.newTask)return open('task',null,{contactId:t.dataset.newTask,due:today()});
+  if(t.id=='alog'){const v=$('#atext').value.trim();if(!v)return $('#atext').focus();$('#atext').value='';put('activities',{id:uid(),contactId:cur.id,type:$('#atype').value,text:v,by:me,at:Date.now()});return}
+  if(t.dataset.tf){tfilter=t.dataset.tf;return renderTasks()}
+  if(t.dataset.deal)return open('deal',t.dataset.deal);
+  if(t.dataset.contact&&S.contacts[t.dataset.contact])return open('contact',t.dataset.contact);
+});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='atext'){e.preventDefault();$('#alog').click()}});
+$('#addContact').onclick=()=>open('contact');
+$('#addDeal').onclick=()=>open('deal');
+$('#addTask').onclick=()=>open('task',null,{due:today()});
+$('#cq').oninput=renderContacts;$('#cs').onchange=renderContacts;
+$('#cs').insertAdjacentHTML('beforeend',CSTAT.map(([a,b])=>`<option value="${a}">${b}</option>`).join(''));
+const board=$('#board');
+board.addEventListener('dragstart',e=>{const d=e.target.closest('.deal');if(d){e.dataTransfer.setData('text/plain',d.dataset.deal);e.dataTransfer.effectAllowed='move'}});
+board.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(c){e.preventDefault();for(const x of board.querySelectorAll('.over'))x.classList.remove('over');c.classList.add('over')}});
+board.addEventListener('dragleave',e=>{const c=e.target.closest('.col');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
+board.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c)return;e.preventDefault();c.classList.remove('over');moveDeal(e.dataTransfer.getData('text/plain'),c.dataset.stage)});
+
+/* ---------- team events ---------- */
+$('#mform').addEventListener('submit',async e=>{e.preventDefault();
+  const email=$('#memail').value.trim().toLowerCase(),name=$('#mname').value.trim();if(!email)return;
+  const {error}=await SB.from('crm_members').upsert({email,name});
+  if(error)return toast('ההוספה נכשלה: '+error.message);
+  members[email]={email,name};$('#memail').value='';$('#mname').value='';renderTeam();toast('נוסף לצוות');
+});
+$('#mlist').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='בטוח?';return}
+  const {error}=await SB.from('crm_members').delete().eq('email',b.dataset.rm);
+  if(error)return toast('ההסרה נכשלה: '+error.message);
+  delete members[b.dataset.rm];renderTeam();
+});
+
+/* ---------- auth + boot ---------- */
+function note(t){const n=$('#note');n.textContent=t;n.classList.toggle('hidden',!t)}
+const appEls=()=>[...document.querySelectorAll('main > section:not(#login), nav, #sampleNote')];
+function showLogin(on){
+  $('#login').classList.toggle('hidden',!on);
+  for(const el of appEls())el.classList.toggle('hidden',on||(el.id?.startsWith('v-')&&el.id!='v-'+view));
+  $('#logout').classList.toggle('hidden',on);
+  if(on){$('#who').textContent='';note('')}
+}
+$('#lform').addEventListener('submit',async e=>{e.preventDefault();
+  const email=$('#lemail').value.trim().toLowerCase();const btn=$('#lsend');btn.disabled=true;
+  const {error}=await SB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  btn.disabled=false;
+  if(error){$('#lmsg').textContent='שליחה נכשלה: '+error.message;return}
+  $('#lmsg').textContent='נשלח! בדקו את תיבת הדואר ולחצו על הקישור.';$('#lcode').classList.remove('hidden');
+});
+$('#lverify').onclick=async()=>{
+  const {error}=await SB.auth.verifyOtp({email:$('#lemail').value.trim().toLowerCase(),token:$('#lotp').value.trim(),type:'email'});
+  if(error)$('#lmsg').textContent='הקוד לא תקין: '+error.message;
+};
+$('#logout').onclick=()=>SB.auth.signOut();
+let channel=null;
+async function start(session){
+  me=(session.user.email||'').toLowerCase();
+  showLogin(false);$('#who').textContent=me;route();
+  const {data:ms,error:me1}=await SB.from('crm_members').select('*');
+  if(me1)return note('שגיאה: '+me1.message);
+  members={};for(const m of ms)members[m.email]=m;
+  if(!members[me]){note('החשבון '+me+' עדיין לא נוסף לצוות. בקשו מחבר צוות להוסיף אתכם בלשונית "צוות".');return}
+  note('');
+  await Promise.all(COLS.map(async c=>{
+    const {data,error}=await SB.from(T(c)).select('id,data');
+    if(error)return note('שגיאה בטעינה: '+error.message);
+    const m={};for(const r of data)m[r.id]={...r.data,id:r.id};S[c]=m;
+  }));
+  mode='db';render();
+  channel?.unsubscribe();
+  channel=SB.channel('crm');
+  for(const c of COLS)channel.on('postgres_changes',{event:'*',schema:'public',table:T(c)},p=>{
+    if(p.eventType=='DELETE')delete S[c][p.old.id];else S[c][p.new.id]={...p.new.data,id:p.new.id};
+    clearTimeout(start.t);start.t=setTimeout(render,50);
+  });
+  channel.on('postgres_changes',{event:'*',schema:'public',table:'crm_members'},p=>{
+    if(p.eventType=='DELETE')delete members[p.old.email];else members[p.new.email]=p.new;render();
+  });
+  channel.subscribe();
+}
+let started=null;
+SB.auth.onAuthStateChange((ev,session)=>{
+  if(session){if(started!==session.user.id){started=session.user.id;setTimeout(()=>start(session),0)}}
+  else{started=null;channel?.unsubscribe();for(const c of COLS)S[c]={};members={};showLogin(true)}
+});
+}
+</script>
+</body>
+</html>
