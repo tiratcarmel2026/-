@@ -152,7 +152,7 @@ label.full{grid-column:1/-1}
     <a href="#today">היום שלי <span class="badge hidden" id="todayBadge"></span></a>
     <a href="#dashboard">סקירה</a>
     <a href="#contacts">אנשי קשר</a>
-    <a href="#companies">חברות</a>
+    <a href="#orgs">ספקים ומחלקות</a>
     <a href="#deals">עסקאות</a>
     <a href="#tasks">משימות</a>
     <a href="#team">צוות והגדרות</a>
@@ -183,6 +183,7 @@ label.full{grid-column:1/-1}
       <div><h3>משימות להיום ובאיחור</h3><ul class="list" id="tdTasks"></ul></div>
       <div><h3>מעקבים שהגיע זמנם</h3><ul class="list" id="tdFollow"></ul></div>
       <div><h3>עסקאות שאמורות להיסגר השבוע</h3><ul class="list" id="tdDeals"></ul></div>
+      <div><h3>ממתין לתגובה מספק / מחלקה</h3><ul class="list" id="tdWait"></ul></div>
       <div><h3>לא היה קשר מעל 14 יום</h3><ul class="list" id="tdStale"></ul></div>
     </div>
   </section>
@@ -198,6 +199,7 @@ label.full{grid-column:1/-1}
       <div><h3>הכנסות שנסגרו <small>6 חודשים אחרונים</small></h3><div class="cols" id="wonm"></div><div class="colx" id="wonmx"></div></div>
       <div><h3>ביצועי הצוות <small>נסגר / פתוח</small></h3><div class="bars" id="board2"></div></div>
       <div><h3>מקורות לידים <small>אנשי קשר וסגירות</small></h3><div class="bars" id="sources"></div></div>
+      <div><h3>עומס משימות לפי גורם <small>פתוחות · מתוכן באיחור</small></h3><div class="bars" id="orgLoad"></div></div>
       <div><h3>משימות קרובות</h3><ul class="list" id="upcoming"></ul></div>
       <div><h3>פעילות אחרונה</h3><ul class="list" id="recent"></ul></div>
       <div><h3>עסקאות גדולות פתוחות</h3><ul class="list" id="topdeals"></ul></div>
@@ -220,11 +222,11 @@ label.full{grid-column:1/-1}
     <p class="empty hidden" id="cempty">אין אנשי קשר תואמים.</p>
   </section>
 
-  <section id="v-companies" class="hidden">
-    <div class="bar"><h2>חברות</h2></div>
-    <div class="fl"><input id="coq" type="search" placeholder="חיפוש חברה…" aria-label="חיפוש חברה"></div>
-    <table class="stack"><thead><tr><th>חברה</th><th>אנשי קשר</th><th>עסקאות פתוחות</th><th>נסגר</th><th>קשר אחרון</th></tr></thead><tbody id="cotable"></tbody></table>
-    <p class="empty hidden" id="coempty">עדיין אין חברות. שדה "חברה" באנשי הקשר יוצר אותן אוטומטית.</p>
+  <section id="v-orgs" class="hidden">
+    <div class="bar"><h2>ספקים ומחלקות</h2><div class="chips" id="of"></div><button class="btn" data-new="org">+ ספק / מחלקה</button></div>
+    <div class="fl"><input id="oq" type="search" placeholder="חיפוש שם, תחום, איש קשר…" aria-label="חיפוש ספקים ומחלקות"></div>
+    <table class="stack"><thead><tr><th>שם</th><th>סוג</th><th>תחום</th><th>איש קשר</th><th>פתוחות</th><th>ממתין לתגובה</th><th>באיחור</th><th>עדכון אחרון</th></tr></thead><tbody id="otable"></tbody></table>
+    <p class="empty hidden" id="oempty">עדיין אין כאן ספקים או מחלקות. הוסיפו את הראשון בכפתור למעלה.</p>
   </section>
 
   <section id="v-deals" class="hidden">
@@ -296,6 +298,8 @@ label.full{grid-column:1/-1}
   </div>
   <div class="df"><span class="sp"></span><button type="button" class="btn ghost" id="icancel">ביטול</button><button class="btn" id="igo" disabled>ייבוא</button></div>
 </form></dialog>
+<datalist id="dlDept"><option>לשכת ראש העיר</option><option>מנכ"ל העירייה</option><option>הנדסה</option><option>תשתיות ואחזקה</option><option>תברואה ושפ"ע</option><option>חינוך</option><option>רווחה ושירותים חברתיים</option><option>תרבות</option><option>ספורט</option><option>נוער וצעירים</option><option>גזברות</option><option>רכש והתקשרויות</option><option>משאבי אנוש</option><option>מחשוב ומערכות מידע</option><option>ביטחון וחירום</option><option>פיקוח ואכיפה</option><option>מוקד עירוני</option><option>נכסים</option><option>הכנסות וגבייה</option><option>יועמ"ש</option><option>מבקר העירייה</option><option>דוברות והסברה</option></datalist>
+<datalist id="dlCat"><option>דפוס ושילוט</option><option>הפקות ואירועים</option><option>הגברה ותאורה</option><option>צילום ווידאו</option><option>פרסום ומדיה</option><option>ניקיון</option><option>אחזקה ובינוי</option><option>גינון</option><option>הסעות</option><option>כיבוד והסעדה</option><option>מחשוב ותוכנה</option><option>ייעוץ</option><option>ציוד ומשרד</option><option>אבטחה</option><option>שירות פנימי</option></datalist>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tact" class="hidden"></button></div>
 
 <script>
@@ -325,8 +329,13 @@ const SOURCES=['אתר','הפניה','פייסבוק','אינסטגרם','גוג
 const ATYPES=[['call','שיחה'],['whatsapp','וואטסאפ'],['email','אימייל'],['meeting','פגישה'],['note','הערה']];
 const atypeName=k=>(ATYPES.find(s=>s[0]==k)||[,k])[1];
 const PRIO=[['high','גבוהה'],['normal','רגילה'],['low','נמוכה']];
-const COLS=['contacts','deals','tasks','activities'];
-const S={contacts:{},deals:{},tasks:{},activities:{}};
+const COLS=['contacts','deals','tasks','activities','orgs'];
+const S={contacts:{},deals:{},tasks:{},activities:{},orgs:{}};
+const OKIND=[['department','מחלקה'],['supplier','ספק'],['other','גורם אחר']];
+const okindName=k=>(OKIND.find(s=>s[0]==k)||[,'—'])[1];
+const TSTAT=[['open','פתוחה'],['inprogress','בטיפול'],['waiting','ממתין לתגובה']];
+const tstatName=k=>(TSTAT.find(s=>s[0]==k)||[,'פתוחה'])[1];
+const orgName=id=>S.orgs[id]?.name||'';
 let settings={},me='',members={};
 
 /* ---------- data ---------- */
@@ -351,6 +360,7 @@ async function del(col,id){
 function removeWithUndo(col,id){
   const keep=[[col,{...S[col][id]}]];
   if(col=='contacts')for(const a of vals('activities').filter(a=>a.contactId==id))keep.push(['activities',{...a}]);
+  if(col=='orgs')for(const a of vals('activities').filter(a=>a.orgId==id))keep.push(['activities',{...a}]);
   for(const [c,o] of keep)del(c,o.id);
   toast('נמחק',{label:'ביטול',fn:()=>{for(const [c,o] of keep)put(c,o)}});
 }
@@ -372,7 +382,7 @@ function quick(c){
   return out.length?`<span class="qa">${out.join('')}</span>`:'';
 }
 let lastTouch={};
-function calcTouch(){lastTouch={};for(const a of vals('activities')){if(!lastTouch[a.contactId]||a.at>lastTouch[a.contactId])lastTouch[a.contactId]=a.at}}
+function calcTouch(){lastTouch={};const up=(k,t)=>{if(k&&(!lastTouch[k]||t>lastTouch[k]))lastTouch[k]=t};for(const a of vals('activities')){up(a.contactId,a.at);up('o:'+a.orgId,a.at)}for(const t of vals('tasks'))if(t.orgId)up('o:'+t.orgId,t.updated||t.created||0)}
 const touch=c=>lastTouch[c.id]||c.created||0;
 function ownerOptions(sel,withAll){
   const ids=new Set([me,...Object.keys(members)]);if(sel)ids.add(sel);
@@ -385,7 +395,7 @@ function cols(el,xel,rows,cls=''){const max=Math.max(1,...rows.map(r=>r.v));
   $(xel).innerHTML=rows.map(r=>`<span>${esc(r.n)}</span>`).join('')}
 
 /* ---------- routing ---------- */
-const VIEWS=['today','dashboard','contacts','companies','deals','tasks','team'];
+const VIEWS=['today','dashboard','contacts','orgs','deals','tasks','team'];
 let view='today';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'today';
   $('#gres').classList.add('hidden');
@@ -402,14 +412,15 @@ function render(){
   calcTouch();
   const t0=today(),od=vals('tasks').filter(t=>!t.done&&t.owner==me&&t.due&&t.due<=t0).length;
   $('#todayBadge').textContent=od;$('#todayBadge').classList.toggle('hidden',!od);
-  ({today:renderToday,dashboard:renderDash,contacts:renderContacts,companies:renderCompanies,deals:renderDeals,tasks:renderTasks,team:renderTeam})[view]?.();
+  ({today:renderToday,dashboard:renderDash,contacts:renderContacts,orgs:renderOrgs,deals:renderDeals,tasks:renderTasks,team:renderTeam})[view]?.();
   $('#sampleNote').textContent=vals('contacts').some(c=>c.sample)?'חלק מהרשומות הן נתוני דוגמה — אפשר למחוק אותן בכל עת.':'';
-  const dl=$('#dlg');if(dl.open&&cur?.id&&cur.type=='contact')renderContactExtra(cur.id);
+  const dl=$('#dlg');if(dl.open&&cur?.id&&cur.type=='contact')renderContactExtra(cur.id);if(dl.open&&cur?.id&&cur.type=='org')renderOrgExtra(cur.id);
 }
 function taskLi(t){
   const t0=today(),late=!t.done&&t.due&&t.due<t0;
-  const link=t.contactId?contactName(t.contactId):'';
-  return `<li class="${t.done?'done':''}"><input type="checkbox" class="chk" data-tick="${esc(t.id)}" ${t.done?'checked':''} aria-label="סימון כבוצע"><div class="m"><b>${t.prio=='high'?'<span class="tag hi">דחוף</span> ':''}${esc(t.title)}</b><div class="sub">${t.due?`<span class="${late?'late':t.due==t0?'okc':''}">${late?'באיחור · ':''}${t.due==t0?'היום':esc(fmtDate(t.due))}</span> · `:''}${esc(pname(t.owner))}${link?' · '+esc(link):''}</div></div><button type="button" class="btn ghost sm" data-open="task" data-id="${esc(t.id)}">עריכה</button></li>`;
+  const link=[orgName(t.orgId),t.contactId?contactName(t.contactId):''].filter(Boolean).join(' · ');
+  const stt=!t.done&&t.status&&t.status!='open'?`<span class="tag ${t.status=='waiting'?'lead':''}">${esc(tstatName(t.status))}${t.status=='waiting'&&t.waitingSince?' '+esc(ago(t.waitingSince)):''}</span> `:'';
+  return `<li class="${t.done?'done':''}"><input type="checkbox" class="chk" data-tick="${esc(t.id)}" ${t.done?'checked':''} aria-label="סימון כבוצע"><div class="m"><b>${t.prio=='high'?'<span class="tag hi">דחוף</span> ':''}${stt}${esc(t.title)}</b>${t.ref?` <span class="sub">#${esc(t.ref)}</span>`:''}<div class="sub">${t.due?`<span class="${late?'late':t.due==t0?'okc':''}">${late?'באיחור · ':''}${t.due==t0?'היום':esc(fmtDate(t.due))}</span> · `:''}${esc(pname(t.owner))}${link?' · '+esc(link):''}</div></div><button type="button" class="btn ghost sm" data-open="task" data-id="${esc(t.id)}">עריכה</button></li>`;
 }
 const contactLi=(c,sub)=>`<li class="click" data-open="contact" data-id="${esc(c.id)}"><div class="m"><b>${esc(c.name)}</b>${quick(c)}<div class="sub">${sub}</div></div></li>`;
 const dealLi=(d,sub)=>`<li class="click" data-open="deal" data-id="${esc(d.id)}"><div class="m"><b>${esc(d.title)}</b><div class="sub">${sub}</div></div><b>${esc(money(d.value))}</b></li>`;
@@ -424,6 +435,8 @@ function renderToday(){
   $('#tdFollow').innerHTML=fu.map(c=>contactLi(c,`<span class="${c.nextFollowUp<t0?'late':'okc'}">מעקב: ${c.nextFollowUp==t0?'היום':esc(fmtDate(c.nextFollowUp))}</span> · ${esc(c.company||cstatName(c.status))}`)).join('')||empty('אין מעקבים שממתינים.');
   const ds=vals('deals').filter(d=>isOpen(d)&&d.close&&d.close<=wk&&(!d.owner||d.owner==me)).sort((a,b)=>a.close<b.close?-1:1);
   $('#tdDeals').innerHTML=ds.map(d=>dealLi(d,`<span class="${d.close<t0?'late':''}">${d.close<t0?'עבר היעד · ':''}יעד ${esc(fmtDate(d.close))}</span> · ${esc(stageName(d.stage))} · ${esc(contactName(d.contactId))}`)).join('')||empty('אין עסקאות שצפויות להיסגר השבוע.');
+  const wt=vals('tasks').filter(t=>!t.done&&t.status=='waiting'&&(!t.owner||t.owner==me)).sort((a,b)=>(a.waitingSince||0)-(b.waitingSince||0));
+  $('#tdWait').innerHTML=wt.map(taskLi).join('')||empty('אין משימות שממתינות לצד השני.');
   const lim=Date.now()-14*864e5;
   const st=vals('contacts').filter(c=>['lead','customer'].includes(c.status)&&touch(c)<lim).sort((a,b)=>touch(a)-touch(b)).slice(0,8);
   $('#tdStale').innerHTML=st.map(c=>contactLi(c,`קשר אחרון: ${esc(ago(touch(c)))} · ${esc(cstatName(c.status))}`)).join('')||empty('כולם בקשר שוטף.');
@@ -451,8 +464,10 @@ function renderDash(){
   const src={};for(const c of vals('contacts')){const s=c.source||'לא צוין';src[s]??={c:0,w:0};src[s].c++}
   for(const d of won){const s=S.contacts[d.contactId]?.source||'לא צוין';src[s]??={c:0,w:0};src[s].w+=+d.value||0}
   $('#sources').innerHTML=bars(Object.entries(src).sort((a,b)=>b[1].c-a[1].c).map(([s,x])=>({n:s,v:x.c,t:x.c+' · '+short(x.w)})),String);
+  const ol={};for(const t of tasks){if(!t.orgId||!S.orgs[t.orgId])continue;ol[t.orgId]??={o:0,l:0};ol[t.orgId].o++;if(t.due&&t.due<today())ol[t.orgId].l++}
+  $('#orgLoad').innerHTML=bars(Object.entries(ol).sort((a,b)=>b[1].o-a[1].o).slice(0,8).map(([id,x])=>({n:orgName(id),v:x.l,v2:x.o-x.l,t:x.o+(x.l?' · '+x.l+' באיחור':'')})),String);
   $('#upcoming').innerHTML=tasks.sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,6).map(taskLi).join('')||empty('אין משימות פתוחות.');
-  $('#recent').innerHTML=vals('activities').sort((a,b)=>b.at-a.at).slice(0,6).map(a=>`<li class="click" data-open="contact" data-id="${esc(a.contactId)}"><span class="tag">${esc(atypeName(a.type))}</span><div class="m">${esc(a.text)}<div class="sub">${esc(contactName(a.contactId))} · ${esc(pname(a.by))} · ${esc(fmtTime(a.at))}</div></div></li>`).join('')||empty('עוד לא נרשמה פעילות.');
+  $('#recent').innerHTML=vals('activities').sort((a,b)=>b.at-a.at).slice(0,6).map(a=>`<li class="click" data-open="${a.orgId?'org':'contact'}" data-id="${esc(a.orgId||a.contactId)}"><span class="tag">${esc(atypeName(a.type))}</span><div class="m">${esc(a.text)}<div class="sub">${esc(a.orgId?orgName(a.orgId):contactName(a.contactId))} · ${esc(pname(a.by))} · ${esc(fmtTime(a.at))}</div></div></li>`).join('')||empty('עוד לא נרשמה פעילות.');
   $('#topdeals').innerHTML=open.sort((a,b)=>b.value-a.value).slice(0,5).map(d=>dealLi(d,`${esc(stageName(d.stage))} · ${prob(d)}% · ${esc(contactName(d.contactId))}`)).join('')||empty('אין עסקאות פתוחות.');
 }
 function renderContacts(){
@@ -465,16 +480,15 @@ function renderContacts(){
   $('#ctable').innerHTML=rows.map(c=>`<tr data-open="contact" data-id="${esc(c.id)}"><td><b>${esc(c.name)}</b>${c.role?`<div class="sub">${esc(c.role)}</div>`:''}${(c.tags||[]).length?`<div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}</td><td>${esc(c.company)}</td><td><span dir="ltr">${esc(c.phone)}</span>${quick(c)}</td><td><span class="tag ${esc(c.status)}">${esc(cstatName(c.status))}</span></td><td>${esc(c.source)}</td><td>${esc(pname(c.owner))}</td><td>${esc(ago(touch(c)))}</td><td>${c.nextFollowUp?`<span class="${c.nextFollowUp<t0?'late':c.nextFollowUp==t0?'okc':''}">${esc(fmtDate(c.nextFollowUp))}</span>`:''}</td></tr>`).join('');
   $('#cempty').classList.toggle('hidden',rows.length>0);
 }
-function companies(){
-  const m={};for(const c of vals('contacts')){const k=(c.company||'').trim();if(!k)continue;m[k]??={n:k,c:0,ids:[],o:0,w:0,t:0};m[k].c++;m[k].ids.push(c.id);m[k].t=Math.max(m[k].t,touch(c))}
-  for(const d of vals('deals')){const k=(S.contacts[d.contactId]?.company||'').trim();if(!m[k])continue;if(d.stage=='won')m[k].w+=+d.value||0;else if(isOpen(d))m[k].o+=+d.value||0}
-  return Object.values(m);
-}
-function renderCompanies(){
-  const q=$('#coq').value.trim().toLowerCase();
-  const rows=companies().filter(x=>!q||x.n.toLowerCase().includes(q)).sort((a,b)=>b.w+b.o-(a.w+a.o)||a.n.localeCompare(b.n,'he'));
-  $('#cotable').innerHTML=rows.map(x=>`<tr data-company="${esc(x.n)}"><td><b>${esc(x.n)}</b></td><td>${x.c}</td><td>${esc(money(x.o))}</td><td>${esc(money(x.w))}</td><td>${esc(ago(x.t))}</td></tr>`).join('');
-  $('#coempty').classList.toggle('hidden',rows.length>0);
+let ofilter='';
+function renderOrgs(){
+  $('#of').innerHTML=[['','הכל'],...OKIND].map(([k,n])=>`<button type="button" data-of="${k}" aria-pressed="${k==ofilter}">${n}</button>`).join('');
+  const q=$('#oq').value.trim().toLowerCase(),t0=today(),ts=vals('tasks').filter(t=>!t.done);
+  const rows=vals('orgs').filter(o=>(!ofilter||o.kind==ofilter)&&(!q||[o.name,o.category,o.contactName,o.phone,o.email].join(' ').toLowerCase().includes(q)))
+    .map(o=>{const mt=ts.filter(t=>t.orgId==o.id);return{o,n:mt.length,w:mt.filter(t=>t.status=='waiting').length,l:mt.filter(t=>t.due&&t.due<t0).length}})
+    .sort((a,b)=>b.l-a.l||b.n-a.n||a.o.name.localeCompare(b.o.name,'he'));
+  $('#otable').innerHTML=rows.map(({o,n,w,l})=>`<tr data-open="org" data-id="${esc(o.id)}"><td><b>${esc(o.name)}</b></td><td><span class="tag ${o.kind=='supplier'?'lead':''}">${esc(okindName(o.kind))}</span></td><td>${esc(o.category)}</td><td>${esc(o.contactName)}${quick(o)}</td><td>${n||''}</td><td>${w?`<span class="okc">${w}</span>`:''}</td><td>${l?`<span class="late">${l}</span>`:''}</td><td>${esc(ago(lastTouch['o:'+o.id]||o.updated||o.created))}</td></tr>`).join('');
+  $('#oempty').classList.toggle('hidden',rows.length>0);
 }
 function renderDeals(){
   const q=$('#dq').value.trim().toLowerCase(),ow=$('#down').value,t0=today();
@@ -486,11 +500,11 @@ function renderDeals(){
       return `<div class="deal" draggable="true" data-open="deal" data-id="${esc(d.id)}"><b>${esc(d.title)}</b><span class="v">${esc(money(d.value))}</span><div class="sub">${esc(contactName(d.contactId))}</div><div class="sub">${esc(pname(d.owner))}${isOpen(d)?' · '+prob(d)+'%':''}${d.close?` · <span class="${lt?'late':''}">יעד ${esc(fmtDate(d.close))}</span>`:''}</div><div class="mv">${i>0?`<button type="button" data-move="${esc(d.id)}" data-to="${STAGES[i-1][0]}" aria-label="שלב קודם">→</button>`:''}${i<STAGES.length-1?`<button type="button" data-move="${esc(d.id)}" data-to="${STAGES[i+1][0]}" aria-label="שלב הבא">←</button>`:''}</div></div>`}).join('')}</div>`}).join('');
 }
 let tfilter='open';
-const TF=[['open','פתוחות'],['mine','שלי'],['today','היום'],['late','באיחור'],['done','בוצעו'],['all','הכל']];
+const TF=[['open','פתוחות'],['mine','שלי'],['today','היום'],['late','באיחור'],['waiting','ממתין לתגובה'],['supplier','מול ספקים'],['department','מול מחלקות'],['done','בוצעו'],['all','הכל']];
 function renderTasks(){
   $('#tf').innerHTML=TF.map(([k,n])=>`<button type="button" data-tf="${k}" aria-pressed="${k==tfilter}">${n}</button>`).join('');
   const t0=today(),t1=addDays(t0,1),wk=addDays(t0,7);
-  let ts=vals('tasks').filter(t=>tfilter=='all'||(tfilter=='done'?t.done:!t.done&&(tfilter=='open'||(tfilter=='mine'&&t.owner==me)||(tfilter=='today'&&t.due==t0)||(tfilter=='late'&&t.due&&t.due<t0))));
+  let ts=vals('tasks').filter(t=>tfilter=='all'||(tfilter=='done'?t.done:!t.done&&(tfilter=='open'||(tfilter=='mine'&&t.owner==me)||(tfilter=='today'&&t.due==t0)||(tfilter=='late'&&t.due&&t.due<t0)||(tfilter=='waiting'&&t.status=='waiting')||((tfilter=='supplier'||tfilter=='department')&&S.orgs[t.orgId]?.kind==tfilter))));
   const pr={high:0,normal:1,low:2};
   ts.sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:(pr[a.prio]??1)-(pr[b.prio]??1));
   if(tfilter=='done'||tfilter=='all'){$('#tlist').innerHTML=`<ul class="list">${ts.map(taskLi).join('')||empty('אין משימות כאן.')}</ul>`;return}
@@ -505,12 +519,13 @@ function renderTeam(){
 /* ---------- dialog ---------- */
 let cur=null;
 const F={
-  contact:[['name','שם מלא','text',1],['company','חברה'],['role','תפקיד'],['phone','טלפון','tel'],['email','אימייל','email'],['city','עיר'],['status','סטטוס','select',0,CSTAT],['source','מקור הליד','source'],['owner','אחראי','owner'],['nextFollowUp','מעקב הבא','date'],['tags','תגיות (מופרדות בפסיק)','tags'],['notes','הערות','textarea']],
+  contact:[['name','שם מלא','text',1],['company','חברה'],['role','תפקיד'],['phone','טלפון','tel'],['email','אימייל','email'],['city','עיר'],['orgId','שייך לספק / מחלקה','org'],['status','סטטוס','select',0,CSTAT],['source','מקור הליד','source'],['owner','אחראי','owner'],['nextFollowUp','מעקב הבא','date'],['tags','תגיות (מופרדות בפסיק)','tags'],['notes','הערות','textarea']],
   deal:[['title','שם העסקה','text',1],['contactId','איש קשר','contact'],['stage','שלב','select',0,STAGES],['value','סכום (₪)','number'],['prob','סיכוי סגירה (%)','prob'],['close','תאריך סגירה צפוי','date'],['owner','אחראי','owner'],['lostReason','סיבת הפסד (אם אבודה)'],['notes','הערות','textarea']],
-  task:[['title','משימה','text',1],['due','תאריך יעד','date'],['prio','עדיפות','select',0,PRIO],['owner','אחראי','owner'],['contactId','איש קשר','contact'],['dealId','עסקה','deal'],['notes','פרטים','textarea']]
+  task:[['title','משימה','text',1],['orgId','מול ספק / מחלקה','org'],['status','סטטוס','select',0,TSTAT],['due','תאריך יעד','date'],['prio','עדיפות','select',0,PRIO],['owner','אחראי','owner'],['ref','מס׳ פנייה / הזמנה'],['contactId','איש קשר','contact'],['dealId','עסקה','deal'],['notes','פרטים','textarea']],
+  org:[['name','שם המחלקה / הספק','orgname',1],['kind','סוג','select',0,OKIND],['category','תחום','cat'],['contactName','איש קשר'],['phone','טלפון','tel'],['email','אימייל','email'],['supplierNo','מס׳ ספק / שלוחה'],['owner','אחראי מטעמנו','owner'],['notes','הערות (תנאי התקשרות, שעות פעילות…)','textarea']]
 };
-const TITLES={contact:['איש קשר חדש','איש קשר'],deal:['עסקה חדשה','עסקה'],task:['משימה חדשה','משימה']};
-const COLOF={contact:'contacts',deal:'deals',task:'tasks'};
+const TITLES={org:['ספק / מחלקה חדשים','ספק / מחלקה'],contact:['איש קשר חדש','איש קשר'],deal:['עסקה חדשה','עסקה'],task:['משימה חדשה','משימה']};
+const COLOF={contact:'contacts',deal:'deals',task:'tasks',org:'orgs'};
 function field([k,l,t='text',req,opts],o){
   const v=o[k]??'';let inp;
   if(t=='select')inp=`<select name="${k}">${opts.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select>`;
@@ -518,6 +533,9 @@ function field([k,l,t='text',req,opts],o){
   else if(t=='owner')inp=`<select name="${k}">${ownerOptions(v||me)}</select>`;
   else if(t=='contact')inp=`<select name="${k}"><option value="">—</option>${vals('contacts').sort((a,b)=>(a.name||'').localeCompare(b.name||'','he')).map(c=>`<option value="${esc(c.id)}"${c.id==v?' selected':''}>${esc(contactName(c.id))}</option>`).join('')}</select>`;
   else if(t=='deal')inp=`<select name="${k}"><option value="">—</option>${vals('deals').filter(d=>isOpen(d)||d.id==v).map(d=>`<option value="${esc(d.id)}"${d.id==v?' selected':''}>${esc(d.title)}</option>`).join('')}</select>`;
+  else if(t=='org')inp=`<select name="${k}"><option value="">—</option>${OKIND.map(([kk,kn])=>{const os=vals('orgs').filter(o=>o.kind==kk).sort((a,b)=>a.name.localeCompare(b.name,'he'));return os.length?`<optgroup label="${kn}">${os.map(o=>`<option value="${esc(o.id)}"${o.id==v?' selected':''}>${esc(o.name)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
+  else if(t=='orgname')inp=`<input name="${k}" value="${esc(v)}" required list="dlDept" autocomplete="off">`;
+  else if(t=='cat')inp=`<input name="${k}" value="${esc(v)}" list="dlCat" autocomplete="off">`;
   else if(t=='textarea')inp=`<textarea name="${k}" rows="3">${esc(v)}</textarea>`;
   else if(t=='tags')inp=`<input name="${k}" value="${esc((v||[]).join(', '))}">`;
   else if(t=='prob')inp=`<input name="${k}" type="number" min="0" max="100" value="${esc(v)}" placeholder="לפי השלב">`;
@@ -527,23 +545,25 @@ function field([k,l,t='text',req,opts],o){
 function openRec(type,id,preset={}){
   const o=id?{...S[COLOF[type]][id]}:{...preset};
   if(id&&!S[COLOF[type]][id])return;
-  if(!id){if(type=='contact')o.status??='lead';if(type=='deal')o.stage??='new';if(type=='task'){o.prio??='normal'}}
+  if(!id){if(type=='contact')o.status??='lead';if(type=='deal')o.stage??='new';if(type=='task'){o.prio??='normal';o.status??='open'}if(type=='org')o.kind??=(ofilter||'department')}
   cur={type,id,items:type=='deal'?(o.items||[]).map(x=>({...x})):null};
   $('#dt').textContent=id?(o.name||o.title||TITLES[type][1]):TITLES[type][0];
   $('#fields').innerHTML=F[type].map(f=>field(f,o)).join('');
   $('#ddel').classList.toggle('hidden',!id);$('#ddel').textContent='מחיקה';delete $('#ddel').dataset.sure;
-  $('#qbar').innerHTML=type=='contact'&&id?quickBar(o):type=='deal'&&id?`<button type="button" class="btn ghost sm" data-quote="${esc(id)}">הפקת הצעת מחיר</button>${o.contactId?`<button type="button" class="btn ghost sm" data-open="contact" data-id="${esc(o.contactId)}">כרטיס הלקוח</button>`:''}`:'';
+  $('#qbar').innerHTML=type=='org'&&id?quickBar(o,true):type=='contact'&&id?quickBar(o):type=='deal'&&id?`<button type="button" class="btn ghost sm" data-quote="${esc(id)}">הפקת הצעת מחיר</button>${o.contactId?`<button type="button" class="btn ghost sm" data-open="contact" data-id="${esc(o.contactId)}">כרטיס הלקוח</button>`:''}`:'';
   $('#extra').innerHTML='';
   if(type=='contact'&&id)renderContactExtra(id);
+  if(type=='org'&&id)renderOrgExtra(id);
   if(type=='deal')renderItems();
   const d=$('#dlg');if(!d.open)d.showModal();
   d.querySelector('.db').scrollTop=0;
   if(!id)d.querySelector('#fields input')?.focus();
 }
-function quickBar(c){
+function quickBar(c,isOrg){
   const b=[];
   if(c.phone){b.push(`<a class="btn ghost sm" href="tel:${esc(telNum(c.phone))}">חיוג</a>`,`<a class="btn ghost sm" href="https://wa.me/${esc(waNum(c.phone))}" target="_blank" rel="noopener">וואטסאפ</a>`)}
   if(c.email)b.push(`<a class="btn ghost sm" href="mailto:${esc(c.email)}">אימייל</a>`);
+  if(isOrg){b.push(`<button type="button" class="btn sm" data-newfor="task">+ משימה מול ${esc(okindName(c.kind)=='ספק'?'הספק':'המחלקה')}</button>`);return b.join('')}
   b.push(`<button type="button" class="btn ghost sm" data-follow="3">מעקב בעוד 3 ימים</button>`,`<button type="button" class="btn ghost sm" data-follow="7">בעוד שבוע</button>`);
   return b.join('');
 }
@@ -556,6 +576,17 @@ function renderContactExtra(id){
   <ul class="list">${acts.map(a=>`<li><span class="tag">${esc(atypeName(a.type))}</span><div class="m">${esc(a.text)}<div class="sub">${esc(pname(a.by))} · ${esc(fmtTime(a.at))}</div></div></li>`).join('')||empty('אין פעילות עדיין.')}</ul></div>
   <div class="sect"><h3>עסקאות</h3><ul class="list">${deals.map(d=>dealLi(d,esc(stageName(d.stage)))).join('')}</ul><button type="button" class="btn ghost sm" data-newfor="deal">+ עסקה ללקוח זה</button></div>
   <div class="sect"><h3>משימות פתוחות</h3><ul class="list">${tasks.map(taskLi).join('')}</ul><button type="button" class="btn ghost sm" data-newfor="task">+ משימה ללקוח זה</button></div>`;
+  const at=ex.querySelector('#atext');at.value=keep;if(hadFocus)at.focus();
+}
+function renderOrgExtra(id){
+  const ex=$('#extra');const keep=ex.querySelector('#atext')?.value||'';const kt=ex.querySelector('#atype')?.value||'call';const hadFocus=document.activeElement?.id=='atext';
+  const ts=vals('tasks').filter(t=>t.orgId==id),open=ts.filter(t=>!t.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),done=ts.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,5);
+  const cs=vals('contacts').filter(c=>c.orgId==id),acts=vals('activities').filter(a=>a.orgId==id).sort((a,b)=>b.at-a.at);
+  ex.innerHTML=`<div class="sect"><h3>משימות פתוחות <small>(${open.length})</small></h3><ul class="list">${open.map(taskLi).join('')||empty('אין משימות פתוחות מול הגורם הזה.')}</ul><button type="button" class="btn ghost sm" data-newfor="task">+ משימה</button></div>
+  <div class="sect"><h3>יומן התכתבות ושיחות</h3><div class="act"><select id="atype" aria-label="סוג">${ATYPES.map(([a,b])=>`<option value="${a}"${a==kt?' selected':''}>${b}</option>`).join('')}</select><input id="atext" placeholder="למשל: שלחתי מייל, הבטיחו תשובה עד חמישי" aria-label="תיאור"><button type="button" class="btn sm" id="alog">רישום</button></div>
+  <ul class="list">${acts.map(a=>`<li><span class="tag">${esc(atypeName(a.type))}</span><div class="m">${esc(a.text)}<div class="sub">${esc(pname(a.by))} · ${esc(fmtTime(a.at))}</div></div></li>`).join('')||empty('אין רישומים עדיין.')}</ul></div>
+  ${cs.length?`<div class="sect"><h3>אנשי קשר</h3><ul class="list">${cs.map(c=>contactLi(c,esc(c.role||c.phone||''))).join('')}</ul></div>`:''}
+  ${done.length?`<div class="sect"><h3>הושלמו לאחרונה</h3><ul class="list">${done.map(taskLi).join('')}</ul></div>`:''}`;
   const at=ex.querySelector('#atext');at.value=keep;if(hadFocus)at.focus();
 }
 function renderItems(){
@@ -578,9 +609,10 @@ $('#form').addEventListener('submit',e=>{
   if(type=='deal'){o.items=cur.items.filter(x=>x.d||x.p);if(o.items.length)o.value=o.items.reduce((s,x)=>s+(+x.q||0)*(+x.p||0),0);o.value=+o.value||0;
     if(o.stage=='won'&&prev.stage!='won')o.wonAt=Date.now();if(o.stage!='won')delete o.wonAt;
     if(id&&o.stage!=prev.stage)logStage(o,prev.stage)}
+  if(type=='task'){if(o.status=='waiting'&&prev.status!='waiting')o.waitingSince=Date.now();if(o.status!='waiting')delete o.waitingSince}
   if(!id){o.created=Date.now();o.by=me}
   put(COLOF[type],o);toast('נשמר');
-  if(!id&&type=='contact')openRec('contact',o.id);else closeDlg();
+  if(!id&&(type=='contact'||type=='org'))openRec(type,o.id);else closeDlg();
 });
 $('#ddel').onclick=()=>{const b=$('#ddel');if(b.dataset.sure){const {type,id}=cur;closeDlg();removeWithUndo(COLOF[type],id)}else{b.dataset.sure=1;b.textContent='בטוח? לחצו שוב';setTimeout(()=>{delete b.dataset.sure;b.textContent='מחיקה'},3000)}};
 function logStage(d,from){if(d.contactId)put('activities',{id:uid(),contactId:d.contactId,type:'note',text:`העסקה "${d.title}" עברה מ${stageName(from)} ל${stageName(d.stage)}`,by:me,at:Date.now()})}
@@ -610,20 +642,21 @@ function quote(id){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   if(e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href^="https://wa.me"]'))return;
-  const t=e.target.closest('[data-tick],[data-open],[data-move],[data-tf],[data-new],[data-newfor],[data-follow],[data-quote],[data-company],[data-rmi],#addItem,#alog');
+  const t=e.target.closest('[data-tick],[data-of],[data-open],[data-move],[data-tf],[data-new],[data-newfor],[data-follow],[data-quote],[data-company],[data-rmi],#addItem,#alog');
   if(!t)return;
   const ds=t.dataset;
   if(ds.tick){const x=S.tasks[ds.tick];put('tasks',{...x,done:!x.done,doneAt:x.done?null:Date.now()});if(!x.done)toast('בוצע',{label:'ביטול',fn:()=>put('tasks',{...x})});return}
   if(ds.move){e.stopPropagation();return moveDeal(ds.move,ds.to)}
   if(ds.tf){tfilter=ds.tf;return renderTasks()}
-  if(ds.new)return openRec(ds.new,null,ds.new=='task'?{due:today(),owner:me}:{});
-  if(ds.newfor&&cur?.id)return openRec(ds.newfor,null,ds.newfor=='task'?{contactId:cur.id,due:today()}:{contactId:cur.id});
+  if(ds.of!=null){ofilter=ds.of;return renderOrgs()}
+  if(ds.new)return openRec(ds.new,null,ds.new=='task'?{due:today(),owner:me}:ds.new=='org'?{kind:ofilter||'department',owner:me}:{});
+  if(ds.newfor&&cur?.id){const k=cur.type=='org'?'orgId':'contactId';return openRec(ds.newfor,null,ds.newfor=='task'?{[k]:cur.id,due:today(),owner:me}:{[k]:cur.id})}
   if(ds.follow&&cur?.id){const c=S.contacts[cur.id];const d=addDays(today(),+ds.follow);put('contacts',{...c,nextFollowUp:d});const f=$('#fields [name=nextFollowUp]');if(f)f.value=d;toast('מעקב נקבע ל-'+fmtDate(d));return}
   if(ds.quote){if(cur?.type=='deal'&&cur.id==ds.quote)$('#form').requestSubmit();return quote(ds.quote)}
   if(ds.company!=null){$('#cq').value=ds.company;location.hash='contacts';return}
   if(ds.rmi!=null){cur.items.splice(+ds.rmi,1);return renderItems()}
   if(t.id=='addItem'){cur.items.push({d:'',q:1,p:''});renderItems();$$('#extra [data-k=d]').at(-1)?.focus();return}
-  if(t.id=='alog'){const v=$('#atext').value.trim();if(!v)return $('#atext').focus();$('#atext').value='';put('activities',{id:uid(),contactId:cur.id,type:$('#atype').value,text:v,by:me,at:Date.now()});return}
+  if(t.id=='alog'){const v=$('#atext').value.trim();if(!v)return $('#atext').focus();$('#atext').value='';put('activities',{id:uid(),...(cur.type=='org'?{orgId:cur.id,contactId:''}:{contactId:cur.id}),type:$('#atype').value,text:v,by:me,at:Date.now()});return}
   if(ds.open)return openRec(ds.open,ds.id);
 });
 document.addEventListener('keydown',e=>{
@@ -631,7 +664,7 @@ document.addEventListener('keydown',e=>{
   if(e.key=='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('#dlg').open){e.preventDefault();$('#gq').focus()}
 });
 for(const id of ['cq','cs','csrc','cown','csort'])$('#'+id).addEventListener('input',renderContacts);
-$('#coq').addEventListener('input',renderCompanies);
+$('#oq').addEventListener('input',renderOrgs);
 for(const id of ['dq','down'])$('#'+id).addEventListener('input',renderDeals);
 $('#cs').insertAdjacentHTML('beforeend',CSTAT.map(([a,b])=>`<option value="${a}">${b}</option>`).join(''));
 $('#csrc').insertAdjacentHTML('beforeend',SOURCES.map(s=>`<option>${s}</option>`).join(''));
@@ -649,8 +682,9 @@ gq.addEventListener('input',()=>{
   const q=gq.value.trim().toLowerCase();if(q.length<2){gres.classList.add('hidden');return}
   const r=[];
   for(const c of vals('contacts'))if([c.name,c.company,c.phone,c.email,(c.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))r.push(['contact',c.id,c.name,'איש קשר'+(c.company?' · '+c.company:'')]);
+  for(const o of vals('orgs'))if([o.name,o.category,o.contactName].join(' ').toLowerCase().includes(q))r.push(['org',o.id,o.name,okindName(o.kind)+(o.category?' · '+o.category:'')]);
   for(const d of vals('deals'))if((d.title||'').toLowerCase().includes(q))r.push(['deal',d.id,d.title,'עסקה · '+stageName(d.stage)+' · '+money(d.value)]);
-  for(const t of vals('tasks'))if((t.title||'').toLowerCase().includes(q))r.push(['task',t.id,t.title,'משימה'+(t.done?' · בוצעה':'')]);
+  for(const t of vals('tasks'))if([t.title,t.ref].join(' ').toLowerCase().includes(q))r.push(['task',t.id,t.title,'משימה'+(t.done?' · בוצעה':'')]);
   gres.innerHTML=r.slice(0,12).map(([ty,id,n,s])=>`<button type="button" data-open="${ty}" data-id="${esc(id)}"><b>${esc(n)}</b><div class="sub">${esc(s)}</div></button>`).join('')||'<p class="empty" style="padding:10px 14px">לא נמצא.</p>';
   gres.classList.remove('hidden');
 });
